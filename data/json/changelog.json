@@ -1,5 +1,39 @@
 [
   {
+    "dateOfChange": "2026-12-05",
+    "addedServices": [],
+    "removedServices": [],
+    "addedActions": {
+      "AWS Elemental Inference": [
+        "elemental-inference:CreateFunction",
+        "elemental-inference:CreateQuestionSet",
+        "elemental-inference:CreateQuestionSetVersion",
+        "elemental-inference:DeleteFunction",
+        "elemental-inference:DeleteQuestionSet",
+        "elemental-inference:DeleteQuestionSetVersion",
+        "elemental-inference:GetFunction",
+        "elemental-inference:GetQuestionSet",
+        "elemental-inference:ListFunctions",
+        "elemental-inference:ListQuestionSetVersions",
+        "elemental-inference:ListQuestionSets",
+        "elemental-inference:UpdateFunction",
+        "elemental-inference:UpdateQuestionSet"
+      ],
+      "AWS Startups": [
+        "startups:GetBenefitRedemption",
+        "startups:ListBenefitRedemptions",
+        "startups:StartBenefitRedemption"
+      ],
+      "Amazon Connect Customer Profiles": [
+        "profile:CreateDomainReplicaDefinition",
+        "profile:GetDomainReplicaDefinition",
+        "profile:ListDomainReplicaDefinitions",
+        "profile:UpdateDomainReplicaDefinition"
+      ]
+    },
+    "removedActions": {}
+  },
+  {
     "dateOfChange": "2026-12-04",
     "addedServices": [
       "AWS Backup External",

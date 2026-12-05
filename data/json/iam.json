@@ -49879,7 +49879,11 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "context:CreateOntology",
+              "context:GetOntology",
+              "context:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/context/latest/APIReference/API_StartOntologyInduction.html"
@@ -50369,7 +50373,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "continuum:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateSupplyChainPolicyException.html"
@@ -74710,6 +74716,63 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateFeed.html"
       },
       {
+        "name": "CreateFunction",
+        "permissionOnly": false,
+        "description": "Grants permission to create a new inference function",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "elemental-inference:TagResource"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateFunction.html"
+      },
+      {
+        "name": "CreateQuestionSet",
+        "permissionOnly": false,
+        "description": "Grants permission to create a new question set",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "elemental-inference:TagResource"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateQuestionSet.html"
+      },
+      {
+        "name": "CreateQuestionSetVersion",
+        "permissionOnly": false,
+        "description": "Grants permission to create a version of a question set",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "question-set",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateQuestionSetVersion.html"
+      },
+      {
         "name": "CreateScheduleAction",
         "permissionOnly": false,
         "description": "Grants permission to create a schedule action for a feed",
@@ -74776,6 +74839,57 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteFeedPolicy.html"
+      },
+      {
+        "name": "DeleteFunction",
+        "permissionOnly": false,
+        "description": "Grants permission to delete an inference function",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "function",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteFunction.html"
+      },
+      {
+        "name": "DeleteQuestionSet",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a question set",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "question-set",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteQuestionSet.html"
+      },
+      {
+        "name": "DeleteQuestionSetVersion",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a version of a question set",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "question-set",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteQuestionSetVersion.html"
       },
       {
         "name": "DeleteScheduleAction",
@@ -74880,6 +74994,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetFeedPolicy.html"
       },
       {
+        "name": "GetFunction",
+        "permissionOnly": false,
+        "description": "Grants permission to get inference function details",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "function",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetFunction.html"
+      },
+      {
         "name": "GetMetadata",
         "permissionOnly": false,
         "description": "Grants permission to retrieve metadata for a specific feed output",
@@ -74895,6 +75026,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetMetadata.html"
+      },
+      {
+        "name": "GetQuestionSet",
+        "permissionOnly": false,
+        "description": "Grants permission to get question set details",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "question-set",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetQuestionSet.html"
       },
       {
         "name": "ListDictionaries",
@@ -74925,6 +75073,53 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListFeeds.html"
+      },
+      {
+        "name": "ListFunctions",
+        "permissionOnly": false,
+        "description": "Grants permission to list inference functions in the account",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListFunctions.html"
+      },
+      {
+        "name": "ListQuestionSetVersions",
+        "permissionOnly": false,
+        "description": "Grants permission to list the versions of a question set",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "question-set",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListQuestionSetVersions.html"
+      },
+      {
+        "name": "ListQuestionSets",
+        "permissionOnly": false,
+        "description": "Grants permission to list question sets in the account",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListQuestionSets.html"
       },
       {
         "name": "ListScheduleActions",
@@ -75019,10 +75214,21 @@
             "dependentActions": []
           },
           {
+            "resourceType": "function",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "question-set",
             "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
             "dependentActions": []
@@ -75055,9 +75261,19 @@
             "dependentActions": []
           },
           {
+            "resourceType": "function",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "question-set",
             "required": false,
             "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
             "dependentActions": []
@@ -75100,6 +75316,40 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateFeed.html"
+      },
+      {
+        "name": "UpdateFunction",
+        "permissionOnly": false,
+        "description": "Grants permission to update inference function configuration",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "function",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateFunction.html"
+      },
+      {
+        "name": "UpdateQuestionSet",
+        "permissionOnly": false,
+        "description": "Grants permission to update a question set",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "question-set",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateQuestionSet.html"
       }
     ],
     "resourceTypes": [
@@ -75115,6 +75365,22 @@
         "name": "feed",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:elemental-inference:${Region}:${Account}:feed/${Id}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "function",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:elemental-inference:${Region}:${Account}:function/${Id}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "question-set",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}",
         "conditionKeys": [
           "aws:ResourceTag/${TagKey}"
         ]
@@ -200070,6 +200336,21 @@
     "servicePrefix": "startups",
     "actions": [
       {
+        "name": "GetBenefitRedemption",
+        "permissionOnly": false,
+        "description": "Grants permission to read a benefit redemption request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "benefit-redemption",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/startupadvisor/latest/userguide/#"
+      },
+      {
         "name": "GetSpendSummary",
         "permissionOnly": false,
         "description": "Grants permission to summarize billing, cost, and cost forecast information for which you have permissions",
@@ -200083,9 +200364,46 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/startupadvisor/latest/userguide/#"
+      },
+      {
+        "name": "ListBenefitRedemptions",
+        "permissionOnly": false,
+        "description": "Grants permission to list benefit redemption requests",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/startupadvisor/latest/userguide/#"
+      },
+      {
+        "name": "StartBenefitRedemption",
+        "permissionOnly": false,
+        "description": "Grants permission to request a startup-exclusive benefit",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "benefit-redemption",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/startupadvisor/latest/userguide/#"
       }
     ],
-    "resourceTypes": [],
+    "resourceTypes": [
+      {
+        "name": "benefit-redemption",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:startups:${Region}:${Account}:benefit-redemption/${BenefitRedemptionId}",
+        "conditionKeys": []
+      }
+    ],
     "conditionKeys": []
   },
   {
@@ -298747,6 +299065,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomainLayout.html"
       },
       {
+        "name": "CreateDomainReplicaDefinition",
+        "permissionOnly": false,
+        "description": "Grants permission to create a domain replica definition for cross-region replication",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "domains",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomainReplicaDefinition.html"
+      },
+      {
         "name": "CreateEventStream",
         "permissionOnly": false,
         "description": "Grants permission to put an event stream in a domain",
@@ -299424,6 +299759,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetDomainObjectType.html"
       },
       {
+        "name": "GetDomainReplicaDefinition",
+        "permissionOnly": false,
+        "description": "Grants permission to get a domain replica definition",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "domains",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetDomainReplicaDefinition.html"
+      },
+      {
         "name": "GetEventStream",
         "permissionOnly": false,
         "description": "Grants permission to get a specific event stream in a domain",
@@ -299978,6 +300330,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListDomainObjects.html"
+      },
+      {
+        "name": "ListDomainReplicaDefinitions",
+        "permissionOnly": false,
+        "description": "Grants permission to list the domain replica definitions in a domain",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "domains",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListDomainReplicaDefinitions.html"
       },
       {
         "name": "ListDomains",
@@ -301009,6 +301378,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomainLayout.html"
+      },
+      {
+        "name": "UpdateDomainReplicaDefinition",
+        "permissionOnly": false,
+        "description": "Grants permission to update a domain replica definition",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "domains",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomainReplicaDefinition.html"
       },
       {
         "name": "UpdateEventTrigger",
@@ -475468,9 +475854,7 @@
             "resourceType": "configuration-set",
             "required": true,
             "conditionKeys": [
-              "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
               "ses:ApiVersion"
             ],
             "dependentActions": []
@@ -475479,9 +475863,7 @@
             "resourceType": "identity",
             "required": true,
             "conditionKeys": [
-              "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
               "ses:ApiVersion"
             ],
             "dependentActions": []
@@ -475490,9 +475872,7 @@
             "resourceType": "template",
             "required": true,
             "conditionKeys": [
-              "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
               "ses:ApiVersion"
             ],
             "dependentActions": []
@@ -475501,9 +475881,7 @@
             "resourceType": "tenant",
             "required": true,
             "conditionKeys": [
-              "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
               "ses:ApiVersion"
             ],
             "dependentActions": []
@@ -476617,6 +476995,15 @@
             "dependentActions": []
           },
           {
+            "resourceType": "multi-region-endpoint",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "template",
             "required": false,
             "conditionKeys": [
@@ -477174,7 +477561,7 @@
           },
           {
             "resourceType": "template",
-            "required": true,
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "ses:ApiVersion",
@@ -477370,6 +477757,17 @@
             "dependentActions": []
           },
           {
+            "resourceType": "multi-region-endpoint",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "template",
             "required": false,
             "conditionKeys": [
@@ -477480,6 +477878,16 @@
           },
           {
             "resourceType": "mailmanager-archive",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "multi-region-endpoint",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
@@ -477759,7 +478167,9 @@
         "name": "multi-region-endpoint",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:ses:${Region}:${Account}:multi-region-endpoint/${EndpointName}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       },
       {
         "name": "reputation-policy",
