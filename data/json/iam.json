@@ -414261,10 +414261,7 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": [
-              "ses:SendRawEmail",
-              "ses:SendTemplatedEmail"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "identity",
@@ -414277,10 +414274,7 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": [
-              "ses:SendRawEmail",
-              "ses:SendTemplatedEmail"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/pinpoint-email/latest/APIReference/API_SendEmail.html"
@@ -473592,10 +473586,7 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": [
-              "ses:SendRawEmail",
-              "ses:SendTemplatedEmail"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "identity",
@@ -473607,10 +473598,7 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": [
-              "ses:SendRawEmail",
-              "ses:SendTemplatedEmail"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "template",
@@ -473622,10 +473610,7 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": [
-              "ses:SendRawEmail",
-              "ses:SendTemplatedEmail"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference/API_SendEmail.html"
@@ -477629,10 +477614,7 @@
               "ses:Recipients",
               "ses:TenantName"
             ],
-            "dependentActions": [
-              "ses:SendRawEmail",
-              "ses:SendTemplatedEmail"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "identity",
@@ -477647,10 +477629,7 @@
               "ses:Recipients",
               "ses:TenantName"
             ],
-            "dependentActions": [
-              "ses:SendRawEmail",
-              "ses:SendTemplatedEmail"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "template",
@@ -477665,10 +477644,7 @@
               "ses:Recipients",
               "ses:TenantName"
             ],
-            "dependentActions": [
-              "ses:SendRawEmail",
-              "ses:SendTemplatedEmail"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html"
