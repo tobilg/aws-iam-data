@@ -1,5 +1,5 @@
 {
-  "serviceCount": 492,
+  "serviceCount": 493,
   "services": [
     {
       "name": "AWS Billing Conductor",
@@ -76,6 +76,43 @@
       "resourceTypes": [],
       "conditionKeysCount": 0,
       "conditionKeys": []
+    },
+    {
+      "name": "AWS Cloud Extensions",
+      "servicePrefix": "cloudextensions",
+      "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudextensions.html",
+      "actionsCount": 17,
+      "actions": [
+        "CreateProfile",
+        "CreateProfileEntry",
+        "DeleteProfile",
+        "DeleteProfileEntry",
+        "GetExtension",
+        "GetProfile",
+        "GetProfileEntry",
+        "ListExtensionVersions",
+        "ListExtensions",
+        "ListProfileEntries",
+        "ListProfiles",
+        "ListTagsForResource",
+        "SyncState",
+        "TagResource",
+        "UntagResource",
+        "UpdateProfile",
+        "UpdateProfileEntry"
+      ],
+      "resourceTypesCount": 3,
+      "resourceTypes": [
+        "extension",
+        "profile",
+        "profileentry"
+      ],
+      "conditionKeysCount": 3,
+      "conditionKeys": [
+        "aws:RequestTag/${TagKey}",
+        "aws:ResourceTag/${TagKey}",
+        "aws:TagKeys"
+      ]
     },
     {
       "name": "AWS Cloud Map",
@@ -5653,7 +5690,7 @@
       "name": "AWS Elemental MediaConvert",
       "servicePrefix": "mediaconvert",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_mediaconvert.html",
-      "actionsCount": 32,
+      "actionsCount": 34,
       "actions": [
         "AssociateCertificate",
         "CancelJob",
@@ -5670,6 +5707,7 @@
         "DisassociateCertificate",
         "GetJob",
         "GetJobTemplate",
+        "GetJobsQueryResults",
         "GetPolicy",
         "GetPreset",
         "GetQueue",
@@ -5682,6 +5720,7 @@
         "Probe",
         "PutPolicy",
         "SearchJobs",
+        "StartJobsQuery",
         "TagResource",
         "UntagResource",
         "UpdateJobTemplate",
@@ -7879,7 +7918,7 @@
       "name": "AWS Identity and Access Management (IAM)",
       "servicePrefix": "iam",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html",
-      "actionsCount": 221,
+      "actionsCount": 222,
       "actions": [
         "AcceptDelegationRequest",
         "AddClientIDToOpenIDConnectProvider",
@@ -8085,6 +8124,7 @@
         "UpdateAccountPasswordPolicy",
         "UpdateAssumeRolePolicy",
         "UpdateCloudFrontPublicKey",
+        "UpdateDelegationRequest",
         "UpdateGroup",
         "UpdateLoginProfile",
         "UpdateOpenIDConnectProvider",
@@ -11331,7 +11371,7 @@
       "name": "AWS Organizations",
       "servicePrefix": "organizations",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_organizations.html",
-      "actionsCount": 63,
+      "actionsCount": 64,
       "actions": [
         "AcceptHandshake",
         "AttachPolicy",
@@ -11390,6 +11430,7 @@
         "PutResourcePolicy",
         "RegisterDelegatedAdministrator",
         "RemoveAccountFromOrganization",
+        "ResendOneTimePasscode",
         "TagResource",
         "TerminateResponsibilityTransfer",
         "UntagResource",
@@ -11580,7 +11621,7 @@
       "name": "AWS Partner Central",
       "servicePrefix": "partnercentral",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_partner-central.html",
-      "actionsCount": 199,
+      "actionsCount": 200,
       "actions": [
         "AcceptChannelHandshake",
         "AcceptConnectionInvitation",
@@ -11642,6 +11683,7 @@
         "GetBenefit",
         "GetBenefitAllocation",
         "GetBenefitApplication",
+        "GetBenefitQualification",
         "GetBusinessPlan",
         "GetBusinessPlanAttachment",
         "GetBusinessPlanAttachmentImportTask",
@@ -16639,7 +16681,7 @@
       "conditionKeys": []
     },
     {
-      "name": "AWS Marketplace Procurement Systems Integration",
+      "name": "AWS Marketplace Procurement System Integration",
       "servicePrefix": "aws-marketplace",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-procurement-integration.html",
       "actionsCount": 0,
@@ -19752,10 +19794,12 @@
       "name": "Amazon CloudWatch Logs",
       "servicePrefix": "logs",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html",
-      "actionsCount": 117,
+      "actionsCount": 120,
       "actions": [
         "AssociateKmsKey",
         "AssociateSourceToS3TableIntegration",
+        "BatchDeleteAccountUsageLimit",
+        "BatchPutAccountUsageLimit",
         "CancelExportTask",
         "CancelImportTask",
         "CreateDelivery",
@@ -19826,6 +19870,7 @@
         "GetScheduledQueryHistory",
         "GetStorageTierPolicy",
         "GetTransformer",
+        "ListAccountUsageLimits",
         "ListAggregateLogGroupSummaries",
         "ListAnomalies",
         "ListIntegrations",

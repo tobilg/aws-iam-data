@@ -573,8 +573,8 @@ condition_key_id,name,reference_url,description,type
 572,ec2:Add/userId,"",Filters access by the account id being added to a snapshot,String
 573,ec2:AllocationId,"",Filters access by the allocation ID of the Elastic IP address,String
 574,ec2:AssociatePublicIpAddress,"",Filters access by whether the user wants to associate a public IP address with the instance,Bool
-575,ec2:Attribute,"",Filters access by an attribute of a resource,String
-576,ec2:Attribute/${AttributeName},"",Filters access by an attribute being set on a resource,String
+575,ec2:Attribute,"","Filters access by an attribute of a resource, this condition key is only present when updating a single attribute",String
+576,ec2:Attribute/${AttributeName},"",Filters access by an attribute being set on a resource. This condition key only supports primitive top-level fields,String
 577,ec2:AuthenticationType,"",Filters access by the authentication type for the VPN tunnel endpoints,String
 578,ec2:AuthorizedService,"",Filters access by the AWS service that has permission to use a resource,String
 579,ec2:AuthorizedUser,"",Filters access by an IAM principal that has permission to use a resource,String

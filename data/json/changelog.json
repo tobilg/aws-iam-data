@@ -1,5 +1,55 @@
 [
   {
+    "dateOfChange": "2026-12-08",
+    "addedServices": [
+      "AWS Cloud Extensions",
+      "AWS Marketplace Procurement System Integration"
+    ],
+    "removedServices": [
+      "AWS Marketplace Procurement Systems Integration"
+    ],
+    "addedActions": {
+      "AWS Elemental MediaConvert": [
+        "mediaconvert:GetJobsQueryResults",
+        "mediaconvert:StartJobsQuery"
+      ],
+      "AWS Identity and Access Management (IAM)": [
+        "iam:UpdateDelegationRequest"
+      ],
+      "AWS Organizations": [
+        "organizations:ResendOneTimePasscode"
+      ],
+      "AWS Partner Central": [
+        "partnercentral:GetBenefitQualification"
+      ],
+      "Amazon CloudWatch Logs": [
+        "logs:BatchDeleteAccountUsageLimit",
+        "logs:BatchPutAccountUsageLimit",
+        "logs:ListAccountUsageLimits"
+      ],
+      "AWS Cloud Extensions": [
+        "cloudextensions:CreateProfile",
+        "cloudextensions:CreateProfileEntry",
+        "cloudextensions:DeleteProfile",
+        "cloudextensions:DeleteProfileEntry",
+        "cloudextensions:GetExtension",
+        "cloudextensions:GetProfile",
+        "cloudextensions:GetProfileEntry",
+        "cloudextensions:ListExtensionVersions",
+        "cloudextensions:ListExtensions",
+        "cloudextensions:ListProfileEntries",
+        "cloudextensions:ListProfiles",
+        "cloudextensions:ListTagsForResource",
+        "cloudextensions:SyncState",
+        "cloudextensions:TagResource",
+        "cloudextensions:UntagResource",
+        "cloudextensions:UpdateProfile",
+        "cloudextensions:UpdateProfileEntry"
+      ]
+    },
+    "removedActions": {}
+  },
+  {
     "dateOfChange": "2026-12-05",
     "addedServices": [],
     "removedServices": [],

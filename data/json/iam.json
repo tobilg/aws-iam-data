@@ -895,6 +895,402 @@
     "conditionKeys": []
   },
   {
+    "name": "AWS Cloud Extensions",
+    "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudextensions.html",
+    "servicePrefix": "cloudextensions",
+    "actions": [
+      {
+        "name": "CreateProfile",
+        "permissionOnly": false,
+        "description": "Grants permission to create a profile",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "profile",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "cloudextensions:TagResource",
+              "iam:PassRole"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_CreateProfile.html"
+      },
+      {
+        "name": "CreateProfileEntry",
+        "permissionOnly": false,
+        "description": "Grants permission to create a profile entry that adds an extension to a profile",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "extension",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "cloudextensions:TagResource",
+              "iam:PassRole"
+            ]
+          },
+          {
+            "resourceType": "profileentry",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "cloudextensions:TagResource",
+              "iam:PassRole"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_CreateProfileEntry.html"
+      },
+      {
+        "name": "DeleteProfile",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a profile",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "profile",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_DeleteProfile.html"
+      },
+      {
+        "name": "DeleteProfileEntry",
+        "permissionOnly": false,
+        "description": "Grants permission to remove a profile entry, removing the extension from the profile",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "profileentry",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_DeleteProfileEntry.html"
+      },
+      {
+        "name": "GetExtension",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve information about an extension",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "extension",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_GetExtension.html"
+      },
+      {
+        "name": "GetProfile",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve information about a profile",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "profile",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_GetProfile.html"
+      },
+      {
+        "name": "GetProfileEntry",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve a profile entry by its profile and entry identifiers",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "profileentry",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_GetProfileEntry.html"
+      },
+      {
+        "name": "ListExtensionVersions",
+        "permissionOnly": false,
+        "description": "Grants permission to list versions of an extension",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "extension",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListExtensionVersions.html"
+      },
+      {
+        "name": "ListExtensions",
+        "permissionOnly": false,
+        "description": "Grants permission to list extensions",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListExtensions.html"
+      },
+      {
+        "name": "ListProfileEntries",
+        "permissionOnly": false,
+        "description": "Grants permission to list profile entries for a given profile",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "profile",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListProfileEntries.html"
+      },
+      {
+        "name": "ListProfiles",
+        "permissionOnly": false,
+        "description": "Grants permission to list profiles",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListProfiles.html"
+      },
+      {
+        "name": "ListTagsForResource",
+        "permissionOnly": false,
+        "description": "Grants permission to list the tags of a Cloud Extensions resource",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "profile",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "profileentry",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListTagsForResource.html"
+      },
+      {
+        "name": "SyncState",
+        "permissionOnly": false,
+        "description": "Grants permission to the Cloud Extensions runtime to sync profile state and retrieve extension artifacts",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "profile",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager/latest/userguide/cloud-extensions-security.html#cloud-extensions-security-permissions-for-the-runtime"
+      },
+      {
+        "name": "TagResource",
+        "permissionOnly": false,
+        "description": "Grants permission to add or replace tags on a Cloud Extensions resource",
+        "accessLevel": "Tagging, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "profile",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "profileentry",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_TagResource.html"
+      },
+      {
+        "name": "UntagResource",
+        "permissionOnly": false,
+        "description": "Grants permission to remove tags from a Cloud Extensions resource",
+        "accessLevel": "Tagging, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "profile",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "profileentry",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_UntagResource.html"
+      },
+      {
+        "name": "UpdateProfile",
+        "permissionOnly": false,
+        "description": "Grants permission to update a profile",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "profile",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": [
+              "iam:PassRole"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_UpdateProfile.html"
+      },
+      {
+        "name": "UpdateProfileEntry",
+        "permissionOnly": false,
+        "description": "Grants permission to update a profile entry's configuration",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "extension",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": [
+              "iam:PassRole"
+            ]
+          },
+          {
+            "resourceType": "profileentry",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": [
+              "iam:PassRole"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_UpdateProfileEntry.html"
+      }
+    ],
+    "resourceTypes": [
+      {
+        "name": "extension",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:cloudextensions::aws:extensions/${ExtensionId}",
+        "conditionKeys": []
+      },
+      {
+        "name": "profile",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:cloudextensions:${Region}:${Account}:profiles/${ProfileId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "profileentry",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:cloudextensions:${Region}:${Account}:profiles/${ProfileId}/entries/${ProfileEntryId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      }
+    ],
+    "conditionKeys": [
+      {
+        "name": "aws:RequestTag/${TagKey}",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the tags that are passed in the request",
+        "type": "String"
+      },
+      {
+        "name": "aws:ResourceTag/${TagKey}",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the tags associated with the resource",
+        "type": "String"
+      },
+      {
+        "name": "aws:TagKeys",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the tag keys that are passed in the request",
+        "type": "ArrayOfString"
+      }
+    ]
+  },
+  {
     "name": "AWS Cloud Map",
     "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_servicediscovery.html",
     "servicePrefix": "servicediscovery",
@@ -77851,6 +78247,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/mediaconvert/latest/apireference/jobtemplates-name.html"
       },
       {
+        "name": "GetJobsQueryResults",
+        "permissionOnly": false,
+        "description": "Grants permission to get AWS Elemental MediaConvert jobs queries",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/mediaconvert/latest/apireference/jobsqueries-id.html"
+      },
+      {
         "name": "GetPolicy",
         "permissionOnly": false,
         "description": "Grants permission to get an AWS Elemental MediaConvert policy",
@@ -78065,6 +78476,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/mediaconvert/latest/apireference/search.html"
+      },
+      {
+        "name": "StartJobsQuery",
+        "permissionOnly": false,
+        "description": "Grants permission to start AWS Elemental MediaConvert jobs queries",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "Queue",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/mediaconvert/latest/apireference/jobsqueries.html"
       },
       {
         "name": "TagResource",
@@ -112070,7 +112498,6 @@
             "required": true,
             "conditionKeys": [
               "iam:DelegationDuration",
-              "iam:DelegationRequestOwner",
               "iam:NotificationChannel",
               "iam:TemplateArn"
             ],
@@ -112539,7 +112966,9 @@
             "resourceType": "oidc-provider",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}",
+              "iam:ResourceIdentityCenterInstanceArn",
+              "iam:ResourceIdentityProviderIssuers"
             ],
             "dependentActions": []
           }
@@ -112647,7 +113076,9 @@
             "resourceType": "saml-provider",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}",
+              "iam:ResourceIdentityCenterInstanceArn",
+              "iam:ResourceIdentityProviderIssuers"
             ],
             "dependentActions": []
           }
@@ -113473,9 +113904,7 @@
           {
             "resourceType": "delegation-request",
             "required": true,
-            "conditionKeys": [
-              "iam:DelegationRequestOwner"
-            ],
+            "conditionKeys": [],
             "dependentActions": []
           }
         ],
@@ -115510,6 +115939,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html"
       },
       {
+        "name": "UpdateDelegationRequest",
+        "permissionOnly": false,
+        "description": "Updates an existing delegation request with additional information",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation-request",
+            "required": true,
+            "conditionKeys": [
+              "iam:DelegationRequestOwner"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateDelegationRequest.html"
+      },
+      {
         "name": "UpdateGroup",
         "permissionOnly": false,
         "description": "Grants permission to update the name or path of the specified IAM group",
@@ -115842,9 +116288,7 @@
         "name": "delegation-request",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:iam::${Account}:delegation-request/${DelegationRequestId}",
-        "conditionKeys": [
-          "iam:DelegationRequestOwner"
-        ]
+        "conditionKeys": []
       },
       {
         "name": "federated-user",
@@ -163139,6 +163583,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/organizations/latest/APIReference/API_RemoveAccountFromOrganization.html"
       },
       {
+        "name": "ResendOneTimePasscode",
+        "permissionOnly": false,
+        "description": "Grants permission to resend the one-time passcode",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "handshake",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/organizations/latest/APIReference/API_ResendOneTimePasscode.html"
+      },
+      {
         "name": "TagResource",
         "permissionOnly": false,
         "description": "Grants permission to add one or more tags to the specified resource",
@@ -166596,6 +167055,26 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/partner-central/latest/APIReference/API_benefits_GetBenefitApplication.html"
+      },
+      {
+        "name": "GetBenefitQualification",
+        "permissionOnly": false,
+        "description": "Grants permission to get the qualification status of a benefit in AWS Partner Central",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "Benefit",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "partnercentral:Catalog",
+              "partnercentral:FulfillmentTypes",
+              "partnercentral:Programs"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/partner-central/latest/APIReference/API_benefits_GetBenefitQualification.html"
       },
       {
         "name": "GetBusinessPlan",
@@ -209930,7 +210409,7 @@
       {
         "name": "contactchannel",
         "apiReferenceUrl": "",
-        "arnPattern": "arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId}",
+        "arnPattern": "arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId}",
         "conditionKeys": []
       },
       {
@@ -229548,7 +230027,7 @@
     "conditionKeys": []
   },
   {
-    "name": "AWS Marketplace Procurement Systems Integration",
+    "name": "AWS Marketplace Procurement System Integration",
     "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-procurement-integration.html",
     "servicePrefix": "aws-marketplace",
     "actions": [],
@@ -276423,6 +276902,36 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_AssociateSourceToS3TableIntegration.html"
       },
       {
+        "name": "BatchDeleteAccountUsageLimit",
+        "permissionOnly": false,
+        "description": "Grants permission to delete account usage limits for CloudWatch Logs Insights queries in the AWS account making the request",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_BatchDeleteAccountUsageLimit.html"
+      },
+      {
+        "name": "BatchPutAccountUsageLimit",
+        "permissionOnly": false,
+        "description": "Grants permission to create or update account usage limits for CloudWatch Logs Insights queries in the AWS account making the request",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_BatchPutAccountUsageLimit.html"
+      },
+      {
         "name": "CancelExportTask",
         "permissionOnly": false,
         "description": "Grants permission to cancel an export task if it is in PENDING or RUNNING state",
@@ -277624,6 +278133,21 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetTransformer.html"
+      },
+      {
+        "name": "ListAccountUsageLimits",
+        "permissionOnly": false,
+        "description": "Grants permission to list the account usage limits for CloudWatch Logs Insights queries in the AWS account making the request, with the usage for the current month",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListAccountUsageLimits.html"
       },
       {
         "name": "ListAggregateLogGroupSummaries",
@@ -336598,13 +337122,13 @@
       {
         "name": "ec2:Attribute",
         "apiReferenceUrl": "",
-        "description": "Filters access by an attribute of a resource",
+        "description": "Filters access by an attribute of a resource, this condition key is only present when updating a single attribute",
         "type": "String"
       },
       {
         "name": "ec2:Attribute/${AttributeName}",
         "apiReferenceUrl": "",
-        "description": "Filters access by an attribute being set on a resource",
+        "description": "Filters access by an attribute being set on a resource. This condition key only supports primitive top-level fields",
         "type": "String"
       },
       {
@@ -405251,11 +405775,10 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "space",
-            "required": true,
+            "resourceType": "",
+            "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
-              "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
             "dependentActions": []
@@ -405418,11 +405941,9 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "space",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
-            ],
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
             "dependentActions": []
           }
         ],
