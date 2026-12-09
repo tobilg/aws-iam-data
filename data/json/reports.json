@@ -6,15 +6,15 @@
     },
     {
       "key": "Read Actions",
-      "value": 5870
+      "value": 5874
+    },
+    {
+      "key": "Write Actions",
+      "value": 11429
     },
     {
       "key": "List Actions",
       "value": 3825
-    },
-    {
-      "key": "Write Actions",
-      "value": 11424
     }
   ],
   "Longest action names": [
@@ -146,7 +146,7 @@
   "Most referenced resource ARNs": [
     {
       "key": "instance - arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}",
-      "value": 144
+      "value": 147
     },
     {
       "key": "userpool - arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}",
@@ -230,7 +230,7 @@
   "Services with most actions": [
     {
       "key": "Amazon EC2",
-      "value": 810
+      "value": 817
     },
     {
       "key": "Amazon SageMaker",
@@ -238,7 +238,7 @@
     },
     {
       "key": "Amazon Connect",
-      "value": 386
+      "value": 389
     },
     {
       "key": "AWS Glue",
@@ -398,7 +398,7 @@
   "Summary": [
     {
       "key": "Total number of services",
-      "value": 493
+      "value": 494
     },
     {
       "key": "Average number of actions per service",
@@ -410,11 +410,11 @@
     },
     {
       "key": "Total number of distinct resource ARNS",
-      "value": 2422
+      "value": 2420
     },
     {
       "key": "Total number of distinct condition keys",
-      "value": 1719
+      "value": 1721
     }
   ]
 }

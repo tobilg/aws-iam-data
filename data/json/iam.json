@@ -2441,6 +2441,14 @@
     ]
   },
   {
+    "name": "AWS Account Resolution Center",
+    "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account-resolution-center.html",
+    "servicePrefix": "account-resolution-center",
+    "actions": [],
+    "resourceTypes": [],
+    "conditionKeys": []
+  },
+  {
     "name": "AWS Action Recommendations",
     "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_action-recommendations.html",
     "servicePrefix": "action-recommendations",
@@ -25336,7 +25344,9 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "iam:PassRole"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/backup-external/latest/api/API_UpdateAppliance.html"
@@ -103154,6 +103164,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeHealthServiceStatusForOrganization.html"
       },
       {
+        "name": "DescribeServiceLifecycle",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve lifecycle information for AWS services",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeServiceLifecycle.html"
+      },
+      {
         "name": "DescribeTagKeys",
         "permissionOnly": false,
         "description": "Grants permission to retrieve the resource tag keys configured for an account",
@@ -118879,6 +118904,21 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_DeleteProcurementPortalPreference.html"
+      },
+      {
+        "name": "GetEinvoiceDocument",
+        "permissionOnly": false,
+        "description": "Grants permission to get an e-invoice document in a standard e-invoicing format",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetEinvoiceDocument.html"
       },
       {
         "name": "GetInvoicePDF",
@@ -174131,9 +174171,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "proton:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateServiceTemplateVersion.html"
@@ -177825,6 +177863,38 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetPolicy.html"
       },
       {
+        "name": "GetResilienceScore",
+        "permissionOnly": false,
+        "description": "Grants permission to get the resilience score of a service, or its score under a proposed scoring configuration",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "service",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetResilienceScore.html"
+      },
+      {
+        "name": "GetScoringConfiguration",
+        "permissionOnly": false,
+        "description": "Grants permission to get the active resilience scoring configuration for the account",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetScoringConfiguration.html"
+      },
+      {
         "name": "GetService",
         "permissionOnly": false,
         "description": "Grants permission to retrieve a service",
@@ -178460,6 +178530,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListServiceFunctions.html"
       },
       {
+        "name": "ListServiceScoreEvents",
+        "permissionOnly": false,
+        "description": "Grants permission to list the resilience score events of a service",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "service",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListServiceScoreEvents.html"
+      },
+      {
         "name": "ListServiceTopologyEdges",
         "permissionOnly": false,
         "description": "Grants permission to list service topology edges",
@@ -178838,6 +178925,21 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/latest/APIReference/API_PutDraftAppVersionTemplate.html"
+      },
+      {
+        "name": "PutScoringConfiguration",
+        "permissionOnly": false,
+        "description": "Grants permission to set the resilience scoring configuration for the account",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_PutScoringConfiguration.html"
       },
       {
         "name": "PutTestSources",
@@ -203538,6 +203640,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_UpdateSMBFileShareVisibility.html"
+      },
+      {
+        "name": "UpdateSMBLdapsSettings",
+        "permissionOnly": false,
+        "description": "Grants permission to update the LDAP settings for Active Directory on a file gateway",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "gateway",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_UpdateSMBLdapsSettings.html"
       },
       {
         "name": "UpdateSMBLocalGroups",
@@ -240825,6 +240944,7 @@
               "aws:TagKeys"
             ],
             "dependentActions": [
+              "appstream:TagResource",
               "iam:PassRole"
             ]
           }
@@ -271745,21 +271865,6 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateExperiment.html"
       },
       {
-        "name": "CreateIngestionEndpoint",
-        "permissionOnly": false,
-        "description": "Grants permission to create an ingestion endpoint",
-        "accessLevel": "Write",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateIngestionEndpoint.html"
-      },
-      {
         "name": "CreateIntegration",
         "permissionOnly": false,
         "description": "Grants permission to create an integration",
@@ -272170,23 +272275,6 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteExperimentRun.html"
-      },
-      {
-        "name": "DeleteIngestionEndpoint",
-        "permissionOnly": false,
-        "description": "Grants permission to delete an ingestion endpoint",
-        "accessLevel": "Write",
-        "resourceTypes": [
-          {
-            "resourceType": "ingestion-endpoint",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
-            ],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteIngestionEndpoint.html"
       },
       {
         "name": "DeleteInsightRules",
@@ -272832,23 +272920,6 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetExperimentRun.html"
-      },
-      {
-        "name": "GetIngestionEndpoint",
-        "permissionOnly": false,
-        "description": "Grants permission to get an ingestion endpoint",
-        "accessLevel": "Read",
-        "resourceTypes": [
-          {
-            "resourceType": "ingestion-endpoint",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
-            ],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetIngestionEndpoint.html"
       },
       {
         "name": "GetInsightRuleReport",
@@ -273506,21 +273577,6 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListExperiments.html"
-      },
-      {
-        "name": "ListIngestionEndpoints",
-        "permissionOnly": false,
-        "description": "Grants permission to list ingestion endpoints",
-        "accessLevel": "List",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListIngestionEndpoints.html"
       },
       {
         "name": "ListIntegrationTargets",
@@ -274902,23 +274958,6 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateExperiment.html"
       },
       {
-        "name": "UpdateIngestionEndpoint",
-        "permissionOnly": false,
-        "description": "Grants permission to update an ingestion endpoint",
-        "accessLevel": "Write",
-        "resourceTypes": [
-          {
-            "resourceType": "ingestion-endpoint",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
-            ],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateIngestionEndpoint.html"
-      },
-      {
         "name": "UpdateIntegration",
         "permissionOnly": false,
         "description": "Grants permission to update an integration",
@@ -275182,14 +275221,6 @@
         "name": "experiment",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:cloudwatch:${Region}:${Account}:experiment/${ExperimentId}",
-        "conditionKeys": [
-          "aws:ResourceTag/${TagKey}"
-        ]
-      },
-      {
-        "name": "ingestion-endpoint",
-        "apiReferenceUrl": "",
-        "arnPattern": "arn:${Partition}:cloudwatch:${Region}:${Account}:ingestion-endpoint/${IngestionEndpointName}/${IngestionEndpointId}",
         "conditionKeys": [
           "aws:ResourceTag/${TagKey}"
         ]
@@ -289080,6 +289111,33 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateFlow.html"
       },
       {
+        "name": "AssociateHoursOfOperations",
+        "permissionOnly": false,
+        "description": "Grants permission to associate parent hours of operation with a child hours of operation in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "hours-of-operation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "instance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateHoursOfOperations.html"
+      },
+      {
         "name": "AssociateInstanceStorageConfig",
         "permissionOnly": false,
         "description": "Grants permission to associate instance storage for an existing Amazon Connect instance",
@@ -292190,6 +292248,33 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateFlow.html"
       },
       {
+        "name": "DisassociateHoursOfOperations",
+        "permissionOnly": false,
+        "description": "Grants permission to disassociate parent hours of operation from a child hours of operation in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "hours-of-operation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "instance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateHoursOfOperations.html"
+      },
+      {
         "name": "DisassociateInstanceStorageConfig",
         "permissionOnly": false,
         "description": "Grants permission to disassociate instance storage for an existing Amazon Connect instance",
@@ -293057,6 +293142,33 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/console/connect/amazon-connect-console/grant-instance-permissions"
+      },
+      {
+        "name": "ListChildHoursOfOperations",
+        "permissionOnly": false,
+        "description": "Grants permission to list the child hours of operation of a parent hours of operation in an Amazon Connect instance",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "hours-of-operation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "instance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_ListChildHoursOfOperations.html"
       },
       {
         "name": "ListContactEvaluations",
@@ -295097,11 +295209,12 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "workspace",
+            "resourceType": "instance",
             "required": true,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
-              "connect:InstanceId"
+              "connect:InstanceId",
+              "connect:SearchTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -295149,10 +295262,9 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "instance",
-            "required": true,
+            "resourceType": "",
+            "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
               "connect:InstanceId"
             ],
             "dependentActions": []
@@ -298334,6 +298446,14 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "Field",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/cases/latest/APIReference/API_CreateCaseRule.html"
@@ -298393,6 +298513,14 @@
             "dependentActions": []
           },
           {
+            "resourceType": "Field",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "Layout",
             "required": true,
             "conditionKeys": [
@@ -298414,6 +298542,7 @@
             "required": true,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
+              "cases:IsBatchAction",
               "connect:UserArn"
             ],
             "dependentActions": []
@@ -298423,6 +298552,17 @@
             "required": true,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
+              "cases:IsBatchAction",
+              "connect:UserArn"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "Field",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "cases:IsBatchAction",
               "connect:UserArn"
             ],
             "dependentActions": []
@@ -298433,6 +298573,7 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "cases:CreatedBy",
+              "cases:IsBatchAction",
               "cases:RelatedItemType",
               "connect:UserArn"
             ],
@@ -298448,6 +298589,14 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
+            "resourceType": "CaseRule",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "Domain",
             "required": true,
             "conditionKeys": [
@@ -298456,8 +298605,16 @@
             "dependentActions": []
           },
           {
+            "resourceType": "Field",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "Layout",
-            "required": true,
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
@@ -298712,7 +298869,7 @@
       {
         "name": "GetCaseEventConfiguration",
         "permissionOnly": false,
-        "description": "Grants permission to retrieve information about the case event configuraton in the case domain",
+        "description": "Grants permission to retrieve information about the case event configuration in the case domain",
         "accessLevel": "Read",
         "resourceTypes": [
           {
@@ -298767,6 +298924,31 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/cases/latest/APIReference/API_GetLayout.html"
+      },
+      {
+        "name": "GetMergeCasesStatus",
+        "permissionOnly": false,
+        "description": "Grants permission to get the merge status of a case in the case domain",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "Case",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "Domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/cases/latest/APIReference/API_GetMergeCasesStatus.html"
       },
       {
         "name": "GetTemplate",
@@ -298830,7 +299012,7 @@
       {
         "name": "ListDomains",
         "permissionOnly": false,
-        "description": "Grants permission to list all domains in the aws account",
+        "description": "Grants permission to list all domains in the AWS account",
         "accessLevel": "List",
         "resourceTypes": [
           {
@@ -298946,6 +299128,14 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "Field",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/cases/latest/APIReference/API_PutCaseEventConfiguration.html"
@@ -298977,7 +299167,17 @@
             "resourceType": "Domain",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}",
+              "cases:SearchTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "Field",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "cases:SearchTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -299008,6 +299208,44 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/cases/latest/APIReference/API_SearchRelatedItems.html"
+      },
+      {
+        "name": "StartMergeCases",
+        "permissionOnly": false,
+        "description": "Grants permission to merge cases in the case domain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "Case",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:UserArn"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "Domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:UserArn"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "RelatedItem",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "cases:CreatedBy",
+              "cases:RelatedItemType",
+              "connect:UserArn"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/cases/latest/APIReference/API_StartMergeCases.html"
       },
       {
         "name": "TagResource",
@@ -299175,6 +299413,7 @@
             "required": true,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
+              "cases:IsBatchAction",
               "connect:UserArn"
             ],
             "dependentActions": []
@@ -299184,6 +299423,7 @@
             "required": true,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
+              "cases:IsBatchAction",
               "connect:UserArn"
             ],
             "dependentActions": []
@@ -299193,6 +299433,7 @@
             "required": true,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
+              "cases:IsBatchAction",
               "connect:UserArn"
             ],
             "dependentActions": []
@@ -299217,6 +299458,14 @@
           {
             "resourceType": "Domain",
             "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "Field",
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
@@ -299265,6 +299514,14 @@
             "dependentActions": []
           },
           {
+            "resourceType": "Field",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "Layout",
             "required": true,
             "conditionKeys": [
@@ -299298,6 +299555,14 @@
             "dependentActions": []
           },
           {
+            "resourceType": "Field",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "RelatedItem",
             "required": true,
             "conditionKeys": [
@@ -299317,8 +299582,32 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
+            "resourceType": "CaseRule",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "Domain",
             "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "Field",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "Layout",
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
@@ -299418,13 +299707,25 @@
       {
         "name": "cases:CreatedBy",
         "apiReferenceUrl": "",
-        "description": "Filters access by who created the the resource (user ARN or custom entity)",
+        "description": "Filters access by who created the resource (user ARN or custom entity)",
         "type": "String"
+      },
+      {
+        "name": "cases:IsBatchAction",
+        "apiReferenceUrl": "",
+        "description": "Filters access by whether the action is a batch operation",
+        "type": "Bool"
       },
       {
         "name": "cases:RelatedItemType",
         "apiReferenceUrl": "",
         "description": "Filters access by the type of related item. Possible values: Contact, Comment, File, Sla, ConnectCase, Custom",
+        "type": "String"
+      },
+      {
+        "name": "cases:SearchTag/${TagKey}",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the tag key-value pairs in the search filter of the request",
         "type": "String"
       },
       {
@@ -311650,6 +311951,26 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AcceptTransitGatewayPeeringAttachment.html"
       },
       {
+        "name": "AcceptTransitGatewaySseConnectAttachment",
+        "permissionOnly": false,
+        "description": "Grants permission to accept a transit gateway SSE Connect attachment request",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "transit-gateway-attachment",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ec2:Region",
+              "ec2:ResourceTag/${TagKey}",
+              "ec2:transitGatewayAttachmentId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AcceptTransitGatewaySseConnectAttachment.html"
+      },
+      {
         "name": "AcceptTransitGatewayVpcAttachment",
         "permissionOnly": false,
         "description": "Grants permission to accept a request to attach a VPC to a transit gateway",
@@ -313689,6 +314010,17 @@
         "description": "Grants permission to create a Capacity Reservation Fleet",
         "accessLevel": "Write",
         "resourceTypes": [
+          {
+            "resourceType": "capacity-reservation",
+            "required": false,
+            "conditionKeys": [
+              "ec2:InstanceType",
+              "ec2:Region"
+            ],
+            "dependentActions": [
+              "ec2:CreateTags"
+            ]
+          },
           {
             "resourceType": "capacity-reservation-fleet",
             "required": true,
@@ -318228,6 +318560,41 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTransitGatewayMulticastDomain.html"
       },
       {
+        "name": "CreateTransitGatewayNetworkFunctionAttachment",
+        "permissionOnly": false,
+        "description": "Grants permission to create a network function attachment that connects a transit gateway to a Gateway Load Balancer endpoint service",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "transit-gateway",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ec2:Region",
+              "ec2:ResourceTag/${TagKey}",
+              "ec2:transitGatewayId"
+            ],
+            "dependentActions": [
+              "ec2:CreateTags"
+            ]
+          },
+          {
+            "resourceType": "transit-gateway-attachment",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys",
+              "ec2:Region",
+              "ec2:transitGatewayAttachmentId"
+            ],
+            "dependentActions": [
+              "ec2:CreateTags"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTransitGatewayNetworkFunctionAttachment.html"
+      },
+      {
         "name": "CreateTransitGatewayPeeringAttachment",
         "permissionOnly": false,
         "description": "Grants permission to request a transit gateway peering attachment between a requester and accepter transit gateway",
@@ -319009,7 +319376,7 @@
               "ec2:Region",
               "ec2:VpceMultiRegion",
               "ec2:VpceServicePrivateDnsName",
-              "ec2:VpceServiceRegion"
+              "ec2:VpceSupportedRegion"
             ],
             "dependentActions": [
               "ec2:CreateTags"
@@ -322001,6 +322368,26 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteTransitGatewayMulticastDomain.html"
+      },
+      {
+        "name": "DeleteTransitGatewayNetworkFunctionAttachment",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a transit gateway network function attachment",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "transit-gateway-attachment",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ec2:Region",
+              "ec2:ResourceTag/${TagKey}",
+              "ec2:transitGatewayAttachmentId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteTransitGatewayNetworkFunctionAttachment.html"
       },
       {
         "name": "DeleteTransitGatewayPeeringAttachment",
@@ -325495,6 +325882,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayMulticastDomains.html"
       },
       {
+        "name": "DescribeTransitGatewayNetworkFunctionAttachments",
+        "permissionOnly": false,
+        "description": "Grants permission to describe one or more transit gateway network function attachments",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "ec2:Region"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayNetworkFunctionAttachments.html"
+      },
+      {
         "name": "DescribeTransitGatewayPeeringAttachments",
         "permissionOnly": false,
         "description": "Grants permission to describe one or more transit gateway peering attachments",
@@ -328209,6 +328613,66 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ExportVerifiedAccessInstanceClientConfiguration.html"
+      },
+      {
+        "name": "FailoverVolumes",
+        "permissionOnly": false,
+        "description": "Grants permission to fail over a Multi-AZ volume, or all Multi-AZ volumes attached to an instance, to their standby Availability Zone",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "instance",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ec2:AvailabilityZone",
+              "ec2:AvailabilityZoneId",
+              "ec2:CpuOptionsAmdSevSnp",
+              "ec2:EbsOptimized",
+              "ec2:InstanceAutoRecovery",
+              "ec2:InstanceBandwidthWeighting",
+              "ec2:InstanceID",
+              "ec2:InstanceMarketType",
+              "ec2:InstanceMetadataTags",
+              "ec2:InstanceProfile",
+              "ec2:InstanceType",
+              "ec2:ManagedResourceOperator",
+              "ec2:MetadataHttpEndpoint",
+              "ec2:MetadataHttpPutResponseHopLimit",
+              "ec2:MetadataHttpTokens",
+              "ec2:PlacementGroup",
+              "ec2:ProductCode",
+              "ec2:Region",
+              "ec2:ResourceTag/${TagKey}",
+              "ec2:RootDeviceType",
+              "ec2:Tenancy"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "volume",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ec2:AvailabilityZone",
+              "ec2:AvailabilityZoneId",
+              "ec2:Encrypted",
+              "ec2:ManagedResourceOperator",
+              "ec2:ParentSnapshot",
+              "ec2:ParentVolume",
+              "ec2:Region",
+              "ec2:ResourceTag/${TagKey}",
+              "ec2:VolumeID",
+              "ec2:VolumeInitializationRate",
+              "ec2:VolumeIops",
+              "ec2:VolumeSize",
+              "ec2:VolumeThroughput",
+              "ec2:VolumeType"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_FailoverVolumes.html"
       },
       {
         "name": "GetActiveVpnTunnelStatus",
@@ -331997,6 +332461,28 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyTransitGatewayMeteringPolicy.html"
       },
       {
+        "name": "ModifyTransitGatewayNetworkFunctionAttachment",
+        "permissionOnly": false,
+        "description": "Grants permission to add Availability Zones to or remove Availability Zones from a transit gateway network function attachment",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "transit-gateway-attachment",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ec2:Attribute",
+              "ec2:Attribute/${AttributeName}",
+              "ec2:Region",
+              "ec2:ResourceTag/${TagKey}",
+              "ec2:transitGatewayAttachmentId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyTransitGatewayNetworkFunctionAttachment.html"
+      },
+      {
         "name": "ModifyTransitGatewayPolicyTableEntry",
         "permissionOnly": false,
         "description": "Grants permission to modify a transit gateway policy table entry",
@@ -333348,6 +333834,26 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RejectTransitGatewayPeeringAttachment.html"
       },
       {
+        "name": "RejectTransitGatewaySseConnectAttachment",
+        "permissionOnly": false,
+        "description": "Grants permission to reject a transit gateway SSE Connect attachment request",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "transit-gateway-attachment",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ec2:Region",
+              "ec2:ResourceTag/${TagKey}",
+              "ec2:transitGatewayAttachmentId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RejectTransitGatewaySseConnectAttachment.html"
+      },
+      {
         "name": "RejectTransitGatewayVpcAttachment",
         "permissionOnly": false,
         "description": "Grants permission to reject a request to attach a VPC to a transit gateway",
@@ -334066,7 +334572,6 @@
               "aws:ResourceTag/${TagKey}",
               "ec2:AllocationId",
               "ec2:Attribute",
-              "ec2:Attribute/${AttributeName}",
               "ec2:Domain",
               "ec2:PublicIpAddress",
               "ec2:Region",
@@ -334106,7 +334611,6 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "ec2:Attribute",
-              "ec2:Attribute/${AttributeName}",
               "ec2:Owner",
               "ec2:Public",
               "ec2:Region",
@@ -334129,7 +334633,6 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "ec2:Attribute",
-              "ec2:Attribute/${AttributeName}",
               "ec2:ImageID",
               "ec2:ImageType",
               "ec2:ImageWatermarkKeys",
@@ -334217,7 +334720,6 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "ec2:Attribute",
-              "ec2:Attribute/${AttributeName}",
               "ec2:Owner",
               "ec2:ParentVolume",
               "ec2:Region",
@@ -387925,12 +388427,6 @@
         ]
       },
       {
-        "name": "LoadBalancerTlsCertificate",
-        "apiReferenceUrl": "",
-        "arnPattern": "arn:${Partition}:lightsail:${Region}:${Account}:LoadBalancerTlsCertificate/${Id}",
-        "conditionKeys": []
-      },
-      {
         "name": "RelationalDatabase",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:lightsail:${Region}:${Account}:RelationalDatabase/${Id}",
@@ -441502,21 +441998,6 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateHostedZone.html"
       },
       {
-        "name": "CreateIpGuardrailPolicy",
-        "permissionOnly": false,
-        "description": "Grants permission to create an IP guardrail policy",
-        "accessLevel": "Write",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateIpGuardrailPolicy.html"
-      },
-      {
         "name": "CreateKeySigningKey",
         "permissionOnly": false,
         "description": "Grants permission to create a new key-signing key associated with a hosted zone",
@@ -441720,21 +442201,6 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteHostedZone.html"
-      },
-      {
-        "name": "DeleteIpGuardrailPolicy",
-        "permissionOnly": false,
-        "description": "Grants permission to delete an IP guardrail policy",
-        "accessLevel": "Write",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteIpGuardrailPolicy.html"
       },
       {
         "name": "DeleteKeySigningKey",
@@ -442105,21 +442571,6 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetHostedZoneLimit.html"
       },
       {
-        "name": "GetIpGuardrailPolicy",
-        "permissionOnly": false,
-        "description": "Grants permission to get information about an IP guardrail policy",
-        "accessLevel": "Read",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetIpGuardrailPolicy.html"
-      },
-      {
         "name": "GetQueryLoggingConfig",
         "permissionOnly": false,
         "description": "Grants permission to get information about a specified configuration for DNS query logging",
@@ -442377,21 +442828,6 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListHostedZonesByVPC.html"
-      },
-      {
-        "name": "ListIpGuardrailPolicies",
-        "permissionOnly": false,
-        "description": "Grants permission to list the IP guardrail policies in an organization",
-        "accessLevel": "List",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListIpGuardrailPolicies.html"
       },
       {
         "name": "ListQueryLoggingConfigs",
@@ -442677,21 +443113,6 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHostedZoneTier.html"
       },
       {
-        "name": "UpdateIpGuardrailPolicy",
-        "permissionOnly": false,
-        "description": "Grants permission to update the rules of an IP guardrail policy",
-        "accessLevel": "Write",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateIpGuardrailPolicy.html"
-      },
-      {
         "name": "UpdateTrafficPolicyComment",
         "permissionOnly": false,
         "description": "Grants permission to update the comment for a specified traffic policy version",
@@ -442777,12 +443198,6 @@
         "name": "trafficpolicyinstance",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:route53:::trafficpolicyinstance/${Id}",
-        "conditionKeys": []
-      },
-      {
-        "name": "vpc",
-        "apiReferenceUrl": "",
-        "arnPattern": "arn:${Partition}:ec2:${Region}:${Account}:vpc/${VpcId}",
         "conditionKeys": []
       }
     ],

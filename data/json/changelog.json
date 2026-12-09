@@ -1,5 +1,63 @@
 [
   {
+    "dateOfChange": "2026-12-09",
+    "addedServices": [
+      "AWS Account Resolution Center"
+    ],
+    "removedServices": [],
+    "addedActions": {
+      "AWS Health APIs and Notifications": [
+        "health:DescribeServiceLifecycle"
+      ],
+      "AWS Invoicing Service": [
+        "invoicing:GetEinvoiceDocument"
+      ],
+      "AWS Resilience Hub": [
+        "resiliencehub:GetResilienceScore",
+        "resiliencehub:GetScoringConfiguration",
+        "resiliencehub:ListServiceScoreEvents",
+        "resiliencehub:PutScoringConfiguration"
+      ],
+      "AWS Storage Gateway": [
+        "storagegateway:UpdateSMBLdapsSettings"
+      ],
+      "Amazon Connect": [
+        "connect:AssociateHoursOfOperations",
+        "connect:DisassociateHoursOfOperations",
+        "connect:ListChildHoursOfOperations"
+      ],
+      "Amazon Connect Cases": [
+        "cases:GetMergeCasesStatus",
+        "cases:StartMergeCases"
+      ],
+      "Amazon EC2": [
+        "ec2:AcceptTransitGatewaySseConnectAttachment",
+        "ec2:CreateTransitGatewayNetworkFunctionAttachment",
+        "ec2:DeleteTransitGatewayNetworkFunctionAttachment",
+        "ec2:DescribeTransitGatewayNetworkFunctionAttachments",
+        "ec2:FailoverVolumes",
+        "ec2:ModifyTransitGatewayNetworkFunctionAttachment",
+        "ec2:RejectTransitGatewaySseConnectAttachment"
+      ]
+    },
+    "removedActions": {
+      "Amazon CloudWatch": [
+        "cloudwatch:CreateIngestionEndpoint",
+        "cloudwatch:DeleteIngestionEndpoint",
+        "cloudwatch:GetIngestionEndpoint",
+        "cloudwatch:ListIngestionEndpoints",
+        "cloudwatch:UpdateIngestionEndpoint"
+      ],
+      "Amazon Route 53": [
+        "route53:CreateIpGuardrailPolicy",
+        "route53:DeleteIpGuardrailPolicy",
+        "route53:GetIpGuardrailPolicy",
+        "route53:ListIpGuardrailPolicies",
+        "route53:UpdateIpGuardrailPolicy"
+      ]
+    }
+  },
+  {
     "dateOfChange": "2026-12-08",
     "addedServices": [
       "AWS Cloud Extensions",
