@@ -1,8 +1,8 @@
 report_name,metric_name,value
-Actions by type,Write Actions,11429
-Actions by type,Read Actions,5874
-Actions by type,List Actions,3825
-Actions by type,,1097
+Actions by type,Write Actions,11459
+Actions by type,Read Actions,5894
+Actions by type,List Actions,3843
+Actions by type,,1111
 Longest action names,license-manager-linux-subscriptions:ListRegisteredSubscriptionProviders,71
 Longest action names,license-manager-linux-subscriptions:GetRegisteredSubscriptionProvider,69
 Longest action names,network-security-manager:ListAggregateResourceSynchronizationStatuses,69
@@ -44,17 +44,17 @@ Most referenced resource ARNs,environment - arn:${Partition}:assurance:${Region}
 Most referenced resource ARNs,AgentSpace - arn:${Partition}:securityagent:${Region}:${Account}:agent-space/${AgentId},79
 Most referenced resource ARNs,rootcatalog - arn:${Partition}:glue:${Region}:${Account}:catalog,76
 Services with least actions,AWS Agent Registry Public Search and Discovery,1
-Services with least actions,AWS Marketplace Entitlement Service,1
+Services with least actions,AWS IAM Identity Center OIDC service,1
 Services with least actions,AWS Billing And Cost Management Recommended Actions,1
 Services with least actions,AWS CloudTrail Data,1
-Services with least actions,Amazon InspectorScan,1
 Services with least actions,Amazon FinSpace API,1
 Services with least actions,Amazon EKS Auth,1
 Services with least actions,AWS Marketplace Reporting,1
+Services with least actions,AWS Marketplace Entitlement Service,1
 Services with least actions,AWS Action Recommendations,1
-Services with least actions,AWS IAM Identity Center OIDC service,1
+Services with least actions,AWS IAM CODA Access,1
 Services with most actions,Amazon EC2,817
-Services with most actions,Amazon SageMaker,490
+Services with most actions,Amazon SageMaker,491
 Services with most actions,Amazon Connect,389
 Services with most actions,AWS Glue,343
 Services with most actions,Amazon Bedrock,327
@@ -93,8 +93,8 @@ Shortest service prefixes,iq,2
 Shortest service prefixes,m2,2
 Shortest service prefixes,ts,2
 Shortest service prefixes,pi,2
-Summary,Total number of distinct resource ARNS,2420
-Summary,Total number of distinct condition keys,1721
-Summary,Total number of services,494
+Summary,Total number of distinct resource ARNS,2427
+Summary,Total number of distinct condition keys,1726
+Summary,Total number of services,496
 Summary,Average number of actions per service,50
 Summary,Median number of actions per service,31

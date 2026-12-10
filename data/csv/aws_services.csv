@@ -127,369 +127,371 @@ service_id,name,prefix,reference_url
 126,AWS HealthLake,healthlake,https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html
 127,AWS HealthOmics,omics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_omics.html
 128,AWS IAM Access Analyzer,access-analyzer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_accessanalyzer.html
-129,AWS IAM CredentialBroker,credentialbroker,https://docs.aws.amazon.com/service-authorization/latest/reference/list_credentialbroker.html
-130,AWS IAM Identity Center,sso,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam-identity-center.html
-131,AWS IAM Identity Center OIDC service,sso-oauth,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html
-132,AWS IAM Identity Center directory,sso-directory,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-directory.html
-133,AWS IQ,iq,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iq.html
-134,AWS IQ Permissions,iq-permission,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iq-permission.html
-135,AWS Identity Store,identitystore,https://docs.aws.amazon.com/service-authorization/latest/reference/list_identitystore.html
-136,AWS Identity Store Auth,identitystore-auth,https://docs.aws.amazon.com/service-authorization/latest/reference/list_identitystore-auth.html
-137,AWS Identity Sync,identity-sync,https://docs.aws.amazon.com/service-authorization/latest/reference/list_identity-sync.html
-138,AWS Identity and Access Management (IAM),iam,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html
-139,AWS Identity and Access Management Roles Anywhere,rolesanywhere,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rolesanywhere.html
-140,AWS Import Export Disk Service,importexport,https://docs.aws.amazon.com/service-authorization/latest/reference/list_importexport.html
-141,AWS Interconnect,interconnect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_interconnect.html
-142,AWS Invoicing Service,invoicing,https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html
-143,AWS IoT,iot,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iot.html
-144,AWS IoT Analytics,iotanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotanalytics.html
-145,AWS IoT Core Device Advisor,iotdeviceadvisor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotdeviceadvisor.html
-146,AWS IoT Device Tester,iot-device-tester,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iot-device-tester.html
-147,AWS IoT Fleet Hub for Device Management,iotfleethub,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotfleethub.html
-148,AWS IoT FleetWise,iotfleetwise,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotfleetwise.html
-149,AWS IoT Greengrass,greengrass,https://docs.aws.amazon.com/service-authorization/latest/reference/list_greengrass.html
-150,AWS IoT Greengrass V2,greengrass,https://docs.aws.amazon.com/service-authorization/latest/reference/list_greengrassv2.html
-151,AWS IoT Jobs DataPlane,iotjobsdata,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iot-jobs-data.html
-152,AWS IoT Managed Integrations,iotmanagedintegrations,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iot-managed-integrations.html
-153,AWS IoT SiteWise,iotsitewise,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotsitewise.html
-154,AWS IoT TwinMaker,iottwinmaker,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iottwinmaker.html
-155,AWS IoT Wireless,iotwireless,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotwireless.html
-156,AWS Key Management Service,kms,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kms.html
-157,AWS Lake Formation,lakeformation,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html
-158,AWS Lambda,lambda,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html
-159,AWS Launch Wizard,launchwizard,https://docs.aws.amazon.com/service-authorization/latest/reference/list_launch-wizard.html
-160,AWS License Manager,license-manager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager.html
-161,AWS License Manager Linux Subscriptions Manager,license-manager-linux-subscriptions,https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager-linux-subscriptions.html
-162,AWS License Manager User Subscriptions,license-manager-user-subscriptions,https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager-user-subscriptions.html
-163,AWS MWAA Serverless,airflow-serverless,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mwaa-serverless.html
-164,AWS Mainframe Modernization Application Testing,apptest,https://docs.aws.amazon.com/service-authorization/latest/reference/list_apptest.html
-165,AWS Mainframe Modernization Service,m2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_m2.html
-166,AWS Management Console Mobile App,consoleapp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_consoleapp.html
-167,AWS Marketplace,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-agreement.html
-168,AWS Marketplace Catalog,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-catalog.html
-169,AWS Marketplace Commerce Analytics Service,marketplacecommerceanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplacecommerceanalytics.html
-170,AWS Marketplace Deployment Service,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-deployment.html
-171,AWS Marketplace Discovery,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-discovery.html
-172,AWS Marketplace Entitlement Service,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-entitlement.html
-173,AWS Marketplace Image Building Service,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-image-build.html
-174,AWS Marketplace Management Portal,aws-marketplace-management,https://docs.aws.amazon.com/service-authorization/latest/reference/list_aws-marketplace-management.html
-175,AWS Marketplace Metering Service,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_meteringmarketplace.html
-176,AWS Marketplace Private Marketplace,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_private-marketplace.html
-177,AWS Marketplace Procurement System Integration,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-procurement-integration.html
-178,AWS Marketplace Reporting,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-reporting.html
-179,AWS Marketplace Seller Reporting,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-seller-reporting.html
-180,AWS Marketplace Vendor Insights,vendor-insights,https://docs.aws.amazon.com/service-authorization/latest/reference/list_vendor-insights.html
-181,AWS Microservice Extractor for .NET,serviceextract,https://docs.aws.amazon.com/service-authorization/latest/reference/list_serviceextract.html
-182,AWS Migration Acceleration Program Credits,mapcredits,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mapcredits.html
-183,AWS Migration Hub,mgh,https://docs.aws.amazon.com/service-authorization/latest/reference/list_migration-hub.html
-184,AWS Migration Hub Orchestrator,migrationhub-orchestrator,https://docs.aws.amazon.com/service-authorization/latest/reference/list_migrationhuborchestrator.html
-185,AWS Migration Hub Refactor Spaces,refactor-spaces,https://docs.aws.amazon.com/service-authorization/latest/reference/list_migration-hub-refactor-spaces.html
-186,AWS Migration Hub Strategy Recommendations,migrationhub-strategy,https://docs.aws.amazon.com/service-authorization/latest/reference/list_migrationhubstrategy.html
-187,AWS Network Firewall,network-firewall,https://docs.aws.amazon.com/service-authorization/latest/reference/list_network-firewall.html
-188,AWS Network Manager,networkmanager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager.html
-189,AWS Network Manager Chat,networkmanager-chat,https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager-chat.html
-190,AWS Network Security Manager,network-security-manager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_network-security-manager.html
-191,AWS Ops Agent for FinOps,finops-agent,https://docs.aws.amazon.com/service-authorization/latest/reference/list_finops-agent.html
-192,AWS OpsWorks,opsworks,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opsworks.html
-193,AWS OpsWorks Configuration Management,opsworks-cm,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opsworks-cm.html
-194,AWS Organizations,organizations,https://docs.aws.amazon.com/service-authorization/latest/reference/list_organizations.html
-195,AWS Outposts,outposts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_outposts.html
-196,AWS Panorama,panorama,https://docs.aws.amazon.com/service-authorization/latest/reference/list_panorama.html
-197,AWS Parallel Computing Service,pcs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pcs.html
-198,AWS Partner Central,partnercentral,https://docs.aws.amazon.com/service-authorization/latest/reference/list_partner-central.html
-199,AWS Partner central account management,partnercentral-account-management,https://docs.aws.amazon.com/service-authorization/latest/reference/list_partnercentral-account-management.html
-200,AWS Payment Cryptography,payment-cryptography,https://docs.aws.amazon.com/service-authorization/latest/reference/list_payment-cryptography.html
-201,AWS Payments,payments,https://docs.aws.amazon.com/service-authorization/latest/reference/list_payments.html
-202,AWS Performance Insights,pi,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pi.html
-203,AWS Price List,pricing,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pricing.html
-204,AWS PricingPlanManager Service,pricingplanmanager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pricing-plan-manager.html
-205,AWS Private CA Connector for Active Directory,pca-connector-ad,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pca-connector-ad.html
-206,AWS Private CA Connector for SCEP,pca-connector-scep,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pca-connector-scep.html
-207,AWS Private Certificate Authority,acm-pca,https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm-pca.html
-208,AWS PrivateLink,vpce,https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpce.html
-209,AWS Proton,proton,https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html
-210,AWS Purchase Orders Console,purchase-orders,https://docs.aws.amazon.com/service-authorization/latest/reference/list_purchase-orders.html
-211,AWS RTB Fabric,rtbfabric,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rtbfabric.html
-212,AWS Recycle Bin,rbin,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rbin.html
-213,AWS Resilience Hub,resiliencehub,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resilience-hub.html
-214,AWS Resource Access Manager (RAM),ram,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ram.html
-215,AWS Resource Explorer,resource-explorer-2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-explorer-2.html
-216,AWS Resource Groups,resource-groups,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-groups.html
-217,AWS RoboMaker,robomaker,https://docs.aws.amazon.com/service-authorization/latest/reference/list_robomaker.html
-218,AWS Route 53 Global Resolver,route53globalresolver,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53globalresolver.html
-219,AWS SQL Workbench,sqlworkbench,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqlworkbench.html
-220,AWS Savings Plans,savingsplans,https://docs.aws.amazon.com/service-authorization/latest/reference/list_savingsplans.html
-221,AWS Secrets Manager,secretsmanager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_secretsmanager.html
-222,AWS Security Agent,securityagent,https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityagent.html
-223,AWS Security Hub,securityhub,https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html
-224,AWS Security Incident Response,security-ir,https://docs.aws.amazon.com/service-authorization/latest/reference/list_security-ir.html
-225,AWS Security Token Service,sts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html
-226,AWS Server Migration Service,sms,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sms.html
-227,AWS Serverless Application Repository,serverlessrepo,https://docs.aws.amazon.com/service-authorization/latest/reference/list_serverlessrepo.html
-228,AWS Service - Oracle Database@AWS,odb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_odb.html
-229,AWS Service Catalog,servicecatalog,https://docs.aws.amazon.com/service-authorization/latest/reference/list_service-catalog.html
-230,AWS Shield,shield,https://docs.aws.amazon.com/service-authorization/latest/reference/list_shield.html
-231,AWS Shield network security director,network-security-director,https://docs.aws.amazon.com/service-authorization/latest/reference/list_network-security-director.html
-232,AWS Signer,signer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_signer.html
-233,AWS Signin,signin,https://docs.aws.amazon.com/service-authorization/latest/reference/list_signin.html
-234,AWS SimSpace Weaver,simspaceweaver,https://docs.aws.amazon.com/service-authorization/latest/reference/list_simspaceweaver.html
-235,AWS Snow Device Management,snow-device-management,https://docs.aws.amazon.com/service-authorization/latest/reference/list_snow-device-management.html
-236,AWS Snowball,snowball,https://docs.aws.amazon.com/service-authorization/latest/reference/list_snowball.html
-237,AWS Startups,startups,https://docs.aws.amazon.com/service-authorization/latest/reference/list_startups.html
-238,AWS Step Functions,states,https://docs.aws.amazon.com/service-authorization/latest/reference/list_stepfunctions.html
-239,AWS Storage Gateway,storagegateway,https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html
-240,AWS Supply Chain,scn,https://docs.aws.amazon.com/service-authorization/latest/reference/list_supplychain.html
-241,AWS Support,support,https://docs.aws.amazon.com/service-authorization/latest/reference/list_support.html
-242,AWS Support App in Slack,supportapp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_support-app.html
-243,AWS Support Authorization,supportauthz,https://docs.aws.amazon.com/service-authorization/latest/reference/list_supportauthz.html
-244,AWS Support Console,support-console,https://docs.aws.amazon.com/service-authorization/latest/reference/list_support-console.html
-245,AWS Support Plans,supportplans,https://docs.aws.amazon.com/service-authorization/latest/reference/list_supportplans.html
-246,AWS Sustainability,sustainability,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sustainability.html
-247,AWS Systems Manager,ssm,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm.html
-248,AWS Systems Manager GUI Connect,ssm-guiconnect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-guiconnect.html
-249,AWS Systems Manager Incident Manager,ssm-incidents,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-incidents.html
-250,AWS Systems Manager Incident Manager Contacts,ssm-contacts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-contacts.html
-251,AWS Systems Manager Quick Setup,ssm-quicksetup,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-quicksetup.html
-252,AWS Systems Manager for SAP,ssm-sap,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-sap.html
-253,AWS Tax Settings,tax,https://docs.aws.amazon.com/service-authorization/latest/reference/list_taxsettings.html
-254,AWS Telco Network Builder,tnb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_tnb.html
-255,AWS Tiros,tiros,https://docs.aws.amazon.com/service-authorization/latest/reference/list_tiros.html
-256,AWS Transfer Family,transfer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_transfer.html
-257,AWS Transform,transform,https://docs.aws.amazon.com/service-authorization/latest/reference/list_transform.html
-258,AWS Transform custom,transform-custom,https://docs.aws.amazon.com/service-authorization/latest/reference/list_transform-custom.html
-259,AWS Trusted Advisor,trustedadvisor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_trustedadvisor.html
-260,AWS User Experience Customization,uxc,https://docs.aws.amazon.com/service-authorization/latest/reference/list_uxc.html
-261,AWS User Notifications,notifications,https://docs.aws.amazon.com/service-authorization/latest/reference/list_notifications.html
-262,AWS User Notifications Contacts,notifications-contacts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_notificationscontacts.html
-263,AWS User Subscriptions,user-subscriptions,https://docs.aws.amazon.com/service-authorization/latest/reference/list_user-subscriptions.html
-264,AWS Verified Access,verified-access,https://docs.aws.amazon.com/service-authorization/latest/reference/list_verified-access.html
-265,AWS WAF,waf,https://docs.aws.amazon.com/service-authorization/latest/reference/list_waf.html
-266,AWS WAF Regional,waf-regional,https://docs.aws.amazon.com/service-authorization/latest/reference/list_waf-regional.html
-267,AWS WAF V2,wafv2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_wafv2.html
-268,AWS Well-Architected Tool,wellarchitected,https://docs.aws.amazon.com/service-authorization/latest/reference/list_wellarchitected.html
-269,AWS Wickr,wickr,https://docs.aws.amazon.com/service-authorization/latest/reference/list_wickr.html
-270,AWS WorkSpaces Managed Instances,workspaces-instances,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-instances.html
-271,AWS Workload Telemetry Service,workload-telemetry,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workload-telemetry.html
-272,AWS X-Ray,xray,https://docs.aws.amazon.com/service-authorization/latest/reference/list_xray.html
-273,AWS reInvent event pass amount charge to customer AWS account,eventsbilltoaws,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventsbilltoaws.html
-274,AWS rePost Private,repostspace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_repostspace.html
-275,AWS service providing managed private networks,private-networks,https://docs.aws.amazon.com/service-authorization/latest/reference/list_private-networks.html
-276,Account access manager,account-access,https://docs.aws.amazon.com/service-authorization/latest/reference/list_account-access-manager.html
-277,Alexa for Business,a4b,https://docs.aws.amazon.com/service-authorization/latest/reference/list_a4b.html
-278,Amazon AI Operations,aiops,https://docs.aws.amazon.com/service-authorization/latest/reference/list_aiops.html
-279,Amazon API Gateway,execute-api,https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewaymanagementapi.html
-280,Amazon API Gateway Management,apigateway,https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigateway.html
-281,Amazon API Gateway Management V2,apigateway,https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewayv2.html
-282,Amazon ARC Region switch,arc-region-switch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_arc-region-switch.html
-283,Amazon AppFlow,appflow,https://docs.aws.amazon.com/service-authorization/latest/reference/list_appflow.html
-284,Amazon AppIntegrations,app-integrations,https://docs.aws.amazon.com/service-authorization/latest/reference/list_appintegrations.html
-285,Amazon AppStream 2.0,appstream,https://docs.aws.amazon.com/service-authorization/latest/reference/list_appstream.html
-286,Amazon Application Recovery Controller - Zonal Shift,arc-zonal-shift,https://docs.aws.amazon.com/service-authorization/latest/reference/list_arc-zonal-shift.html
-287,Amazon Athena,athena,https://docs.aws.amazon.com/service-authorization/latest/reference/list_athena.html
-288,Amazon Aurora DSQL,dsql,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dsql.html
-289,Amazon Bedrock,bedrock,https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html
-290,Amazon Bedrock Agentcore,bedrock-agentcore,https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html
-291,Amazon Bedrock Powered by AWS Mantle,bedrock-mantle,https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-mantle.html
-292,Amazon Bedrock Web Search,bedrock-websearch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-websearch.html
-293,Amazon Bio Discovery,researchstudio,https://docs.aws.amazon.com/service-authorization/latest/reference/list_researchstudio.html
-294,Amazon Braket,braket,https://docs.aws.amazon.com/service-authorization/latest/reference/list_braket.html
-295,Amazon Chime,chime,https://docs.aws.amazon.com/service-authorization/latest/reference/list_chime.html
-296,Amazon Cloud Directory,clouddirectory,https://docs.aws.amazon.com/service-authorization/latest/reference/list_clouddirectory.html
-297,Amazon CloudFront,cloudfront,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudfront.html
-298,Amazon CloudFront KeyValueStore,cloudfront-keyvaluestore,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudfront-keyvaluestore.html
-299,Amazon CloudSearch,cloudsearch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudsearch.html
-300,Amazon CloudWatch,cloudwatch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html
-301,Amazon CloudWatch Application Insights,applicationinsights,https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-insights.html
-302,Amazon CloudWatch Application Signals,application-signals,https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals.html
-303,Amazon CloudWatch Application Signals MCP Server,application-signals-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals-mcp.html
-304,Amazon CloudWatch Internet Monitor,internetmonitor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_internetmonitor.html
-305,Amazon CloudWatch Logs,logs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html
-306,Amazon CloudWatch Network Synthetic Monitor,networkmonitor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmonitor.html
-307,Amazon CloudWatch Observability Access Manager,oam,https://docs.aws.amazon.com/service-authorization/latest/reference/list_oam.html
-308,Amazon CloudWatch Observability Admin Service,observabilityadmin,https://docs.aws.amazon.com/service-authorization/latest/reference/list_observabilityadmin.html
-309,Amazon CloudWatch Synthetics,synthetics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_synthetics.html
-310,Amazon CodeCatalyst,codecatalyst,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codecatalyst.html
-311,Amazon CodeGuru,codeguru,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguru.html
-312,Amazon CodeGuru Profiler,codeguru-profiler,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguruprofiler.html
-313,Amazon CodeGuru Reviewer,codeguru-reviewer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguru-reviewer.html
-314,Amazon CodeGuru Security,codeguru-security,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguru-security.html
-315,Amazon CodeWhisperer,codewhisperer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codewhisperer.html
-316,Amazon Cognito Identity,cognito-identity,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-identity.html
-317,Amazon Cognito Sync,cognito-sync,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-sync.html
-318,Amazon Cognito User Pools,cognito-idp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html
-319,Amazon Comprehend,comprehend,https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehend.html
-320,Amazon Comprehend Medical,comprehendmedical,https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehendmedical.html
-321,Amazon Connect,connect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html
-322,Amazon Connect Cases,cases,https://docs.aws.amazon.com/service-authorization/latest/reference/list_connectcases.html
-323,Amazon Connect Customer Profiles,profile,https://docs.aws.amazon.com/service-authorization/latest/reference/list_customer-profiles.html
-324,Amazon Connect Health,health-agent,https://docs.aws.amazon.com/service-authorization/latest/reference/list_connecthealth.html
-325,Amazon Connect Outbound Campaigns,connect-campaigns,https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect-outbound-campaigns.html
-326,Amazon Connect Voice ID,voiceid,https://docs.aws.amazon.com/service-authorization/latest/reference/list_voice-id.html
-327,Amazon Data Lifecycle Manager,dlm,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dlm.html
-328,Amazon DataZone,datazone,https://docs.aws.amazon.com/service-authorization/latest/reference/list_datazone.html
-329,Amazon Detective,detective,https://docs.aws.amazon.com/service-authorization/latest/reference/list_detective.html
-330,Amazon DevOps Guru,devops-guru,https://docs.aws.amazon.com/service-authorization/latest/reference/list_devops-guru.html
-331,Amazon DocumentDB Elastic Clusters,docdb-elastic,https://docs.aws.amazon.com/service-authorization/latest/reference/list_docdb-elastic.html
-332,Amazon DynamoDB,dynamodb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html
-333,Amazon DynamoDB Accelerator (DAX),dax,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html
-334,Amazon EC2,ec2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html
-335,Amazon EC2 Auto Scaling,autoscaling,https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling.html
-336,Amazon EC2 Image Builder,imagebuilder,https://docs.aws.amazon.com/service-authorization/latest/reference/list_imagebuilder.html
-337,Amazon EC2 Instance Connect,ec2-instance-connect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2-instance-connect.html
-338,Amazon ECS MCP Service,ecs-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs-mcp.html
-339,Amazon EKS Auth,eks-auth,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks-auth.html
-340,Amazon EKS MCP Server,eks-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks-mcp.html
-341,Amazon EMR Serverless,emr-serverless,https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-serverless.html
-342,Amazon EMR on EKS (EMR Containers),emr-containers,https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-containers.html
-343,Amazon ElastiCache,elasticache,https://docs.aws.amazon.com/service-authorization/latest/reference/list_elasticache.html
-344,Amazon Elastic Block Store,ebs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ebs.html
-345,Amazon Elastic Container Registry,ecr,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr.html
-346,Amazon Elastic Container Registry Public,ecr-public,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr-public.html
-347,Amazon Elastic Container Service,ecs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html
-348,Amazon Elastic File System,elasticfilesystem,https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html
-349,Amazon Elastic File System Endpoint,elasticfilesystem-endpoint,https://docs.aws.amazon.com/service-authorization/latest/reference/list_elasticfilesystem-endpoint.html
-350,Amazon Elastic Kubernetes Service,eks,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks.html
-351,Amazon Elastic MapReduce,elasticmapreduce,https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html
-352,Amazon Elastic Transcoder,elastictranscoder,https://docs.aws.amazon.com/service-authorization/latest/reference/list_elastictranscoder.html
-353,Amazon Elastic VMware Service,evs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_evs.html
-354,Amazon EventBridge,events,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventbridge.html
-355,Amazon EventBridge Pipes,pipes,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pipes.html
-356,Amazon EventBridge Scheduler,scheduler,https://docs.aws.amazon.com/service-authorization/latest/reference/list_scheduler.html
-357,Amazon EventBridge Schemas,schemas,https://docs.aws.amazon.com/service-authorization/latest/reference/list_schemas.html
-358,Amazon FSx,fsx,https://docs.aws.amazon.com/service-authorization/latest/reference/list_fsx.html
-359,Amazon FinSpace,finspace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_finspace.html
-360,Amazon FinSpace API,finspace-api,https://docs.aws.amazon.com/service-authorization/latest/reference/list_finspace-api.html
-361,Amazon Forecast,forecast,https://docs.aws.amazon.com/service-authorization/latest/reference/list_forecast.html
-362,Amazon Fraud Detector,frauddetector,https://docs.aws.amazon.com/service-authorization/latest/reference/list_frauddetector.html
-363,Amazon FreeRTOS,freertos,https://docs.aws.amazon.com/service-authorization/latest/reference/list_freertos.html
-364,Amazon GameLift Servers,gamelift,https://docs.aws.amazon.com/service-authorization/latest/reference/list_gamelift.html
-365,Amazon GameLift Streams,gameliftstreams,https://docs.aws.amazon.com/service-authorization/latest/reference/list_gameliftstreams.html
-366,Amazon GroundTruth Labeling,groundtruthlabeling,https://docs.aws.amazon.com/service-authorization/latest/reference/list_groundtruthlabeling.html
-367,Amazon GuardDuty,guardduty,https://docs.aws.amazon.com/service-authorization/latest/reference/list_guardduty.html
-368,Amazon Honeycode,honeycode,https://docs.aws.amazon.com/service-authorization/latest/reference/list_honeycode.html
-369,Amazon Inspector,inspector,https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector.html
-370,Amazon Inspector2,inspector2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector2.html
-371,Amazon Inspector2 Telemetry Channel,inspector2-telemetry,https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector2-telemetry.html
-372,Amazon InspectorScan,inspector-scan,https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector-scan.html
-373,Amazon Interactive Video Service,ivs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_interactive-video-service.html
-374,Amazon Interactive Video Service Chat,ivschat,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ivschat.html
-375,Amazon Kendra,kendra,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kendra.html
-376,Amazon Kendra Intelligent Ranking,kendra-ranking,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kendra-ranking.html
-377,Amazon Keyspaces (for Apache Cassandra),cassandra,https://docs.aws.amazon.com/service-authorization/latest/reference/list_keyspaces.html
-378,Amazon Kinesis Analytics,kinesisanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html
-379,Amazon Kinesis Analytics V2,kinesisanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalyticsv2.html
-380,Amazon Kinesis Data Streams,kinesis,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesis.html
-381,Amazon Kinesis Firehose,firehose,https://docs.aws.amazon.com/service-authorization/latest/reference/list_firehose.html
-382,Amazon Kinesis Video Streams,kinesisvideo,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesis-video-streams.html
-383,Amazon Lex,lex,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lex.html
-384,Amazon Lex V2,lex,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lex-v2.html
-385,Amazon Lightsail,lightsail,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lightsail.html
-386,Amazon Location,geo,https://docs.aws.amazon.com/service-authorization/latest/reference/list_location.html
-387,Amazon Location Service Maps,geo-maps,https://docs.aws.amazon.com/service-authorization/latest/reference/list_geo-maps.html
-388,Amazon Location Service Places,geo-places,https://docs.aws.amazon.com/service-authorization/latest/reference/list_geo-places.html
-389,Amazon Location Service Routes,geo-routes,https://docs.aws.amazon.com/service-authorization/latest/reference/list_geo-routes.html
-390,Amazon Lookout for Equipment,lookoutequipment,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lookoutequipment.html
-391,Amazon Lookout for Metrics,lookoutmetrics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lookoutmetrics.html
-392,Amazon Lookout for Vision,lookoutvision,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lookoutvision.html
-393,Amazon MQ,mq,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mq.html
-394,Amazon Machine Learning,machinelearning,https://docs.aws.amazon.com/service-authorization/latest/reference/list_machinelearning.html
-395,Amazon Macie,macie2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_macie2.html
-396,Amazon Managed Blockchain,managedblockchain,https://docs.aws.amazon.com/service-authorization/latest/reference/list_managedblockchain.html
-397,Amazon Managed Blockchain Query,managedblockchain-query,https://docs.aws.amazon.com/service-authorization/latest/reference/list_managedblockchain-query.html
-398,Amazon Managed Grafana,grafana,https://docs.aws.amazon.com/service-authorization/latest/reference/list_grafana.html
-399,Amazon Managed Service for Prometheus,aps,https://docs.aws.amazon.com/service-authorization/latest/reference/list_amp.html
-400,Amazon Managed Streaming for Apache Kafka,kafka,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafka.html
-401,Amazon Managed Streaming for Kafka Connect,kafkaconnect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafkaconnect.html
-402,Amazon Managed Workflows for Apache Airflow,airflow,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mwaa.html
-403,Amazon Mechanical Turk,mechanicalturk,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mturk.html
-404,Amazon MemoryDB,memorydb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_memorydb.html
-405,Amazon Message Delivery Service,ec2messages,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2messages.html
-406,Amazon Message Gateway Service,ssmmessages,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssmmessages.html
-407,Amazon Mobile Analytics,mobileanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mobileanalytics.html
-408,Amazon Monitron,monitron,https://docs.aws.amazon.com/service-authorization/latest/reference/list_monitron.html
-409,Amazon Neptune,neptune-db,https://docs.aws.amazon.com/service-authorization/latest/reference/list_neptunedata.html
-410,Amazon Neptune Analytics,neptune-graph,https://docs.aws.amazon.com/service-authorization/latest/reference/list_neptune-graph.html
-411,Amazon Nimble Studio,nimble,https://docs.aws.amazon.com/service-authorization/latest/reference/list_nimble.html
-412,Amazon Nova Act,nova-act,https://docs.aws.amazon.com/service-authorization/latest/reference/list_nova-act.html
-413,Amazon One Enterprise,one,https://docs.aws.amazon.com/service-authorization/latest/reference/list_one.html
-414,Amazon OpenSearch,opensearch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html
-415,Amazon OpenSearch Ingestion,osis,https://docs.aws.amazon.com/service-authorization/latest/reference/list_osis.html
-416,Amazon OpenSearch Memory,osm,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearchmemory.html
-417,Amazon OpenSearch Serverless,aoss,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearchserverless.html
-418,Amazon OpenSearch Service,es,https://docs.aws.amazon.com/service-authorization/latest/reference/list_es.html
-419,Amazon Personalize,personalize,https://docs.aws.amazon.com/service-authorization/latest/reference/list_personalize.html
-420,Amazon Pinpoint,mobiletargeting,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint.html
-421,Amazon Pinpoint Email Service,ses,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html
-422,Amazon Pinpoint SMS and Voice Service,sms-voice,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-sms-voice.html
-423,Amazon Polly,polly,https://docs.aws.amazon.com/service-authorization/latest/reference/list_polly.html
-424,Amazon Q,q,https://docs.aws.amazon.com/service-authorization/latest/reference/list_q.html
-425,Amazon Q Business,qbusiness,https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html
-426,Amazon Q Business Q Apps,qapps,https://docs.aws.amazon.com/service-authorization/latest/reference/list_qapps.html
-427,Amazon Q Developer,qdeveloper,https://docs.aws.amazon.com/service-authorization/latest/reference/list_qdeveloper.html
-428,Amazon Q in Connect,wisdom,https://docs.aws.amazon.com/service-authorization/latest/reference/list_q-in-connect.html
-429,Amazon QLDB,qldb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_qldb.html
-430,Amazon QuickSight,quicksight,https://docs.aws.amazon.com/service-authorization/latest/reference/list_quicksight.html
-431,Amazon RDS,rds,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html
-432,Amazon RDS Data API,rds-data,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-data.html
-433,Amazon RDS IAM Authentication,rds-db,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-db.html
-434,Amazon RHEL Knowledgebase Portal,rhelkb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rhelkb.html
-435,Amazon Redshift,redshift,https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift.html
-436,Amazon Redshift Data API,redshift-data,https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift-data.html
-437,Amazon Redshift Serverless,redshift-serverless,https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift-serverless.html
-438,Amazon Rekognition,rekognition,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rekognition.html
-439,Amazon Resource Group Tagging API,tag,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resourcegroupstaggingapi.html
-440,Amazon Route 53,route53,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html
-441,Amazon Route 53 Domains,route53domains,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53domains.html
-442,Amazon Route 53 Profiles,route53profiles,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53profiles.html
-443,Amazon Route 53 Recovery Cluster,route53-recovery-cluster,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-cluster.html
-444,Amazon Route 53 Recovery Controls,route53-recovery-control-config,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-control-config.html
-445,Amazon Route 53 Recovery Readiness,route53-recovery-readiness,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-readiness.html
-446,Amazon Route 53 Resolver,route53resolver,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53resolver.html
-447,Amazon S3,s3,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html
-448,Amazon S3 Express,s3express,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html
-449,Amazon S3 Files,s3files,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3files.html
-450,Amazon S3 Files Endpoint,s3files-endpoint,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3files-endpoint.html
-451,Amazon S3 Glacier,glacier,https://docs.aws.amazon.com/service-authorization/latest/reference/list_glacier.html
-452,Amazon S3 Object Lambda,s3-object-lambda,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3-object-lambda.html
-453,Amazon S3 Tables,s3tables,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html
-454,Amazon S3 Vectors,s3vectors,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3vectors.html
-455,Amazon S3 on Outposts,s3-outposts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3outposts.html
-456,Amazon SES,ses,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html
-457,Amazon SNS,sns,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sns.html
-458,Amazon SQS,sqs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqs.html
-459,Amazon SageMaker,sagemaker,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html
-460,Amazon SageMaker Unified Studio MCP,sagemaker-unified-studio-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker-unified-studio-mcp.html
-461,Amazon SageMaker data science assistant,sagemaker-data-science-assistant,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker-data-science-assistant.html
-462,Amazon SageMaker geospatial capabilities,sagemaker-geospatial,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker-geospatial.html
-463,Amazon SageMaker with MLflow,sagemaker-mlflow,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker-mlflow.html
-464,Amazon Security Lake,securitylake,https://docs.aws.amazon.com/service-authorization/latest/reference/list_securitylake.html
-465,Amazon Simple Email Service - Mail Manager,ses,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html
-466,Amazon Simple Email Service v2,ses,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html
-467,Amazon Simple Workflow Service,swf,https://docs.aws.amazon.com/service-authorization/latest/reference/list_swf.html
-468,Amazon SimpleDB,sdb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_simpledb.html
-469,Amazon Textract,textract,https://docs.aws.amazon.com/service-authorization/latest/reference/list_textract.html
-470,Amazon Timestream,timestream,https://docs.aws.amazon.com/service-authorization/latest/reference/list_timestream.html
-471,Amazon Timestream InfluxDB,timestream-influxdb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_timestream-influxdb.html
-472,Amazon Transcribe,transcribe,https://docs.aws.amazon.com/service-authorization/latest/reference/list_transcribe.html
-473,Amazon Translate,translate,https://docs.aws.amazon.com/service-authorization/latest/reference/list_translate.html
-474,Amazon VPC Lattice,vpc-lattice,https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice.html
-475,Amazon VPC Lattice Services,vpc-lattice-svcs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice-svcs.html
-476,Amazon Verified Permissions,verifiedpermissions,https://docs.aws.amazon.com/service-authorization/latest/reference/list_verifiedpermissions.html
-477,Amazon WorkDocs,workdocs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workdocs.html
-478,Amazon WorkLink,worklink,https://docs.aws.amazon.com/service-authorization/latest/reference/list_worklink.html
-479,Amazon WorkMail,workmail,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workmail.html
-480,Amazon WorkMail Message Flow,workmailmessageflow,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workmailmessageflow.html
-481,Amazon WorkSpaces,workspaces,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces.html
-482,Amazon WorkSpaces AgentAccess MCP Server,agentaccess-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_agentaccess-mcp.html
-483,Amazon WorkSpaces Application Manager,wam,https://docs.aws.amazon.com/service-authorization/latest/reference/list_wam.html
-484,Amazon WorkSpaces Secure Browser,workspaces-web,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-web.html
-485,Amazon WorkSpaces Thin Client,thinclient,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-thin-client.html
-486,AmazonMediaImport,mediaimport,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mediaimport.html
-487,Apache Kafka APIs for Amazon MSK clusters,kafka-cluster,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafka-cluster.html
-488,Application Discovery Arsenal,arsenal,https://docs.aws.amazon.com/service-authorization/latest/reference/list_arsenal.html
-489,Claude Platform on AWS,aws-external-anthropic,https://docs.aws.amazon.com/service-authorization/latest/reference/list_aws-external-anthropic.html
-490,Database Query Metadata Service,dbqms,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dbqms.html
-491,Multi-party approval,mpa,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mpa.html
-492,Network Flow Monitor,networkflowmonitor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkflowmonitor.html
-493,Service Quotas,servicequotas,https://docs.aws.amazon.com/service-authorization/latest/reference/list_service-quotas.html
-494,Tag Editor,resource-explorer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-explorer.html
+129,AWS IAM CODA,coda,https://docs.aws.amazon.com/service-authorization/latest/reference/list_coda.html
+130,AWS IAM CODA Access,coda-access,https://docs.aws.amazon.com/service-authorization/latest/reference/list_coda-access.html
+131,AWS IAM CredentialBroker,credentialbroker,https://docs.aws.amazon.com/service-authorization/latest/reference/list_credentialbroker.html
+132,AWS IAM Identity Center,sso,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam-identity-center.html
+133,AWS IAM Identity Center OIDC service,sso-oauth,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html
+134,AWS IAM Identity Center directory,sso-directory,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-directory.html
+135,AWS IQ,iq,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iq.html
+136,AWS IQ Permissions,iq-permission,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iq-permission.html
+137,AWS Identity Store,identitystore,https://docs.aws.amazon.com/service-authorization/latest/reference/list_identitystore.html
+138,AWS Identity Store Auth,identitystore-auth,https://docs.aws.amazon.com/service-authorization/latest/reference/list_identitystore-auth.html
+139,AWS Identity Sync,identity-sync,https://docs.aws.amazon.com/service-authorization/latest/reference/list_identity-sync.html
+140,AWS Identity and Access Management (IAM),iam,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html
+141,AWS Identity and Access Management Roles Anywhere,rolesanywhere,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rolesanywhere.html
+142,AWS Import Export Disk Service,importexport,https://docs.aws.amazon.com/service-authorization/latest/reference/list_importexport.html
+143,AWS Interconnect,interconnect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_interconnect.html
+144,AWS Invoicing Service,invoicing,https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html
+145,AWS IoT,iot,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iot.html
+146,AWS IoT Analytics,iotanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotanalytics.html
+147,AWS IoT Core Device Advisor,iotdeviceadvisor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotdeviceadvisor.html
+148,AWS IoT Device Tester,iot-device-tester,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iot-device-tester.html
+149,AWS IoT Fleet Hub for Device Management,iotfleethub,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotfleethub.html
+150,AWS IoT FleetWise,iotfleetwise,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotfleetwise.html
+151,AWS IoT Greengrass,greengrass,https://docs.aws.amazon.com/service-authorization/latest/reference/list_greengrass.html
+152,AWS IoT Greengrass V2,greengrass,https://docs.aws.amazon.com/service-authorization/latest/reference/list_greengrassv2.html
+153,AWS IoT Jobs DataPlane,iotjobsdata,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iot-jobs-data.html
+154,AWS IoT Managed Integrations,iotmanagedintegrations,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iot-managed-integrations.html
+155,AWS IoT SiteWise,iotsitewise,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotsitewise.html
+156,AWS IoT TwinMaker,iottwinmaker,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iottwinmaker.html
+157,AWS IoT Wireless,iotwireless,https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotwireless.html
+158,AWS Key Management Service,kms,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kms.html
+159,AWS Lake Formation,lakeformation,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html
+160,AWS Lambda,lambda,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html
+161,AWS Launch Wizard,launchwizard,https://docs.aws.amazon.com/service-authorization/latest/reference/list_launch-wizard.html
+162,AWS License Manager,license-manager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager.html
+163,AWS License Manager Linux Subscriptions Manager,license-manager-linux-subscriptions,https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager-linux-subscriptions.html
+164,AWS License Manager User Subscriptions,license-manager-user-subscriptions,https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager-user-subscriptions.html
+165,AWS MWAA Serverless,airflow-serverless,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mwaa-serverless.html
+166,AWS Mainframe Modernization Application Testing,apptest,https://docs.aws.amazon.com/service-authorization/latest/reference/list_apptest.html
+167,AWS Mainframe Modernization Service,m2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_m2.html
+168,AWS Management Console Mobile App,consoleapp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_consoleapp.html
+169,AWS Marketplace,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-agreement.html
+170,AWS Marketplace Catalog,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-catalog.html
+171,AWS Marketplace Commerce Analytics Service,marketplacecommerceanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplacecommerceanalytics.html
+172,AWS Marketplace Deployment Service,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-deployment.html
+173,AWS Marketplace Discovery,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-discovery.html
+174,AWS Marketplace Entitlement Service,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-entitlement.html
+175,AWS Marketplace Image Building Service,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-image-build.html
+176,AWS Marketplace Management Portal,aws-marketplace-management,https://docs.aws.amazon.com/service-authorization/latest/reference/list_aws-marketplace-management.html
+177,AWS Marketplace Metering Service,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_meteringmarketplace.html
+178,AWS Marketplace Private Marketplace,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_private-marketplace.html
+179,AWS Marketplace Procurement System Integration,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-procurement-integration.html
+180,AWS Marketplace Reporting,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-reporting.html
+181,AWS Marketplace Seller Reporting,aws-marketplace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-seller-reporting.html
+182,AWS Marketplace Vendor Insights,vendor-insights,https://docs.aws.amazon.com/service-authorization/latest/reference/list_vendor-insights.html
+183,AWS Microservice Extractor for .NET,serviceextract,https://docs.aws.amazon.com/service-authorization/latest/reference/list_serviceextract.html
+184,AWS Migration Acceleration Program Credits,mapcredits,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mapcredits.html
+185,AWS Migration Hub,mgh,https://docs.aws.amazon.com/service-authorization/latest/reference/list_migration-hub.html
+186,AWS Migration Hub Orchestrator,migrationhub-orchestrator,https://docs.aws.amazon.com/service-authorization/latest/reference/list_migrationhuborchestrator.html
+187,AWS Migration Hub Refactor Spaces,refactor-spaces,https://docs.aws.amazon.com/service-authorization/latest/reference/list_migration-hub-refactor-spaces.html
+188,AWS Migration Hub Strategy Recommendations,migrationhub-strategy,https://docs.aws.amazon.com/service-authorization/latest/reference/list_migrationhubstrategy.html
+189,AWS Network Firewall,network-firewall,https://docs.aws.amazon.com/service-authorization/latest/reference/list_network-firewall.html
+190,AWS Network Manager,networkmanager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager.html
+191,AWS Network Manager Chat,networkmanager-chat,https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager-chat.html
+192,AWS Network Security Manager,network-security-manager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_network-security-manager.html
+193,AWS Ops Agent for FinOps,finops-agent,https://docs.aws.amazon.com/service-authorization/latest/reference/list_finops-agent.html
+194,AWS OpsWorks,opsworks,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opsworks.html
+195,AWS OpsWorks Configuration Management,opsworks-cm,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opsworks-cm.html
+196,AWS Organizations,organizations,https://docs.aws.amazon.com/service-authorization/latest/reference/list_organizations.html
+197,AWS Outposts,outposts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_outposts.html
+198,AWS Panorama,panorama,https://docs.aws.amazon.com/service-authorization/latest/reference/list_panorama.html
+199,AWS Parallel Computing Service,pcs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pcs.html
+200,AWS Partner Central,partnercentral,https://docs.aws.amazon.com/service-authorization/latest/reference/list_partner-central.html
+201,AWS Partner central account management,partnercentral-account-management,https://docs.aws.amazon.com/service-authorization/latest/reference/list_partnercentral-account-management.html
+202,AWS Payment Cryptography,payment-cryptography,https://docs.aws.amazon.com/service-authorization/latest/reference/list_payment-cryptography.html
+203,AWS Payments,payments,https://docs.aws.amazon.com/service-authorization/latest/reference/list_payments.html
+204,AWS Performance Insights,pi,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pi.html
+205,AWS Price List,pricing,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pricing.html
+206,AWS PricingPlanManager Service,pricingplanmanager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pricing-plan-manager.html
+207,AWS Private CA Connector for Active Directory,pca-connector-ad,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pca-connector-ad.html
+208,AWS Private CA Connector for SCEP,pca-connector-scep,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pca-connector-scep.html
+209,AWS Private Certificate Authority,acm-pca,https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm-pca.html
+210,AWS PrivateLink,vpce,https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpce.html
+211,AWS Proton,proton,https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html
+212,AWS Purchase Orders Console,purchase-orders,https://docs.aws.amazon.com/service-authorization/latest/reference/list_purchase-orders.html
+213,AWS RTB Fabric,rtbfabric,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rtbfabric.html
+214,AWS Recycle Bin,rbin,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rbin.html
+215,AWS Resilience Hub,resiliencehub,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resilience-hub.html
+216,AWS Resource Access Manager (RAM),ram,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ram.html
+217,AWS Resource Explorer,resource-explorer-2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-explorer-2.html
+218,AWS Resource Groups,resource-groups,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-groups.html
+219,AWS RoboMaker,robomaker,https://docs.aws.amazon.com/service-authorization/latest/reference/list_robomaker.html
+220,AWS Route 53 Global Resolver,route53globalresolver,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53globalresolver.html
+221,AWS SQL Workbench,sqlworkbench,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqlworkbench.html
+222,AWS Savings Plans,savingsplans,https://docs.aws.amazon.com/service-authorization/latest/reference/list_savingsplans.html
+223,AWS Secrets Manager,secretsmanager,https://docs.aws.amazon.com/service-authorization/latest/reference/list_secretsmanager.html
+224,AWS Security Agent,securityagent,https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityagent.html
+225,AWS Security Hub,securityhub,https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html
+226,AWS Security Incident Response,security-ir,https://docs.aws.amazon.com/service-authorization/latest/reference/list_security-ir.html
+227,AWS Security Token Service,sts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html
+228,AWS Server Migration Service,sms,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sms.html
+229,AWS Serverless Application Repository,serverlessrepo,https://docs.aws.amazon.com/service-authorization/latest/reference/list_serverlessrepo.html
+230,AWS Service - Oracle Database@AWS,odb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_odb.html
+231,AWS Service Catalog,servicecatalog,https://docs.aws.amazon.com/service-authorization/latest/reference/list_service-catalog.html
+232,AWS Shield,shield,https://docs.aws.amazon.com/service-authorization/latest/reference/list_shield.html
+233,AWS Shield network security director,network-security-director,https://docs.aws.amazon.com/service-authorization/latest/reference/list_network-security-director.html
+234,AWS Signer,signer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_signer.html
+235,AWS Signin,signin,https://docs.aws.amazon.com/service-authorization/latest/reference/list_signin.html
+236,AWS SimSpace Weaver,simspaceweaver,https://docs.aws.amazon.com/service-authorization/latest/reference/list_simspaceweaver.html
+237,AWS Snow Device Management,snow-device-management,https://docs.aws.amazon.com/service-authorization/latest/reference/list_snow-device-management.html
+238,AWS Snowball,snowball,https://docs.aws.amazon.com/service-authorization/latest/reference/list_snowball.html
+239,AWS Startups,startups,https://docs.aws.amazon.com/service-authorization/latest/reference/list_startups.html
+240,AWS Step Functions,states,https://docs.aws.amazon.com/service-authorization/latest/reference/list_stepfunctions.html
+241,AWS Storage Gateway,storagegateway,https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html
+242,AWS Supply Chain,scn,https://docs.aws.amazon.com/service-authorization/latest/reference/list_supplychain.html
+243,AWS Support,support,https://docs.aws.amazon.com/service-authorization/latest/reference/list_support.html
+244,AWS Support App in Slack,supportapp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_support-app.html
+245,AWS Support Authorization,supportauthz,https://docs.aws.amazon.com/service-authorization/latest/reference/list_supportauthz.html
+246,AWS Support Console,support-console,https://docs.aws.amazon.com/service-authorization/latest/reference/list_support-console.html
+247,AWS Support Plans,supportplans,https://docs.aws.amazon.com/service-authorization/latest/reference/list_supportplans.html
+248,AWS Sustainability,sustainability,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sustainability.html
+249,AWS Systems Manager,ssm,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm.html
+250,AWS Systems Manager GUI Connect,ssm-guiconnect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-guiconnect.html
+251,AWS Systems Manager Incident Manager,ssm-incidents,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-incidents.html
+252,AWS Systems Manager Incident Manager Contacts,ssm-contacts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-contacts.html
+253,AWS Systems Manager Quick Setup,ssm-quicksetup,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-quicksetup.html
+254,AWS Systems Manager for SAP,ssm-sap,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-sap.html
+255,AWS Tax Settings,tax,https://docs.aws.amazon.com/service-authorization/latest/reference/list_taxsettings.html
+256,AWS Telco Network Builder,tnb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_tnb.html
+257,AWS Tiros,tiros,https://docs.aws.amazon.com/service-authorization/latest/reference/list_tiros.html
+258,AWS Transfer Family,transfer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_transfer.html
+259,AWS Transform,transform,https://docs.aws.amazon.com/service-authorization/latest/reference/list_transform.html
+260,AWS Transform custom,transform-custom,https://docs.aws.amazon.com/service-authorization/latest/reference/list_transform-custom.html
+261,AWS Trusted Advisor,trustedadvisor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_trustedadvisor.html
+262,AWS User Experience Customization,uxc,https://docs.aws.amazon.com/service-authorization/latest/reference/list_uxc.html
+263,AWS User Notifications,notifications,https://docs.aws.amazon.com/service-authorization/latest/reference/list_notifications.html
+264,AWS User Notifications Contacts,notifications-contacts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_notificationscontacts.html
+265,AWS User Subscriptions,user-subscriptions,https://docs.aws.amazon.com/service-authorization/latest/reference/list_user-subscriptions.html
+266,AWS Verified Access,verified-access,https://docs.aws.amazon.com/service-authorization/latest/reference/list_verified-access.html
+267,AWS WAF,waf,https://docs.aws.amazon.com/service-authorization/latest/reference/list_waf.html
+268,AWS WAF Regional,waf-regional,https://docs.aws.amazon.com/service-authorization/latest/reference/list_waf-regional.html
+269,AWS WAF V2,wafv2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_wafv2.html
+270,AWS Well-Architected Tool,wellarchitected,https://docs.aws.amazon.com/service-authorization/latest/reference/list_wellarchitected.html
+271,AWS Wickr,wickr,https://docs.aws.amazon.com/service-authorization/latest/reference/list_wickr.html
+272,AWS WorkSpaces Managed Instances,workspaces-instances,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-instances.html
+273,AWS Workload Telemetry Service,workload-telemetry,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workload-telemetry.html
+274,AWS X-Ray,xray,https://docs.aws.amazon.com/service-authorization/latest/reference/list_xray.html
+275,AWS reInvent event pass amount charge to customer AWS account,eventsbilltoaws,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventsbilltoaws.html
+276,AWS rePost Private,repostspace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_repostspace.html
+277,AWS service providing managed private networks,private-networks,https://docs.aws.amazon.com/service-authorization/latest/reference/list_private-networks.html
+278,Account access manager,account-access,https://docs.aws.amazon.com/service-authorization/latest/reference/list_account-access-manager.html
+279,Alexa for Business,a4b,https://docs.aws.amazon.com/service-authorization/latest/reference/list_a4b.html
+280,Amazon AI Operations,aiops,https://docs.aws.amazon.com/service-authorization/latest/reference/list_aiops.html
+281,Amazon API Gateway,execute-api,https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewaymanagementapi.html
+282,Amazon API Gateway Management,apigateway,https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigateway.html
+283,Amazon API Gateway Management V2,apigateway,https://docs.aws.amazon.com/service-authorization/latest/reference/list_apigatewayv2.html
+284,Amazon ARC Region switch,arc-region-switch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_arc-region-switch.html
+285,Amazon AppFlow,appflow,https://docs.aws.amazon.com/service-authorization/latest/reference/list_appflow.html
+286,Amazon AppIntegrations,app-integrations,https://docs.aws.amazon.com/service-authorization/latest/reference/list_appintegrations.html
+287,Amazon AppStream 2.0,appstream,https://docs.aws.amazon.com/service-authorization/latest/reference/list_appstream.html
+288,Amazon Application Recovery Controller - Zonal Shift,arc-zonal-shift,https://docs.aws.amazon.com/service-authorization/latest/reference/list_arc-zonal-shift.html
+289,Amazon Athena,athena,https://docs.aws.amazon.com/service-authorization/latest/reference/list_athena.html
+290,Amazon Aurora DSQL,dsql,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dsql.html
+291,Amazon Bedrock,bedrock,https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html
+292,Amazon Bedrock Agentcore,bedrock-agentcore,https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html
+293,Amazon Bedrock Powered by AWS Mantle,bedrock-mantle,https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-mantle.html
+294,Amazon Bedrock Web Search,bedrock-websearch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-websearch.html
+295,Amazon Bio Discovery,researchstudio,https://docs.aws.amazon.com/service-authorization/latest/reference/list_researchstudio.html
+296,Amazon Braket,braket,https://docs.aws.amazon.com/service-authorization/latest/reference/list_braket.html
+297,Amazon Chime,chime,https://docs.aws.amazon.com/service-authorization/latest/reference/list_chime.html
+298,Amazon Cloud Directory,clouddirectory,https://docs.aws.amazon.com/service-authorization/latest/reference/list_clouddirectory.html
+299,Amazon CloudFront,cloudfront,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudfront.html
+300,Amazon CloudFront KeyValueStore,cloudfront-keyvaluestore,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudfront-keyvaluestore.html
+301,Amazon CloudSearch,cloudsearch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudsearch.html
+302,Amazon CloudWatch,cloudwatch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html
+303,Amazon CloudWatch Application Insights,applicationinsights,https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-insights.html
+304,Amazon CloudWatch Application Signals,application-signals,https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals.html
+305,Amazon CloudWatch Application Signals MCP Server,application-signals-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals-mcp.html
+306,Amazon CloudWatch Internet Monitor,internetmonitor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_internetmonitor.html
+307,Amazon CloudWatch Logs,logs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html
+308,Amazon CloudWatch Network Synthetic Monitor,networkmonitor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmonitor.html
+309,Amazon CloudWatch Observability Access Manager,oam,https://docs.aws.amazon.com/service-authorization/latest/reference/list_oam.html
+310,Amazon CloudWatch Observability Admin Service,observabilityadmin,https://docs.aws.amazon.com/service-authorization/latest/reference/list_observabilityadmin.html
+311,Amazon CloudWatch Synthetics,synthetics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_synthetics.html
+312,Amazon CodeCatalyst,codecatalyst,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codecatalyst.html
+313,Amazon CodeGuru,codeguru,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguru.html
+314,Amazon CodeGuru Profiler,codeguru-profiler,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguruprofiler.html
+315,Amazon CodeGuru Reviewer,codeguru-reviewer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguru-reviewer.html
+316,Amazon CodeGuru Security,codeguru-security,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguru-security.html
+317,Amazon CodeWhisperer,codewhisperer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_codewhisperer.html
+318,Amazon Cognito Identity,cognito-identity,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-identity.html
+319,Amazon Cognito Sync,cognito-sync,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-sync.html
+320,Amazon Cognito User Pools,cognito-idp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html
+321,Amazon Comprehend,comprehend,https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehend.html
+322,Amazon Comprehend Medical,comprehendmedical,https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehendmedical.html
+323,Amazon Connect,connect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html
+324,Amazon Connect Cases,cases,https://docs.aws.amazon.com/service-authorization/latest/reference/list_connectcases.html
+325,Amazon Connect Customer Profiles,profile,https://docs.aws.amazon.com/service-authorization/latest/reference/list_customer-profiles.html
+326,Amazon Connect Health,health-agent,https://docs.aws.amazon.com/service-authorization/latest/reference/list_connecthealth.html
+327,Amazon Connect Outbound Campaigns,connect-campaigns,https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect-outbound-campaigns.html
+328,Amazon Connect Voice ID,voiceid,https://docs.aws.amazon.com/service-authorization/latest/reference/list_voice-id.html
+329,Amazon Data Lifecycle Manager,dlm,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dlm.html
+330,Amazon DataZone,datazone,https://docs.aws.amazon.com/service-authorization/latest/reference/list_datazone.html
+331,Amazon Detective,detective,https://docs.aws.amazon.com/service-authorization/latest/reference/list_detective.html
+332,Amazon DevOps Guru,devops-guru,https://docs.aws.amazon.com/service-authorization/latest/reference/list_devops-guru.html
+333,Amazon DocumentDB Elastic Clusters,docdb-elastic,https://docs.aws.amazon.com/service-authorization/latest/reference/list_docdb-elastic.html
+334,Amazon DynamoDB,dynamodb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html
+335,Amazon DynamoDB Accelerator (DAX),dax,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html
+336,Amazon EC2,ec2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html
+337,Amazon EC2 Auto Scaling,autoscaling,https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling.html
+338,Amazon EC2 Image Builder,imagebuilder,https://docs.aws.amazon.com/service-authorization/latest/reference/list_imagebuilder.html
+339,Amazon EC2 Instance Connect,ec2-instance-connect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2-instance-connect.html
+340,Amazon ECS MCP Service,ecs-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs-mcp.html
+341,Amazon EKS Auth,eks-auth,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks-auth.html
+342,Amazon EKS MCP Server,eks-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks-mcp.html
+343,Amazon EMR Serverless,emr-serverless,https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-serverless.html
+344,Amazon EMR on EKS (EMR Containers),emr-containers,https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-containers.html
+345,Amazon ElastiCache,elasticache,https://docs.aws.amazon.com/service-authorization/latest/reference/list_elasticache.html
+346,Amazon Elastic Block Store,ebs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ebs.html
+347,Amazon Elastic Container Registry,ecr,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr.html
+348,Amazon Elastic Container Registry Public,ecr-public,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr-public.html
+349,Amazon Elastic Container Service,ecs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html
+350,Amazon Elastic File System,elasticfilesystem,https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html
+351,Amazon Elastic File System Endpoint,elasticfilesystem-endpoint,https://docs.aws.amazon.com/service-authorization/latest/reference/list_elasticfilesystem-endpoint.html
+352,Amazon Elastic Kubernetes Service,eks,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks.html
+353,Amazon Elastic MapReduce,elasticmapreduce,https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html
+354,Amazon Elastic Transcoder,elastictranscoder,https://docs.aws.amazon.com/service-authorization/latest/reference/list_elastictranscoder.html
+355,Amazon Elastic VMware Service,evs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_evs.html
+356,Amazon EventBridge,events,https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventbridge.html
+357,Amazon EventBridge Pipes,pipes,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pipes.html
+358,Amazon EventBridge Scheduler,scheduler,https://docs.aws.amazon.com/service-authorization/latest/reference/list_scheduler.html
+359,Amazon EventBridge Schemas,schemas,https://docs.aws.amazon.com/service-authorization/latest/reference/list_schemas.html
+360,Amazon FSx,fsx,https://docs.aws.amazon.com/service-authorization/latest/reference/list_fsx.html
+361,Amazon FinSpace,finspace,https://docs.aws.amazon.com/service-authorization/latest/reference/list_finspace.html
+362,Amazon FinSpace API,finspace-api,https://docs.aws.amazon.com/service-authorization/latest/reference/list_finspace-api.html
+363,Amazon Forecast,forecast,https://docs.aws.amazon.com/service-authorization/latest/reference/list_forecast.html
+364,Amazon Fraud Detector,frauddetector,https://docs.aws.amazon.com/service-authorization/latest/reference/list_frauddetector.html
+365,Amazon FreeRTOS,freertos,https://docs.aws.amazon.com/service-authorization/latest/reference/list_freertos.html
+366,Amazon GameLift Servers,gamelift,https://docs.aws.amazon.com/service-authorization/latest/reference/list_gamelift.html
+367,Amazon GameLift Streams,gameliftstreams,https://docs.aws.amazon.com/service-authorization/latest/reference/list_gameliftstreams.html
+368,Amazon GroundTruth Labeling,groundtruthlabeling,https://docs.aws.amazon.com/service-authorization/latest/reference/list_groundtruthlabeling.html
+369,Amazon GuardDuty,guardduty,https://docs.aws.amazon.com/service-authorization/latest/reference/list_guardduty.html
+370,Amazon Honeycode,honeycode,https://docs.aws.amazon.com/service-authorization/latest/reference/list_honeycode.html
+371,Amazon Inspector,inspector,https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector.html
+372,Amazon Inspector2,inspector2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector2.html
+373,Amazon Inspector2 Telemetry Channel,inspector2-telemetry,https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector2-telemetry.html
+374,Amazon InspectorScan,inspector-scan,https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector-scan.html
+375,Amazon Interactive Video Service,ivs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_interactive-video-service.html
+376,Amazon Interactive Video Service Chat,ivschat,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ivschat.html
+377,Amazon Kendra,kendra,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kendra.html
+378,Amazon Kendra Intelligent Ranking,kendra-ranking,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kendra-ranking.html
+379,Amazon Keyspaces (for Apache Cassandra),cassandra,https://docs.aws.amazon.com/service-authorization/latest/reference/list_keyspaces.html
+380,Amazon Kinesis Analytics,kinesisanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html
+381,Amazon Kinesis Analytics V2,kinesisanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalyticsv2.html
+382,Amazon Kinesis Data Streams,kinesis,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesis.html
+383,Amazon Kinesis Firehose,firehose,https://docs.aws.amazon.com/service-authorization/latest/reference/list_firehose.html
+384,Amazon Kinesis Video Streams,kinesisvideo,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesis-video-streams.html
+385,Amazon Lex,lex,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lex.html
+386,Amazon Lex V2,lex,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lex-v2.html
+387,Amazon Lightsail,lightsail,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lightsail.html
+388,Amazon Location,geo,https://docs.aws.amazon.com/service-authorization/latest/reference/list_location.html
+389,Amazon Location Service Maps,geo-maps,https://docs.aws.amazon.com/service-authorization/latest/reference/list_geo-maps.html
+390,Amazon Location Service Places,geo-places,https://docs.aws.amazon.com/service-authorization/latest/reference/list_geo-places.html
+391,Amazon Location Service Routes,geo-routes,https://docs.aws.amazon.com/service-authorization/latest/reference/list_geo-routes.html
+392,Amazon Lookout for Equipment,lookoutequipment,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lookoutequipment.html
+393,Amazon Lookout for Metrics,lookoutmetrics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lookoutmetrics.html
+394,Amazon Lookout for Vision,lookoutvision,https://docs.aws.amazon.com/service-authorization/latest/reference/list_lookoutvision.html
+395,Amazon MQ,mq,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mq.html
+396,Amazon Machine Learning,machinelearning,https://docs.aws.amazon.com/service-authorization/latest/reference/list_machinelearning.html
+397,Amazon Macie,macie2,https://docs.aws.amazon.com/service-authorization/latest/reference/list_macie2.html
+398,Amazon Managed Blockchain,managedblockchain,https://docs.aws.amazon.com/service-authorization/latest/reference/list_managedblockchain.html
+399,Amazon Managed Blockchain Query,managedblockchain-query,https://docs.aws.amazon.com/service-authorization/latest/reference/list_managedblockchain-query.html
+400,Amazon Managed Grafana,grafana,https://docs.aws.amazon.com/service-authorization/latest/reference/list_grafana.html
+401,Amazon Managed Service for Prometheus,aps,https://docs.aws.amazon.com/service-authorization/latest/reference/list_amp.html
+402,Amazon Managed Streaming for Apache Kafka,kafka,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafka.html
+403,Amazon Managed Streaming for Kafka Connect,kafkaconnect,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafkaconnect.html
+404,Amazon Managed Workflows for Apache Airflow,airflow,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mwaa.html
+405,Amazon Mechanical Turk,mechanicalturk,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mturk.html
+406,Amazon MemoryDB,memorydb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_memorydb.html
+407,Amazon Message Delivery Service,ec2messages,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2messages.html
+408,Amazon Message Gateway Service,ssmmessages,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssmmessages.html
+409,Amazon Mobile Analytics,mobileanalytics,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mobileanalytics.html
+410,Amazon Monitron,monitron,https://docs.aws.amazon.com/service-authorization/latest/reference/list_monitron.html
+411,Amazon Neptune,neptune-db,https://docs.aws.amazon.com/service-authorization/latest/reference/list_neptunedata.html
+412,Amazon Neptune Analytics,neptune-graph,https://docs.aws.amazon.com/service-authorization/latest/reference/list_neptune-graph.html
+413,Amazon Nimble Studio,nimble,https://docs.aws.amazon.com/service-authorization/latest/reference/list_nimble.html
+414,Amazon Nova Act,nova-act,https://docs.aws.amazon.com/service-authorization/latest/reference/list_nova-act.html
+415,Amazon One Enterprise,one,https://docs.aws.amazon.com/service-authorization/latest/reference/list_one.html
+416,Amazon OpenSearch,opensearch,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html
+417,Amazon OpenSearch Ingestion,osis,https://docs.aws.amazon.com/service-authorization/latest/reference/list_osis.html
+418,Amazon OpenSearch Memory,osm,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearchmemory.html
+419,Amazon OpenSearch Serverless,aoss,https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearchserverless.html
+420,Amazon OpenSearch Service,es,https://docs.aws.amazon.com/service-authorization/latest/reference/list_es.html
+421,Amazon Personalize,personalize,https://docs.aws.amazon.com/service-authorization/latest/reference/list_personalize.html
+422,Amazon Pinpoint,mobiletargeting,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint.html
+423,Amazon Pinpoint Email Service,ses,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html
+424,Amazon Pinpoint SMS and Voice Service,sms-voice,https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-sms-voice.html
+425,Amazon Polly,polly,https://docs.aws.amazon.com/service-authorization/latest/reference/list_polly.html
+426,Amazon Q,q,https://docs.aws.amazon.com/service-authorization/latest/reference/list_q.html
+427,Amazon Q Business,qbusiness,https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html
+428,Amazon Q Business Q Apps,qapps,https://docs.aws.amazon.com/service-authorization/latest/reference/list_qapps.html
+429,Amazon Q Developer,qdeveloper,https://docs.aws.amazon.com/service-authorization/latest/reference/list_qdeveloper.html
+430,Amazon Q in Connect,wisdom,https://docs.aws.amazon.com/service-authorization/latest/reference/list_q-in-connect.html
+431,Amazon QLDB,qldb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_qldb.html
+432,Amazon QuickSight,quicksight,https://docs.aws.amazon.com/service-authorization/latest/reference/list_quicksight.html
+433,Amazon RDS,rds,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html
+434,Amazon RDS Data API,rds-data,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-data.html
+435,Amazon RDS IAM Authentication,rds-db,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-db.html
+436,Amazon RHEL Knowledgebase Portal,rhelkb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rhelkb.html
+437,Amazon Redshift,redshift,https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift.html
+438,Amazon Redshift Data API,redshift-data,https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift-data.html
+439,Amazon Redshift Serverless,redshift-serverless,https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift-serverless.html
+440,Amazon Rekognition,rekognition,https://docs.aws.amazon.com/service-authorization/latest/reference/list_rekognition.html
+441,Amazon Resource Group Tagging API,tag,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resourcegroupstaggingapi.html
+442,Amazon Route 53,route53,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html
+443,Amazon Route 53 Domains,route53domains,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53domains.html
+444,Amazon Route 53 Profiles,route53profiles,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53profiles.html
+445,Amazon Route 53 Recovery Cluster,route53-recovery-cluster,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-cluster.html
+446,Amazon Route 53 Recovery Controls,route53-recovery-control-config,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-control-config.html
+447,Amazon Route 53 Recovery Readiness,route53-recovery-readiness,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53-recovery-readiness.html
+448,Amazon Route 53 Resolver,route53resolver,https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53resolver.html
+449,Amazon S3,s3,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html
+450,Amazon S3 Express,s3express,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html
+451,Amazon S3 Files,s3files,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3files.html
+452,Amazon S3 Files Endpoint,s3files-endpoint,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3files-endpoint.html
+453,Amazon S3 Glacier,glacier,https://docs.aws.amazon.com/service-authorization/latest/reference/list_glacier.html
+454,Amazon S3 Object Lambda,s3-object-lambda,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3-object-lambda.html
+455,Amazon S3 Tables,s3tables,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html
+456,Amazon S3 Vectors,s3vectors,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3vectors.html
+457,Amazon S3 on Outposts,s3-outposts,https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3outposts.html
+458,Amazon SES,ses,https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html
+459,Amazon SNS,sns,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sns.html
+460,Amazon SQS,sqs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqs.html
+461,Amazon SageMaker,sagemaker,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html
+462,Amazon SageMaker Unified Studio MCP,sagemaker-unified-studio-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker-unified-studio-mcp.html
+463,Amazon SageMaker data science assistant,sagemaker-data-science-assistant,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker-data-science-assistant.html
+464,Amazon SageMaker geospatial capabilities,sagemaker-geospatial,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker-geospatial.html
+465,Amazon SageMaker with MLflow,sagemaker-mlflow,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker-mlflow.html
+466,Amazon Security Lake,securitylake,https://docs.aws.amazon.com/service-authorization/latest/reference/list_securitylake.html
+467,Amazon Simple Email Service - Mail Manager,ses,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html
+468,Amazon Simple Email Service v2,ses,https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html
+469,Amazon Simple Workflow Service,swf,https://docs.aws.amazon.com/service-authorization/latest/reference/list_swf.html
+470,Amazon SimpleDB,sdb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_simpledb.html
+471,Amazon Textract,textract,https://docs.aws.amazon.com/service-authorization/latest/reference/list_textract.html
+472,Amazon Timestream,timestream,https://docs.aws.amazon.com/service-authorization/latest/reference/list_timestream.html
+473,Amazon Timestream InfluxDB,timestream-influxdb,https://docs.aws.amazon.com/service-authorization/latest/reference/list_timestream-influxdb.html
+474,Amazon Transcribe,transcribe,https://docs.aws.amazon.com/service-authorization/latest/reference/list_transcribe.html
+475,Amazon Translate,translate,https://docs.aws.amazon.com/service-authorization/latest/reference/list_translate.html
+476,Amazon VPC Lattice,vpc-lattice,https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice.html
+477,Amazon VPC Lattice Services,vpc-lattice-svcs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice-svcs.html
+478,Amazon Verified Permissions,verifiedpermissions,https://docs.aws.amazon.com/service-authorization/latest/reference/list_verifiedpermissions.html
+479,Amazon WorkDocs,workdocs,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workdocs.html
+480,Amazon WorkLink,worklink,https://docs.aws.amazon.com/service-authorization/latest/reference/list_worklink.html
+481,Amazon WorkMail,workmail,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workmail.html
+482,Amazon WorkMail Message Flow,workmailmessageflow,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workmailmessageflow.html
+483,Amazon WorkSpaces,workspaces,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces.html
+484,Amazon WorkSpaces AgentAccess MCP Server,agentaccess-mcp,https://docs.aws.amazon.com/service-authorization/latest/reference/list_agentaccess-mcp.html
+485,Amazon WorkSpaces Application Manager,wam,https://docs.aws.amazon.com/service-authorization/latest/reference/list_wam.html
+486,Amazon WorkSpaces Secure Browser,workspaces-web,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-web.html
+487,Amazon WorkSpaces Thin Client,thinclient,https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-thin-client.html
+488,AmazonMediaImport,mediaimport,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mediaimport.html
+489,Apache Kafka APIs for Amazon MSK clusters,kafka-cluster,https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafka-cluster.html
+490,Application Discovery Arsenal,arsenal,https://docs.aws.amazon.com/service-authorization/latest/reference/list_arsenal.html
+491,Claude Platform on AWS,aws-external-anthropic,https://docs.aws.amazon.com/service-authorization/latest/reference/list_aws-external-anthropic.html
+492,Database Query Metadata Service,dbqms,https://docs.aws.amazon.com/service-authorization/latest/reference/list_dbqms.html
+493,Multi-party approval,mpa,https://docs.aws.amazon.com/service-authorization/latest/reference/list_mpa.html
+494,Network Flow Monitor,networkflowmonitor,https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkflowmonitor.html
+495,Service Quotas,servicequotas,https://docs.aws.amazon.com/service-authorization/latest/reference/list_service-quotas.html
+496,Tag Editor,resource-explorer,https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-explorer.html

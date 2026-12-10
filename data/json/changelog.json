@@ -1,5 +1,121 @@
 [
   {
+    "dateOfChange": "2026-12-10",
+    "addedServices": [
+      "AWS IAM CODA",
+      "AWS IAM CODA Access"
+    ],
+    "removedServices": [],
+    "addedActions": {
+      "AWS CloudFormation": [
+        "cloudformation:DeleteTypePolicy",
+        "cloudformation:GetTypePolicy",
+        "cloudformation:PutTypePolicy"
+      ],
+      "AWS Continuum": [
+        "continuum:BatchDeletePentests",
+        "continuum:BatchGetPentestFindings",
+        "continuum:BatchGetPentestJobContentMetadata",
+        "continuum:BatchGetPentestJobTasks",
+        "continuum:BatchGetPentestJobs",
+        "continuum:BatchGetPentestLoginValidationRuns",
+        "continuum:BatchGetPentestThreatModelRuns",
+        "continuum:BatchGetPentestThreats",
+        "continuum:BatchGetPentests",
+        "continuum:BatchGetTargetDomains",
+        "continuum:CreatePentest",
+        "continuum:CreateTargetDomain",
+        "continuum:DeleteTargetDomain",
+        "continuum:ListPentestActorMessages",
+        "continuum:ListPentestDiscoveredDomains",
+        "continuum:ListPentestDiscoveredEndpoints",
+        "continuum:ListPentestFindings",
+        "continuum:ListPentestIntegratedResources",
+        "continuum:ListPentestJobTasks",
+        "continuum:ListPentestJobs",
+        "continuum:ListPentestResourcesFromIntegration",
+        "continuum:ListPentestThreatModelRuns",
+        "continuum:ListPentestThreats",
+        "continuum:ListPentests",
+        "continuum:ListTargetDomains",
+        "continuum:StartPentestCodeRemediation",
+        "continuum:StartPentestJob",
+        "continuum:StartPentestLoginValidationRun",
+        "continuum:StartPentestThreatModelRun",
+        "continuum:StopPentestJob",
+        "continuum:StopPentestThreatModelRun",
+        "continuum:UpdatePentest",
+        "continuum:UpdatePentestDiscoveredDomains",
+        "continuum:UpdatePentestFinding",
+        "continuum:UpdatePentestIntegratedResources",
+        "continuum:UpdateTargetDomain",
+        "continuum:VerifyTargetDomain"
+      ],
+      "AWS Lambda": [
+        "lambda:CreateLayer",
+        "lambda:DeleteLayer",
+        "lambda:GetLayer",
+        "lambda:UpdateLayer"
+      ],
+      "AWS Service - Oracle Database@AWS": [
+        "odb:ListAutonomousDatabaseRefreshableClones",
+        "odb:StartAutonomousDatabaseRefresh"
+      ],
+      "Amazon SageMaker": [
+        "sagemaker:UpdateTrainingPlan"
+      ],
+      "AWS IAM CODA": [
+        "coda:AcceptDelegation",
+        "coda:AcceptDelegationRenewal",
+        "coda:AssociateCapabilityGrant",
+        "coda:CancelDelegation",
+        "coda:CreateAccessGroup",
+        "coda:CreateCapability",
+        "coda:CreateDelegation",
+        "coda:CreateDelegationRenewal",
+        "coda:CreatePackage",
+        "coda:DeleteAccessGroup",
+        "coda:DeleteCapability",
+        "coda:DeletePackage",
+        "coda:DisassociateCapabilityGrant",
+        "coda:GetAccessGroup",
+        "coda:GetAccessGroupPolicy",
+        "coda:GetCapability",
+        "coda:GetCapabilityGrant",
+        "coda:GetDelegation",
+        "coda:GetLinkedAccount",
+        "coda:GetPackage",
+        "coda:GetSettings",
+        "coda:ListAccessGroups",
+        "coda:ListCapabilities",
+        "coda:ListCapabilityGrants",
+        "coda:ListDelegations",
+        "coda:ListLinkedAccounts",
+        "coda:ListPackages",
+        "coda:ListTagsForResource",
+        "coda:PutAccessGroupPolicy",
+        "coda:RejectDelegation",
+        "coda:RejectDelegationRenewal",
+        "coda:RevokeDelegation",
+        "coda:TagResource",
+        "coda:UntagResource",
+        "coda:UpdateAccessGroup",
+        "coda:UpdateLinkedAccount",
+        "coda:UpdateSettings"
+      ],
+      "AWS IAM CODA Access": [
+        "coda-access:IssueGrantContext"
+      ]
+    },
+    "removedActions": {
+      "Amazon CloudWatch Logs": [
+        "logs:BatchDeleteAccountUsageLimit",
+        "logs:BatchPutAccountUsageLimit",
+        "logs:ListAccountUsageLimits"
+      ]
+    }
+  },
+  {
     "dateOfChange": "2026-12-09",
     "addedServices": [
       "AWS Account Resolution Center"

@@ -30229,7 +30229,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "cleanrooms:TagResource"
+            ]
           },
           {
             "resourceType": "membership",
@@ -30239,7 +30241,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "cleanrooms:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/clean-rooms/latest/apireference/API_CreateConfiguredAudienceModelAssociation.html"
@@ -34546,7 +34550,7 @@
       {
         "name": "CreateStackInstances",
         "permissionOnly": false,
-        "description": "Grants permission to create stack instances for the specified accounts, within the specified regions",
+        "description": "Grants permission to create stack instances for the specified accounts, within the specified regions. The stackset-target resource type applies only to service-managed StackSets",
         "accessLevel": "Write",
         "resourceTypes": [
           {
@@ -34554,7 +34558,6 @@
             "required": true,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
               "cloudformation:TargetRegion"
             ],
             "dependentActions": []
@@ -34563,7 +34566,6 @@
             "resourceType": "stackset-target",
             "required": false,
             "conditionKeys": [
-              "aws:TagKeys",
               "cloudformation:TargetRegion"
             ],
             "dependentActions": []
@@ -34572,7 +34574,6 @@
             "resourceType": "type",
             "required": false,
             "conditionKeys": [
-              "aws:TagKeys",
               "cloudformation:TargetRegion"
             ],
             "dependentActions": []
@@ -34706,7 +34707,7 @@
       {
         "name": "DeleteStackInstances",
         "permissionOnly": false,
-        "description": "Grants permission to delete stack instances for the specified accounts, in the specified regions",
+        "description": "Grants permission to delete stack instances for the specified accounts, in the specified regions. The stackset-target resource type applies only to service-managed StackSets",
         "accessLevel": "Write",
         "resourceTypes": [
           {
@@ -34753,6 +34754,21 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteStackSet.html"
+      },
+      {
+        "name": "DeleteTypePolicy",
+        "permissionOnly": false,
+        "description": "Grants permission to delete the policy that shares a private CloudFormation resource type with accounts in the caller's organization",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "type",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteTypePolicy.html"
       },
       {
         "name": "DeregisterType",
@@ -35307,6 +35323,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetTemplateSummary.html"
       },
       {
+        "name": "GetTypePolicy",
+        "permissionOnly": false,
+        "description": "Grants permission to return the policy that shares a private CloudFormation resource type with accounts in the caller's organization",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "type",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetTypePolicy.html"
+      },
+      {
         "name": "ImportStacksToStackSet",
         "permissionOnly": false,
         "description": "Grants permission to enable users to import existing stacks to a new or existing stackset",
@@ -35694,6 +35725,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_PublishType.html"
       },
       {
+        "name": "PutTypePolicy",
+        "permissionOnly": false,
+        "description": "Grants permission to create or update the policy that shares a private CloudFormation resource type with accounts in the caller's organization",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "type",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_PutTypePolicy.html"
+      },
+      {
         "name": "RecordHandlerProgress",
         "permissionOnly": false,
         "description": "Grants permission to record the handler progress",
@@ -36036,7 +36082,7 @@
       {
         "name": "UpdateStackInstances",
         "permissionOnly": false,
-        "description": "Grants permission to update the parameter values for stack instances for the specified accounts, within the specified regions",
+        "description": "Grants permission to update the parameter values for stack instances for the specified accounts, within the specified regions. The stackset-target resource type applies only to service-managed StackSets",
         "accessLevel": "Write",
         "resourceTypes": [
           {
@@ -36070,7 +36116,7 @@
       {
         "name": "UpdateStackSet",
         "permissionOnly": false,
-        "description": "Grants permission to update a stackset as specified in the template",
+        "description": "Grants permission to update a stackset as specified in the template. The stackset-target resource type applies only to service-managed StackSets",
         "accessLevel": "Write",
         "resourceTypes": [
           {
@@ -50622,6 +50668,158 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_AssociateCollector.html"
       },
       {
+        "name": "BatchDeletePentests",
+        "permissionOnly": false,
+        "description": "Grants permission to delete multiple penetration tests in a single request",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchDeletePentests.html"
+      },
+      {
+        "name": "BatchGetPentestFindings",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve multiple penetration test findings in a single request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestFindings.html"
+      },
+      {
+        "name": "BatchGetPentestJobContentMetadata",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve the content metadata of multiple penetration test jobs in a single request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestJobContentMetadata.html"
+      },
+      {
+        "name": "BatchGetPentestJobTasks",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve multiple penetration test job tasks in a single request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestJobTasks.html"
+      },
+      {
+        "name": "BatchGetPentestJobs",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve multiple penetration test jobs in a single request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestJobs.html"
+      },
+      {
+        "name": "BatchGetPentestLoginValidationRuns",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve multiple login validation runs in a single request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestLoginValidationRuns.html"
+      },
+      {
+        "name": "BatchGetPentestThreatModelRuns",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve multiple threat model runs in a single request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestThreatModelRuns.html"
+      },
+      {
+        "name": "BatchGetPentestThreats",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve multiple threats in a single request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestThreats.html"
+      },
+      {
+        "name": "BatchGetPentests",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve multiple penetration tests in a single request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentests.html"
+      },
+      {
+        "name": "BatchGetTargetDomains",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve multiple target domains in a single request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "target-domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetTargetDomains.html"
+      },
+      {
         "name": "CreateCodeFinding",
         "permissionOnly": false,
         "description": "Grants permission to create a code finding in an environment",
@@ -50700,6 +50898,7 @@
             "resourceType": "integrations",
             "required": false,
             "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
               "continuum:RepositoryName"
             ],
             "dependentActions": [
@@ -50719,6 +50918,9 @@
             "resourceType": "integrations",
             "required": true,
             "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
               "continuum:S3BucketName"
             ],
             "dependentActions": [
@@ -50743,6 +50945,21 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePackageDecision.html"
+      },
+      {
+        "name": "CreatePentest",
+        "permissionOnly": false,
+        "description": "Grants permission to create a penetration test in an environment",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePentest.html"
       },
       {
         "name": "CreateSupplyChainPolicy",
@@ -50787,6 +51004,25 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateSupplyChainPolicyException.html"
       },
       {
+        "name": "CreateTargetDomain",
+        "permissionOnly": false,
+        "description": "Grants permission to register a target domain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "target-domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateTargetDomain.html"
+      },
+      {
         "name": "DeleteCollector",
         "permissionOnly": false,
         "description": "Grants permission to delete a collector",
@@ -50825,7 +51061,9 @@
           {
             "resourceType": "integrations",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -50864,6 +51102,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteSupplyChainPolicyException.html"
+      },
+      {
+        "name": "DeleteTargetDomain",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a target domain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "target-domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteTargetDomain.html"
       },
       {
         "name": "DisassociateCollector",
@@ -50998,7 +51253,9 @@
           {
             "resourceType": "integrations",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51242,7 +51499,9 @@
           {
             "resourceType": "integrations",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51262,6 +51521,173 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPackageDecisions.html"
+      },
+      {
+        "name": "ListPentestActorMessages",
+        "permissionOnly": false,
+        "description": "Grants permission to list the MFA messages received for a penetration test actor at its service-generated address",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestActorMessages.html"
+      },
+      {
+        "name": "ListPentestDiscoveredDomains",
+        "permissionOnly": false,
+        "description": "Grants permission to list the domains discovered by a penetration test",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestDiscoveredDomains.html"
+      },
+      {
+        "name": "ListPentestDiscoveredEndpoints",
+        "permissionOnly": false,
+        "description": "Grants permission to list the endpoints discovered by a penetration test job",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestDiscoveredEndpoints.html"
+      },
+      {
+        "name": "ListPentestFindings",
+        "permissionOnly": false,
+        "description": "Grants permission to list penetration test findings",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestFindings.html"
+      },
+      {
+        "name": "ListPentestIntegratedResources",
+        "permissionOnly": false,
+        "description": "Grants permission to list the integrated resources of an environment",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestIntegratedResources.html"
+      },
+      {
+        "name": "ListPentestJobTasks",
+        "permissionOnly": false,
+        "description": "Grants permission to list the tasks of a penetration test job",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestJobTasks.html"
+      },
+      {
+        "name": "ListPentestJobs",
+        "permissionOnly": false,
+        "description": "Grants permission to list penetration test jobs",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestJobs.html"
+      },
+      {
+        "name": "ListPentestResourcesFromIntegration",
+        "permissionOnly": false,
+        "description": "Grants permission to list the resources available from an integration",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "integrations",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestResourcesFromIntegration.html"
+      },
+      {
+        "name": "ListPentestThreatModelRuns",
+        "permissionOnly": false,
+        "description": "Grants permission to list threat model runs",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestThreatModelRuns.html"
+      },
+      {
+        "name": "ListPentestThreats",
+        "permissionOnly": false,
+        "description": "Grants permission to list the threats found by a threat model run",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestThreats.html"
+      },
+      {
+        "name": "ListPentests",
+        "permissionOnly": false,
+        "description": "Grants permission to list penetration tests",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentests.html"
       },
       {
         "name": "ListSupplyChainPolicies",
@@ -51304,6 +51730,14 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
+            "resourceType": "integrations",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "supply-chain-policy",
             "required": false,
             "conditionKeys": [
@@ -51318,9 +51752,34 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "target-domain",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListTagsForResource.html"
+      },
+      {
+        "name": "ListTargetDomains",
+        "permissionOnly": false,
+        "description": "Grants permission to list target domains",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "target-domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListTargetDomains.html"
       },
       {
         "name": "PutResourcePolicy",
@@ -51353,11 +51812,111 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartIntegrationAuthorization.html"
       },
       {
+        "name": "StartPentestCodeRemediation",
+        "permissionOnly": false,
+        "description": "Grants permission to start code remediation for penetration test findings",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestCodeRemediation.html"
+      },
+      {
+        "name": "StartPentestJob",
+        "permissionOnly": false,
+        "description": "Grants permission to start a penetration test job",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestJob.html"
+      },
+      {
+        "name": "StartPentestLoginValidationRun",
+        "permissionOnly": false,
+        "description": "Grants permission to start a login validation run for a penetration test",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestLoginValidationRun.html"
+      },
+      {
+        "name": "StartPentestThreatModelRun",
+        "permissionOnly": false,
+        "description": "Grants permission to start a threat model run for a penetration test",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestThreatModelRun.html"
+      },
+      {
+        "name": "StopPentestJob",
+        "permissionOnly": false,
+        "description": "Grants permission to stop a running penetration test job",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StopPentestJob.html"
+      },
+      {
+        "name": "StopPentestThreatModelRun",
+        "permissionOnly": false,
+        "description": "Grants permission to stop a running threat model run",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StopPentestThreatModelRun.html"
+      },
+      {
         "name": "TagResource",
         "permissionOnly": false,
         "description": "Grants permission to add tags to a Continuum resource",
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
+          {
+            "resourceType": "integrations",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
           {
             "resourceType": "supply-chain-policy",
             "required": false,
@@ -51370,6 +51929,16 @@
           },
           {
             "resourceType": "supply-chain-policy-exception",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "target-domain",
             "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
@@ -51388,6 +51957,15 @@
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
+            "resourceType": "integrations",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "supply-chain-policy",
             "required": false,
             "conditionKeys": [
@@ -51398,6 +51976,15 @@
           },
           {
             "resourceType": "supply-chain-policy-exception",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "target-domain",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
@@ -51445,6 +52032,7 @@
             "resourceType": "integrations",
             "required": false,
             "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
               "continuum:RepositoryName"
             ],
             "dependentActions": [
@@ -51463,13 +52051,83 @@
           {
             "resourceType": "integrations",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": [
               "iam:PassRole"
             ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateIntegration.html"
+      },
+      {
+        "name": "UpdatePentest",
+        "permissionOnly": false,
+        "description": "Grants permission to update a penetration test",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentest.html"
+      },
+      {
+        "name": "UpdatePentestDiscoveredDomains",
+        "permissionOnly": false,
+        "description": "Grants permission to update the classification of domains discovered by a penetration test",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestDiscoveredDomains.html"
+      },
+      {
+        "name": "UpdatePentestFinding",
+        "permissionOnly": false,
+        "description": "Grants permission to update a penetration test finding",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestFinding.html"
+      },
+      {
+        "name": "UpdatePentestIntegratedResources",
+        "permissionOnly": false,
+        "description": "Grants permission to update the integrated resources of an environment",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "integrations",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestIntegratedResources.html"
       },
       {
         "name": "UpdateSupplyChainPolicy",
@@ -51504,6 +52162,40 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateSupplyChainPolicyException.html"
+      },
+      {
+        "name": "UpdateTargetDomain",
+        "permissionOnly": false,
+        "description": "Grants permission to update a target domain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "target-domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateTargetDomain.html"
+      },
+      {
+        "name": "VerifyTargetDomain",
+        "permissionOnly": false,
+        "description": "Grants permission to verify ownership of a target domain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "target-domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_VerifyTargetDomain.html"
       }
     ],
     "resourceTypes": [
@@ -51541,7 +52233,9 @@
         "name": "integrations",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       },
       {
         "name": "supply-chain-managed-policy",
@@ -51561,6 +52255,14 @@
         "name": "supply-chain-policy-exception",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "target-domain",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:continuum:${Region}:${Account}:target-domain/${TargetDomainId}",
         "conditionKeys": [
           "aws:ResourceTag/${TagKey}"
         ]
@@ -108386,6 +109088,916 @@
     ]
   },
   {
+    "name": "AWS IAM CODA",
+    "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_coda.html",
+    "servicePrefix": "coda",
+    "actions": [
+      {
+        "name": "AcceptDelegation",
+        "permissionOnly": false,
+        "description": "Grants permission to accept a delegation that targets your account or organization",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_AcceptDelegation.html"
+      },
+      {
+        "name": "AcceptDelegationRenewal",
+        "permissionOnly": false,
+        "description": "Grants permission to accept the renewal of a delegation that targets your account or organization",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_AcceptDelegationRenewal.html"
+      },
+      {
+        "name": "AssociateCapabilityGrant",
+        "permissionOnly": false,
+        "description": "Grants permission to add a capability grant to an access group",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_AssociateCapabilityGrant.html"
+      },
+      {
+        "name": "CancelDelegation",
+        "permissionOnly": false,
+        "description": "Grants permission to cancel a delegation that you offered before it is accepted",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CancelDelegation.html"
+      },
+      {
+        "name": "CreateAccessGroup",
+        "permissionOnly": false,
+        "description": "Grants permission to create an access group. Requires coda:TagResource when tags are specified",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateAccessGroup.html"
+      },
+      {
+        "name": "CreateCapability",
+        "permissionOnly": false,
+        "description": "Grants permission to create a capability. Requires coda:TagResource when tags are specified",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "capability",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateCapability.html"
+      },
+      {
+        "name": "CreateDelegation",
+        "permissionOnly": false,
+        "description": "Grants permission to create a delegation that offers a package to a customer account or organization. Requires coda:TagResource when tags are specified",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateDelegation.html"
+      },
+      {
+        "name": "CreateDelegationRenewal",
+        "permissionOnly": false,
+        "description": "Grants permission to request the renewal of a delegation that you offered",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateDelegationRenewal.html"
+      },
+      {
+        "name": "CreatePackage",
+        "permissionOnly": false,
+        "description": "Grants permission to create a package. Requires coda:TagResource when tags are specified",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "package",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreatePackage.html"
+      },
+      {
+        "name": "DeleteAccessGroup",
+        "permissionOnly": false,
+        "description": "Grants permission to delete an access group",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_DeleteAccessGroup.html"
+      },
+      {
+        "name": "DeleteCapability",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a capability",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "capability",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_DeleteCapability.html"
+      },
+      {
+        "name": "DeletePackage",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a package",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "package",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_DeletePackage.html"
+      },
+      {
+        "name": "DisassociateCapabilityGrant",
+        "permissionOnly": false,
+        "description": "Grants permission to remove a capability grant from an access group",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_DisassociateCapabilityGrant.html"
+      },
+      {
+        "name": "GetAccessGroup",
+        "permissionOnly": false,
+        "description": "Grants permission to get the details of an access group",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetAccessGroup.html"
+      },
+      {
+        "name": "GetAccessGroupPolicy",
+        "permissionOnly": false,
+        "description": "Grants permission to get the resource policy of an access group",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetAccessGroupPolicy.html"
+      },
+      {
+        "name": "GetCapability",
+        "permissionOnly": false,
+        "description": "Grants permission to get the details of a capability",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "capability",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetCapability.html"
+      },
+      {
+        "name": "GetCapabilityGrant",
+        "permissionOnly": false,
+        "description": "Grants permission to get the details of a capability grant",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "capability-grant",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetCapabilityGrant.html"
+      },
+      {
+        "name": "GetDelegation",
+        "permissionOnly": false,
+        "description": "Grants permission to get the details of a delegation",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetDelegation.html"
+      },
+      {
+        "name": "GetLinkedAccount",
+        "permissionOnly": false,
+        "description": "Grants permission to get the details of a linked account",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "linked-account",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetLinkedAccount.html"
+      },
+      {
+        "name": "GetPackage",
+        "permissionOnly": false,
+        "description": "Grants permission to get the details of a package",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "package",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetPackage.html"
+      },
+      {
+        "name": "GetSettings",
+        "permissionOnly": false,
+        "description": "Grants permission to get the settings of your account",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetSettings.html"
+      },
+      {
+        "name": "ListAccessGroups",
+        "permissionOnly": false,
+        "description": "Grants permission to list the access groups in your account",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListAccessGroups.html"
+      },
+      {
+        "name": "ListCapabilities",
+        "permissionOnly": false,
+        "description": "Grants permission to list capabilities in an ownership scope",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListCapabilities.html"
+      },
+      {
+        "name": "ListCapabilityGrants",
+        "permissionOnly": false,
+        "description": "Grants permission to list capability grants",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListCapabilityGrants.html"
+      },
+      {
+        "name": "ListDelegations",
+        "permissionOnly": false,
+        "description": "Grants permission to list the delegations offered by or targeting your account",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListDelegations.html"
+      },
+      {
+        "name": "ListLinkedAccounts",
+        "permissionOnly": false,
+        "description": "Grants permission to list the linked accounts in your account",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListLinkedAccounts.html"
+      },
+      {
+        "name": "ListPackages",
+        "permissionOnly": false,
+        "description": "Grants permission to list the packages visible to your account",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListPackages.html"
+      },
+      {
+        "name": "ListTagsForResource",
+        "permissionOnly": false,
+        "description": "Grants permission to list the tags on a resource",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "capability",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "capability-grant",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "linked-account",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "package",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListTagsForResource.html"
+      },
+      {
+        "name": "PutAccessGroupPolicy",
+        "permissionOnly": false,
+        "description": "Grants permission to set the resource policy of an access group",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_PutAccessGroupPolicy.html"
+      },
+      {
+        "name": "RejectDelegation",
+        "permissionOnly": false,
+        "description": "Grants permission to reject a delegation that targets your account or organization",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_RejectDelegation.html"
+      },
+      {
+        "name": "RejectDelegationRenewal",
+        "permissionOnly": false,
+        "description": "Grants permission to reject the renewal of a delegation that targets your account or organization",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_RejectDelegationRenewal.html"
+      },
+      {
+        "name": "RevokeDelegation",
+        "permissionOnly": false,
+        "description": "Grants permission to revoke a delegation that you offered or that targets your account or organization",
+        "accessLevel": "Permissions management, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "delegation",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_RevokeDelegation.html"
+      },
+      {
+        "name": "TagResource",
+        "permissionOnly": false,
+        "description": "Grants permission to add or overwrite tags on a resource",
+        "accessLevel": "Tagging, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "capability",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "capability-grant",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "delegation",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "linked-account",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "package",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_TagResource.html"
+      },
+      {
+        "name": "UntagResource",
+        "permissionOnly": false,
+        "description": "Grants permission to remove tags from a resource",
+        "accessLevel": "Tagging, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "capability",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "capability-grant",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "delegation",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "linked-account",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "package",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_UntagResource.html"
+      },
+      {
+        "name": "UpdateAccessGroup",
+        "permissionOnly": false,
+        "description": "Grants permission to update the name or description of an access group",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "access-group",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_UpdateAccessGroup.html"
+      },
+      {
+        "name": "UpdateLinkedAccount",
+        "permissionOnly": false,
+        "description": "Grants permission to update the display name of a linked account",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "linked-account",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_UpdateLinkedAccount.html"
+      },
+      {
+        "name": "UpdateSettings",
+        "permissionOnly": false,
+        "description": "Grants permission to update the settings of your account",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_UpdateSettings.html"
+      }
+    ],
+    "resourceTypes": [
+      {
+        "name": "access-group",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:coda::${Account}:access-group/${AccessGroupId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "capability",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:coda::${Account}:capability/${CapabilityId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "capability-grant",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:coda::${Account}:capability-grant/${CapabilityGrantId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "delegation",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:coda::${Account}:delegation/${DelegationId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "linked-account",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:coda::${Account}:linked-account/${LinkedAccountId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "package",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:coda::${Account}:package/${PackageId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      }
+    ],
+    "conditionKeys": [
+      {
+        "name": "aws:RequestTag/${TagKey}",
+        "apiReferenceUrl": "",
+        "description": "Filters access by a tag's key and value in a request",
+        "type": "String"
+      },
+      {
+        "name": "aws:ResourceTag/${TagKey}",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the tags associated with the resource",
+        "type": "String"
+      },
+      {
+        "name": "aws:TagKeys",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the tag keys in a request",
+        "type": "ArrayOfString"
+      }
+    ]
+  },
+  {
+    "name": "AWS IAM CODA Access",
+    "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_coda-access.html",
+    "servicePrefix": "coda-access",
+    "actions": [
+      {
+        "name": "IssueGrantContext",
+        "permissionOnly": false,
+        "description": "Grants permission to issue a grant context for the role of a capability grant through an access group",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "capability-grant",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "coda:CapabilityArn",
+              "coda:DelegationArn",
+              "coda:GrantType",
+              "coda:LinkedAccountId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_access_IssueGrantContext.html"
+      }
+    ],
+    "resourceTypes": [
+      {
+        "name": "capability-grant",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:coda::${Account}:capability-grant/${CapabilityGrantId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}",
+          "coda:CapabilityArn",
+          "coda:DelegationArn",
+          "coda:GrantType",
+          "coda:LinkedAccountId"
+        ]
+      }
+    ],
+    "conditionKeys": [
+      {
+        "name": "aws:ResourceTag/${TagKey}",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the tags associated with the resource",
+        "type": "String"
+      },
+      {
+        "name": "coda:CapabilityArn",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the ARN of the capability that the capability grant names",
+        "type": "ARN"
+      },
+      {
+        "name": "coda:DelegationArn",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the ARN of the delegation that the capability grant belongs to",
+        "type": "ARN"
+      },
+      {
+        "name": "coda:GrantType",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the type of the capability grant",
+        "type": "String"
+      },
+      {
+        "name": "coda:LinkedAccountId",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the ID of the customer account that the capability grant is deployed into",
+        "type": "String"
+      }
+    ]
+  },
+  {
     "name": "AWS IAM CredentialBroker",
     "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_credentialbroker.html",
     "servicePrefix": "credentialbroker",
@@ -144326,7 +145938,9 @@
           {
             "resourceType": "layerVersion",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -144485,6 +146099,25 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_CreateFunctionUrlConfig.html"
+      },
+      {
+        "name": "CreateLayer",
+        "permissionOnly": false,
+        "description": "Grants permission to create an AWS Lambda layer",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "layer",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_CreateLayer.html"
       },
       {
         "name": "CreateMicrovmAuthToken",
@@ -144841,6 +146474,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_DeleteFunctionUrlConfig.html"
       },
       {
+        "name": "DeleteLayer",
+        "permissionOnly": false,
+        "description": "Grants permission to delete an AWS Lambda layer and all of its versions",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "layer",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_DeleteLayer.html"
+      },
+      {
         "name": "DeleteLayerVersion",
         "permissionOnly": false,
         "description": "Grants permission to delete a version of an AWS Lambda layer",
@@ -144849,7 +146499,9 @@
           {
             "resourceType": "layerVersion",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -145344,6 +146996,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_GetFunctionUrlConfig.html"
       },
       {
+        "name": "GetLayer",
+        "permissionOnly": false,
+        "description": "Grants permission to view details about an AWS Lambda layer",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "layer",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_GetLayer.html"
+      },
+      {
         "name": "GetLayerVersion",
         "permissionOnly": false,
         "description": "Grants permission to view details about a version of an AWS Lambda layer. Note this action also supports GetLayerVersionByArn API",
@@ -145352,7 +147021,9 @@
           {
             "resourceType": "layerVersion",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -145367,7 +147038,9 @@
           {
             "resourceType": "layerVersion",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -145874,9 +147547,11 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "layer",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -146094,7 +147769,7 @@
       {
         "name": "ListTags",
         "permissionOnly": false,
-        "description": "Grants permission to retrieve a list of tags for an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource",
+        "description": "Grants permission to retrieve a list of tags for an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource",
         "accessLevel": "Read",
         "resourceTypes": [
           {
@@ -146123,6 +147798,14 @@
           },
           {
             "resourceType": "function",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "layer",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
@@ -146256,7 +147939,9 @@
           {
             "resourceType": "layer",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -146461,7 +148146,9 @@
           {
             "resourceType": "layerVersion",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -146642,7 +148329,7 @@
       {
         "name": "TagResource",
         "permissionOnly": false,
-        "description": "Grants permission to add tags to an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource",
+        "description": "Grants permission to add tags to an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource",
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
@@ -146677,6 +148364,16 @@
           },
           {
             "resourceType": "function",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "layer",
             "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
@@ -146748,7 +148445,7 @@
       {
         "name": "UntagResource",
         "permissionOnly": false,
-        "description": "Grants permission to remove tags from an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource",
+        "description": "Grants permission to remove tags from an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource",
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
@@ -146780,6 +148477,15 @@
           },
           {
             "resourceType": "function",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "layer",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
@@ -146995,6 +148701,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_UpdateFunctionUrlConfig.html"
       },
       {
+        "name": "UpdateLayer",
+        "permissionOnly": false,
+        "description": "Grants permission to update the configuration of an AWS Lambda layer",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "layer",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_UpdateLayer.html"
+      },
+      {
         "name": "UpdateMicrovmImage",
         "permissionOnly": false,
         "description": "Grants permission to update an AWS Lambda MicroVM image",
@@ -147177,13 +148900,17 @@
         "name": "layer",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       },
       {
         "name": "layerVersion",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:lambda:${Region}:${Account}:layer:${LayerName}:${LayerVersion}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       },
       {
         "name": "microvmImage",
@@ -194503,6 +196230,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/odb/latest/APIReference/API_ListAutonomousDatabasePeers.html"
       },
       {
+        "name": "ListAutonomousDatabaseRefreshableClones",
+        "permissionOnly": false,
+        "description": "Grants permission to list the refreshable clones of the specified Autonomous Database",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "autonomous-database",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/odb/latest/APIReference/API_ListAutonomousDatabaseRefreshableClones.html"
+      },
+      {
         "name": "ListAutonomousDatabaseVersions",
         "permissionOnly": false,
         "description": "Grants permission to list information about the Oracle Database software versions that are available for Autonomous Databases",
@@ -194954,6 +196698,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/odb/latest/APIReference/API_StartAutonomousDatabase.html"
+      },
+      {
+        "name": "StartAutonomousDatabaseRefresh",
+        "permissionOnly": false,
+        "description": "Grants permission to start a refresh of the specified refreshable clone Autonomous Database with data from its source database",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "autonomous-database",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/odb/latest/APIReference/API_StartAutonomousDatabaseRefresh.html"
       },
       {
         "name": "StartDbNode",
@@ -228894,7 +230655,9 @@
           {
             "resourceType": "",
             "required": false,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws-marketplace:Catalog"
+            ],
             "dependentActions": []
           }
         ],
@@ -228909,7 +230672,9 @@
           {
             "resourceType": "",
             "required": false,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws-marketplace:Catalog"
+            ],
             "dependentActions": []
           }
         ],
@@ -228924,7 +230689,9 @@
           {
             "resourceType": "",
             "required": false,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws-marketplace:Catalog"
+            ],
             "dependentActions": [
               "aws-marketplace:DescribeEntity"
             ]
@@ -229501,6 +231268,12 @@
       }
     ],
     "conditionKeys": [
+      {
+        "name": "aws-marketplace:Catalog",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the catalog the request is made against (the Catalog parameter in the request)",
+        "type": "String"
+      },
       {
         "name": "aws-marketplace:Intent",
         "apiReferenceUrl": "",
@@ -276933,36 +278706,6 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_AssociateSourceToS3TableIntegration.html"
       },
       {
-        "name": "BatchDeleteAccountUsageLimit",
-        "permissionOnly": false,
-        "description": "Grants permission to delete account usage limits for CloudWatch Logs Insights queries in the AWS account making the request",
-        "accessLevel": "Write",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_BatchDeleteAccountUsageLimit.html"
-      },
-      {
-        "name": "BatchPutAccountUsageLimit",
-        "permissionOnly": false,
-        "description": "Grants permission to create or update account usage limits for CloudWatch Logs Insights queries in the AWS account making the request",
-        "accessLevel": "Write",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_BatchPutAccountUsageLimit.html"
-      },
-      {
         "name": "CancelExportTask",
         "permissionOnly": false,
         "description": "Grants permission to cancel an export task if it is in PENDING or RUNNING state",
@@ -278164,21 +279907,6 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetTransformer.html"
-      },
-      {
-        "name": "ListAccountUsageLimits",
-        "permissionOnly": false,
-        "description": "Grants permission to list the account usage limits for CloudWatch Logs Insights queries in the AWS account making the request, with the usage for the current month",
-        "accessLevel": "List",
-        "resourceTypes": [
-          {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
-            "dependentActions": []
-          }
-        ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListAccountUsageLimits.html"
       },
       {
         "name": "ListAggregateLogGroupSummaries",
@@ -415278,7 +417006,10 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:SendRawEmail",
+              "ses:SendTemplatedEmail"
+            ]
           },
           {
             "resourceType": "identity",
@@ -415291,7 +417022,10 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:SendRawEmail",
+              "ses:SendTemplatedEmail"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/pinpoint-email/latest/APIReference/API_SendEmail.html"
@@ -470264,6 +471998,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingJob.html"
       },
       {
+        "name": "UpdateTrainingPlan",
+        "permissionOnly": false,
+        "description": "Grants permission to update an existing training plan",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html"
+      },
+      {
         "name": "UpdateTrial",
         "permissionOnly": false,
         "description": "Grants permission to update a trial",
@@ -474522,7 +476271,10 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:SendRawEmail",
+              "ses:SendTemplatedEmail"
+            ]
           },
           {
             "resourceType": "identity",
@@ -474534,7 +476286,10 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:SendRawEmail",
+              "ses:SendTemplatedEmail"
+            ]
           },
           {
             "resourceType": "template",
@@ -474546,7 +476301,10 @@
               "ses:FromDisplayName",
               "ses:Recipients"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:SendRawEmail",
+              "ses:SendTemplatedEmail"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference/API_SendEmail.html"
@@ -478550,7 +480308,10 @@
               "ses:Recipients",
               "ses:TenantName"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:SendRawEmail",
+              "ses:SendTemplatedEmail"
+            ]
           },
           {
             "resourceType": "identity",
@@ -478565,7 +480326,10 @@
               "ses:Recipients",
               "ses:TenantName"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:SendRawEmail",
+              "ses:SendTemplatedEmail"
+            ]
           },
           {
             "resourceType": "template",
@@ -478580,7 +480344,10 @@
               "ses:Recipients",
               "ses:TenantName"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:SendRawEmail",
+              "ses:SendTemplatedEmail"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html"
