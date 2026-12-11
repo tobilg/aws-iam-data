@@ -49655,6 +49655,7 @@
               "aws:TagKeys"
             ],
             "dependentActions": [
+              "context:PassConnection",
               "context:TagResource"
             ]
           }
@@ -49693,7 +49694,8 @@
               "aws:TagKeys"
             ],
             "dependentActions": [
-              "context:TagResource"
+              "context:TagResource",
+              "iam:PassRole"
             ]
           }
         ],
@@ -50535,7 +50537,9 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "iam:PassRole"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/context/latest/APIReference/API_UpdateConnection.html"
@@ -246312,11 +246316,13 @@
             ],
             "dependentActions": [
               "dsql:AddPeerCluster",
+              "dsql:CreateClusterFromSource",
               "dsql:DeleteClusterPolicy",
               "dsql:PutClusterPolicy",
               "dsql:PutMultiRegionProperties",
               "dsql:PutWitnessRegion",
-              "dsql:TagResource"
+              "dsql:TagResource",
+              "dsql:UpdateClusterRecoveryConfiguration"
             ]
           }
         ],
@@ -246749,7 +246755,8 @@
               "dsql:GetCluster",
               "dsql:PutMultiRegionProperties",
               "dsql:PutWitnessRegion",
-              "dsql:RemovePeerCluster"
+              "dsql:RemovePeerCluster",
+              "dsql:UpdateClusterRecoveryConfiguration"
             ]
           }
         ],
@@ -294323,6 +294330,7 @@
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys",
+              "connect:FileUseCaseType",
               "connect:InstanceId"
             ],
             "dependentActions": []
@@ -295019,6 +295027,7 @@
               "connect:Channel",
               "connect:ContactAssociationId",
               "connect:InstanceId",
+              "connect:ReferenceType",
               "connect:UserArn"
             ],
             "dependentActions": []
@@ -299947,6 +299956,12 @@
         "type": "String"
       },
       {
+        "name": "connect:FileUseCaseType",
+        "apiReferenceUrl": "",
+        "description": "Filters access by file use case types",
+        "type": "ArrayOfString"
+      },
+      {
         "name": "connect:FlowType",
         "apiReferenceUrl": "",
         "description": "Filters access by Flow type",
@@ -299987,6 +300002,12 @@
         "apiReferenceUrl": "",
         "description": "Filters access by restricting which primary attributes the user can manage",
         "type": "String"
+      },
+      {
+        "name": "connect:ReferenceType",
+        "apiReferenceUrl": "",
+        "description": "Filters access by contact reference types",
+        "type": "ArrayOfString"
       },
       {
         "name": "connect:SearchContactsByContactAnalysis",
@@ -403795,6 +403816,36 @@
     "servicePrefix": "neptune-db",
     "actions": [
       {
+        "name": "CancelExportJob",
+        "permissionOnly": false,
+        "description": "Grants permission to cancel an export job",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "database",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelexportjob"
+      },
+      {
+        "name": "CancelIndexRebuild",
+        "permissionOnly": false,
+        "description": "Grants permission to cancel an index rebuild",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "database",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelindexrebuild"
+      },
+      {
         "name": "CancelLoaderJob",
         "permissionOnly": false,
         "description": "Grants permission to cancel a loader job",
@@ -403947,6 +403998,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getenginestatus"
       },
       {
+        "name": "GetExportJobStatus",
+        "permissionOnly": false,
+        "description": "Grants permission to check the status of an export job",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "database",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getexportjobstatus"
+      },
+      {
         "name": "GetGraphSummary",
         "permissionOnly": false,
         "description": "Grants permission to get the graph summary from the database",
@@ -403960,6 +404026,21 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getgraphsummary"
+      },
+      {
+        "name": "GetIndexRebuildStatus",
+        "permissionOnly": false,
+        "description": "Grants permission to check the status of an index rebuild",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "database",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getindexrebuildstatus"
       },
       {
         "name": "GetLoaderJobStatus",
@@ -404069,6 +404150,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getstatisticsstatus"
       },
       {
+        "name": "GetStorageInfo",
+        "permissionOnly": false,
+        "description": "Grants permission to get a breakdown of storage usage",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "database",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getstorageinfo"
+      },
+      {
         "name": "GetStreamRecords",
         "permissionOnly": false,
         "description": "Grants permission to fetch stream records from Neptune",
@@ -404084,6 +404180,36 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getstreamrecords"
+      },
+      {
+        "name": "ListExportJobs",
+        "permissionOnly": false,
+        "description": "Grants permission to list all the export jobs",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "database",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#listexportjobs"
+      },
+      {
+        "name": "ListIndexRebuilds",
+        "permissionOnly": false,
+        "description": "Grants permission to list all the index rebuilds",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "database",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#listindexrebuilds"
       },
       {
         "name": "ListLoaderJobs",
@@ -404206,6 +404332,36 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#resetdatabase"
+      },
+      {
+        "name": "StartExportJob",
+        "permissionOnly": false,
+        "description": "Grants permission to start an export job",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "database",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#startexportjob"
+      },
+      {
+        "name": "StartIndexRebuild",
+        "permissionOnly": false,
+        "description": "Grants permission to start an index rebuild",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "database",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#startindexrebuild"
       },
       {
         "name": "StartLoaderJob",
@@ -409596,12 +409752,12 @@
       {
         "name": "AddTags",
         "permissionOnly": false,
-        "description": "Grants permission to attach resource tags to an OpenSearch Service domain, data source, or application",
+        "description": "Grants permission to attach resource tags to an OpenSearch Service domain, data source, application, ingestion job, or ingestion stream",
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
             "resourceType": "application",
-            "required": true,
+            "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
@@ -409611,7 +409767,7 @@
           },
           {
             "resourceType": "datasource",
-            "required": true,
+            "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
@@ -409621,7 +409777,27 @@
           },
           {
             "resourceType": "domain",
-            "required": true,
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "ingestion-job",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "ingestion-stream",
+            "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
@@ -409735,6 +409911,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CancelServiceSoftwareUpdate.html"
+      },
+      {
+        "name": "CancelIngestionJob",
+        "permissionOnly": false,
+        "description": "Grants permission to cancel an ingestion job on an OpenSearch Service domain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "ingestion-job",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CancelIngestionJob.html"
       },
       {
         "name": "CancelServiceSoftwareUpdate",
@@ -409865,6 +410058,44 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIndex.html"
+      },
+      {
+        "name": "CreateIngestionJob",
+        "permissionOnly": false,
+        "description": "Grants permission to create an ingestion job on an OpenSearch Service domain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIngestionJob.html"
+      },
+      {
+        "name": "CreateIngestionStream",
+        "permissionOnly": false,
+        "description": "Grants permission to create an ingestion stream on an OpenSearch Service domain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIngestionStream.html"
       },
       {
         "name": "CreateOutboundConnection",
@@ -410095,6 +410326,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_DeleteIndex.html"
+      },
+      {
+        "name": "DeleteIngestionStream",
+        "permissionOnly": false,
+        "description": "Grants permission to delete an ingestion stream on an OpenSearch Service domain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "ingestion-stream",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_DeleteIngestionStream.html"
       },
       {
         "name": "DeleteOutboundConnection",
@@ -410952,6 +411200,40 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIndex.html"
       },
       {
+        "name": "GetIngestionJob",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve an ingestion job on an OpenSearch Service domain",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "ingestion-job",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIngestionJob.html"
+      },
+      {
+        "name": "GetIngestionStream",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve an ingestion stream on an OpenSearch Service domain",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "ingestion-stream",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIngestionStream.html"
+      },
+      {
         "name": "GetMigration",
         "permissionOnly": false,
         "description": "Grants permission to get the status and progress of a migration job for an OpenSearch Application",
@@ -411197,6 +411479,40 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListVersions.html"
       },
       {
+        "name": "ListIngestionJobs",
+        "permissionOnly": false,
+        "description": "Grants permission to list the ingestion jobs on an OpenSearch Service domain",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListIngestionJobs.html"
+      },
+      {
+        "name": "ListIngestionStreams",
+        "permissionOnly": false,
+        "description": "Grants permission to list the ingestion streams on an OpenSearch Service domain",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "domain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListIngestionStreams.html"
+      },
+      {
         "name": "ListInsights",
         "permissionOnly": false,
         "description": "Grants permission to list insights for OpenSearch Service domains in the account",
@@ -411282,12 +411598,12 @@
       {
         "name": "ListTags",
         "permissionOnly": false,
-        "description": "Grants permission to display all resource tags for an OpenSearch Service domain, data source, or application",
+        "description": "Grants permission to display all resource tags for an OpenSearch Service domain, data source, application, ingestion job, or ingestion stream",
         "accessLevel": "Read",
         "resourceTypes": [
           {
             "resourceType": "application",
-            "required": true,
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
@@ -411295,7 +411611,7 @@
           },
           {
             "resourceType": "datasource",
-            "required": true,
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
@@ -411303,7 +411619,23 @@
           },
           {
             "resourceType": "domain",
-            "required": true,
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "ingestion-job",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "ingestion-stream",
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
@@ -411490,12 +411822,12 @@
       {
         "name": "RemoveTags",
         "permissionOnly": false,
-        "description": "Grants permission to remove resource tags from an OpenSearch Service domain, data source, or application",
+        "description": "Grants permission to remove resource tags from an OpenSearch Service domain, data source, application, ingestion job, or ingestion stream",
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
             "resourceType": "application",
-            "required": true,
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
@@ -411504,7 +411836,7 @@
           },
           {
             "resourceType": "datasource",
-            "required": true,
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
@@ -411513,7 +411845,25 @@
           },
           {
             "resourceType": "domain",
-            "required": true,
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "ingestion-job",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "ingestion-stream",
+            "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
@@ -411909,6 +412259,22 @@
         "name": "es_role",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:iam::${Account}:role/aws-service-role/es.amazonaws.com/AWSServiceRoleForAmazonOpenSearchService",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "ingestion-job",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:es:${Region}:${Account}:domain/${DomainName}/ingestion-job/${IngestionJobId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "ingestion-stream",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:es:${Region}:${Account}:domain/${DomainName}/ingestion-stream/${IngestionStreamId}",
         "conditionKeys": [
           "aws:ResourceTag/${TagKey}"
         ]
@@ -460270,6 +460636,24 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucket.html"
       },
       {
+        "name": "GetVectorBucketLogging",
+        "permissionOnly": false,
+        "description": "Grants permission to get the server access logging configuration for a vector bucket",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "VectorBucket",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "s3vectors:VectorBucketTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketLogging.html"
+      },
+      {
         "name": "GetVectorBucketPolicy",
         "permissionOnly": false,
         "description": "Grants permission to get the IAM resource policy for a specific vector bucket",
@@ -460400,6 +460784,24 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketDefaultIndexMode.html"
+      },
+      {
+        "name": "PutVectorBucketLogging",
+        "permissionOnly": false,
+        "description": "Grants permission to enable, update, or disable server access logging for a vector bucket",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "VectorBucket",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "s3vectors:VectorBucketTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketLogging.html"
       },
       {
         "name": "PutVectorBucketPolicy",

@@ -1,5 +1,38 @@
 [
   {
+    "dateOfChange": "2026-12-11",
+    "addedServices": [],
+    "removedServices": [],
+    "addedActions": {
+      "Amazon Neptune": [
+        "neptune-db:CancelExportJob",
+        "neptune-db:CancelIndexRebuild",
+        "neptune-db:GetExportJobStatus",
+        "neptune-db:GetIndexRebuildStatus",
+        "neptune-db:GetStorageInfo",
+        "neptune-db:ListExportJobs",
+        "neptune-db:ListIndexRebuilds",
+        "neptune-db:StartExportJob",
+        "neptune-db:StartIndexRebuild"
+      ],
+      "Amazon OpenSearch Service": [
+        "es:CancelIngestionJob",
+        "es:CreateIngestionJob",
+        "es:CreateIngestionStream",
+        "es:DeleteIngestionStream",
+        "es:GetIngestionJob",
+        "es:GetIngestionStream",
+        "es:ListIngestionJobs",
+        "es:ListIngestionStreams"
+      ],
+      "Amazon S3 Vectors": [
+        "s3vectors:GetVectorBucketLogging",
+        "s3vectors:PutVectorBucketLogging"
+      ]
+    },
+    "removedActions": {}
+  },
+  {
     "dateOfChange": "2026-12-10",
     "addedServices": [
       "AWS IAM CODA",
