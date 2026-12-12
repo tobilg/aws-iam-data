@@ -49655,8 +49655,10 @@
               "aws:TagKeys"
             ],
             "dependentActions": [
+              "context:AssociateCurationPolicy",
               "context:PassConnection",
-              "context:TagResource"
+              "context:TagResource",
+              "iam:PassRole"
             ]
           }
         ],
@@ -50503,7 +50505,10 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "context:PassConnection",
+              "iam:PassRole"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/context/latest/APIReference/API_UpdateAgentContext.html"
@@ -175902,7 +175907,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "proton:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateServiceTemplateVersion.html"
@@ -478877,7 +478884,10 @@
             "conditionKeys": [
               "ses:ApiVersion"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:GetEmailAddressInsights",
+              "ses:GetSuppressedDestination"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateImportJob.html"
