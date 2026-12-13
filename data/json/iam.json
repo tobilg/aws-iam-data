@@ -479749,7 +479749,9 @@
               "aws:ResourceTag/${TagKey}",
               "ses:ApiVersion"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "ses:GetContact"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_ListContacts.html"
