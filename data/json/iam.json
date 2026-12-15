@@ -10177,6 +10177,1075 @@
     "conditionKeys": []
   },
   {
+    "name": "AWS App Monetization",
+    "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_appmonetization.html",
+    "servicePrefix": "appmonetization",
+    "actions": [
+      {
+        "name": "ArchiveMetric",
+        "permissionOnly": false,
+        "description": "Grants permission to archive a billing metric",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "metrics",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ArchiveMetric.html"
+      },
+      {
+        "name": "ArchivePlan",
+        "permissionOnly": false,
+        "description": "Grants permission to archive a pricing plan",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "plans",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ArchivePlan.html"
+      },
+      {
+        "name": "CancelSubscription",
+        "permissionOnly": false,
+        "description": "Grants permission to cancel a subscription",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CancelSubscription.html"
+      },
+      {
+        "name": "CreateApp",
+        "permissionOnly": false,
+        "description": "Grants permission to create a monetization app",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "appmonetization:TagResource",
+              "iam:PassRole"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateApp.html"
+      },
+      {
+        "name": "CreateAppPaymentRegistration",
+        "permissionOnly": false,
+        "description": "Grants permission to create a payment registration",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateAppPaymentRegistration.html"
+      },
+      {
+        "name": "CreateBillingPortalSession",
+        "permissionOnly": false,
+        "description": "Grants permission to create a hosted billing portal session for an app end user",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateBillingPortalSession.html"
+      },
+      {
+        "name": "CreateMetric",
+        "permissionOnly": false,
+        "description": "Grants permission to create a billing metric",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "appmonetization:TagResource"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateMetric.html"
+      },
+      {
+        "name": "CreateOneTimeCheckoutSession",
+        "permissionOnly": false,
+        "description": "Grants permission to create a one-time checkout session",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "one-time-price",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateOneTimeCheckoutSession.html"
+      },
+      {
+        "name": "CreateOneTimePrice",
+        "permissionOnly": false,
+        "description": "Grants permission to create a one-time price",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "appmonetization:TagResource"
+            ]
+          },
+          {
+            "resourceType": "metrics",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "appmonetization:TagResource"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateOneTimePrice.html"
+      },
+      {
+        "name": "CreatePlan",
+        "permissionOnly": false,
+        "description": "Grants permission to create a pricing plan",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "appmonetization:TagResource"
+            ]
+          },
+          {
+            "resourceType": "metrics",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "appmonetization:TagResource"
+            ]
+          },
+          {
+            "resourceType": "plans",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "appmonetization:TagResource"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreatePlan.html"
+      },
+      {
+        "name": "CreateSubscriptionCheckoutSession",
+        "permissionOnly": false,
+        "description": "Grants permission to create a subscription checkout session",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "plans",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateSubscriptionCheckoutSession.html"
+      },
+      {
+        "name": "DeleteApp",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a monetization app",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_DeleteApp.html"
+      },
+      {
+        "name": "DeleteOneTimePrice",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a one-time price",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "one-time-price",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_DeleteOneTimePrice.html"
+      },
+      {
+        "name": "DeleteThirdPartyCost",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a third-party cost for an app",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_DeleteThirdPartyCost.html"
+      },
+      {
+        "name": "GetApp",
+        "permissionOnly": false,
+        "description": "Grants permission to get a monetization app",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetApp.html"
+      },
+      {
+        "name": "GetAppInfraCostSummary",
+        "permissionOnly": false,
+        "description": "Grants permission to get infrastructure cost analytics for an app",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": [
+              "ce:GetCostAndUsage"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppInfraCostSummary.html"
+      },
+      {
+        "name": "GetAppPaymentRegistration",
+        "permissionOnly": false,
+        "description": "Grants permission to get an app payment registration",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppPaymentRegistration.html"
+      },
+      {
+        "name": "GetAppRevenueSummary",
+        "permissionOnly": false,
+        "description": "Grants permission to get revenue analytics for an app",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "plans",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppRevenueSummary.html"
+      },
+      {
+        "name": "GetAppSubscriptionSummary",
+        "permissionOnly": false,
+        "description": "Grants permission to get subscription analytics for an app",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "plans",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppSubscriptionSummary.html"
+      },
+      {
+        "name": "GetAppUsageSummary",
+        "permissionOnly": false,
+        "description": "Grants permission to get usage analytics for an app",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "metrics",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppUsageSummary.html"
+      },
+      {
+        "name": "GetEntitlementDecision",
+        "permissionOnly": false,
+        "description": "Grants permission to get an entitlement decision",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetEntitlementDecision.html"
+      },
+      {
+        "name": "GetMetric",
+        "permissionOnly": false,
+        "description": "Grants permission to get a billing metric",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "metrics",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetMetric.html"
+      },
+      {
+        "name": "GetMetricUsage",
+        "permissionOnly": false,
+        "description": "Grants permission to get a user's raw per-metric usage for an app",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetMetricUsage.html"
+      },
+      {
+        "name": "GetOneTimePrice",
+        "permissionOnly": false,
+        "description": "Grants permission to get a one-time price",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "one-time-price",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetOneTimePrice.html"
+      },
+      {
+        "name": "GetPlan",
+        "permissionOnly": false,
+        "description": "Grants permission to get a pricing plan",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "plans",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetPlan.html"
+      },
+      {
+        "name": "GetPlanRecommendation",
+        "permissionOnly": false,
+        "description": "Grants permission to get a recommended pricing model and plan set calculated from the inputs in the request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetPlanRecommendation.html"
+      },
+      {
+        "name": "GetSubscription",
+        "permissionOnly": false,
+        "description": "Grants permission to get a subscription",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetSubscription.html"
+      },
+      {
+        "name": "GetSubscriptionHistory",
+        "permissionOnly": false,
+        "description": "Grants permission to get subscription history",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetSubscriptionHistory.html"
+      },
+      {
+        "name": "GetThirdPartyCost",
+        "permissionOnly": false,
+        "description": "Grants permission to get a third-party cost for an app",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetThirdPartyCost.html"
+      },
+      {
+        "name": "ListApps",
+        "permissionOnly": false,
+        "description": "Grants permission to list monetization apps",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListApps.html"
+      },
+      {
+        "name": "ListMetrics",
+        "permissionOnly": false,
+        "description": "Grants permission to list billing metrics",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListMetrics.html"
+      },
+      {
+        "name": "ListOneTimePrices",
+        "permissionOnly": false,
+        "description": "Grants permission to list one-time prices",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListOneTimePrices.html"
+      },
+      {
+        "name": "ListPlans",
+        "permissionOnly": false,
+        "description": "Grants permission to list pricing plans",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListPlans.html"
+      },
+      {
+        "name": "ListSubscriptions",
+        "permissionOnly": false,
+        "description": "Grants permission to list subscriptions",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListSubscriptions.html"
+      },
+      {
+        "name": "ListTagsForResource",
+        "permissionOnly": false,
+        "description": "Grants permission to list the tags on an app, pricing plan, billing metric or one-time price",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "metrics",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "one-time-price",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "plans",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListTagsForResource.html"
+      },
+      {
+        "name": "ListThirdPartyCosts",
+        "permissionOnly": false,
+        "description": "Grants permission to list third-party costs for an app",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListThirdPartyCosts.html"
+      },
+      {
+        "name": "PublishDraft",
+        "permissionOnly": false,
+        "description": "Grants permission to publish an app's draft configuration to live",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PublishDraft.html"
+      },
+      {
+        "name": "PutAwsServiceEvent",
+        "permissionOnly": false,
+        "description": "Grants permission to submit an AWS service event",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PutAwsServiceEvent.html"
+      },
+      {
+        "name": "PutCustomCharges",
+        "permissionOnly": false,
+        "description": "Grants permission to submit developer-computed custom charges for a user",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PutCustomCharges.html"
+      },
+      {
+        "name": "PutEvent",
+        "permissionOnly": false,
+        "description": "Grants permission to submit a usage event",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PutEvent.html"
+      },
+      {
+        "name": "PutThirdPartyCost",
+        "permissionOnly": false,
+        "description": "Grants permission to create or update a third-party cost for an app",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PutThirdPartyCost.html"
+      },
+      {
+        "name": "TagResource",
+        "permissionOnly": false,
+        "description": "Grants permission to add or overwrite tags on an app, pricing plan, billing metric or one-time price",
+        "accessLevel": "Tagging, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "metrics",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "one-time-price",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "plans",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_TagResource.html"
+      },
+      {
+        "name": "UntagResource",
+        "permissionOnly": false,
+        "description": "Grants permission to remove tags from an app, pricing plan, billing metric or one-time price",
+        "accessLevel": "Tagging, Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "metrics",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "one-time-price",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "plans",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UntagResource.html"
+      },
+      {
+        "name": "UpdateApp",
+        "permissionOnly": false,
+        "description": "Grants permission to update a monetization app",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": [
+              "iam:PassRole"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdateApp.html"
+      },
+      {
+        "name": "UpdateAppPaymentRegistration",
+        "permissionOnly": false,
+        "description": "Grants permission to update an app payment registration",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "apps",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdateAppPaymentRegistration.html"
+      },
+      {
+        "name": "UpdateMetric",
+        "permissionOnly": false,
+        "description": "Grants permission to update a billing metric",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "metrics",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdateMetric.html"
+      },
+      {
+        "name": "UpdateOneTimePrice",
+        "permissionOnly": false,
+        "description": "Grants permission to update a one-time price",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "metrics",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "one-time-price",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdateOneTimePrice.html"
+      },
+      {
+        "name": "UpdatePlan",
+        "permissionOnly": false,
+        "description": "Grants permission to update a pricing plan",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "metrics",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "plans",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdatePlan.html"
+      }
+    ],
+    "resourceTypes": [
+      {
+        "name": "apps",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "metrics",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}/metrics/${MetricId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "one-time-price",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}/one-time-price/${OneTimePriceId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "plans",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}/plans/${PlanId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      }
+    ],
+    "conditionKeys": [
+      {
+        "name": "aws:RequestTag/${TagKey}",
+        "apiReferenceUrl": "",
+        "description": "Filters access by tag key-value pairs in the request",
+        "type": "String"
+      },
+      {
+        "name": "aws:ResourceTag/${TagKey}",
+        "apiReferenceUrl": "",
+        "description": "Filters access by tag key-value pairs attached to the resource",
+        "type": "String"
+      },
+      {
+        "name": "aws:TagKeys",
+        "apiReferenceUrl": "",
+        "description": "Filters access by tag keys in the request",
+        "type": "ArrayOfString"
+      }
+    ]
+  },
+  {
     "name": "AWS App Runner",
     "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_apprunner.html",
     "servicePrefix": "apprunner",
@@ -17056,9 +18125,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17071,9 +18142,19 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "api",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17107,8 +18188,8 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "datasource",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": [
               "iam:PassRole",
@@ -17146,8 +18227,8 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "function",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -17183,9 +18264,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17198,9 +18281,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17230,9 +18315,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17245,9 +18332,19 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "api",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17277,8 +18374,8 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "datasource",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -17309,8 +18406,8 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "function",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -17341,9 +18438,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17356,9 +18455,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17499,9 +18600,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17548,9 +18651,11 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17580,8 +18685,8 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "datasource",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -17627,8 +18732,8 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "function",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -17659,9 +18764,11 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17674,9 +18781,11 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17689,9 +18798,11 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17704,9 +18815,11 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17734,9 +18847,11 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17749,9 +18864,19 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "api",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17798,9 +18923,11 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17830,9 +18957,11 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17860,9 +18989,11 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17875,9 +19006,11 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17946,9 +19079,11 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -17976,9 +19111,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -18021,9 +19158,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -18164,9 +19303,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -18179,9 +19320,19 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "api",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -18211,8 +19362,8 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "datasource",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": [
               "iam:PassRole",
@@ -18246,8 +19397,8 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "function",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -18280,9 +19431,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -18310,9 +19463,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "graphqlapi",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51026,7 +52181,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "continuum:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateTargetDomain.html"
@@ -85656,6 +86813,24 @@
     "servicePrefix": "end-user-messaging",
     "actions": [
       {
+        "name": "CreateAgreementAcceptance",
+        "permissionOnly": false,
+        "description": "Grants permission to accept an agreement",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_CreateAgreementAcceptance.html"
+      },
+      {
         "name": "CreateBrandProfile",
         "permissionOnly": false,
         "description": "Grants permission to create a brand profile",
@@ -85744,6 +86919,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_CreateRegistrationsFromBrandProfile.html"
       },
       {
+        "name": "DeleteAgreementAcceptance",
+        "permissionOnly": false,
+        "description": "Grants permission to delete an agreement acceptance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "agreement-acceptance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_DeleteAgreementAcceptance.html"
+      },
+      {
         "name": "DeleteBrandProfile",
         "permissionOnly": false,
         "description": "Grants permission to delete a brand profile",
@@ -85793,6 +86985,38 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_DeleteNotifyCodeConfiguration.html"
+      },
+      {
+        "name": "GetAgreement",
+        "permissionOnly": false,
+        "description": "Grants permission to get an agreement",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_GetAgreement.html"
+      },
+      {
+        "name": "GetAgreementAcceptance",
+        "permissionOnly": false,
+        "description": "Grants permission to get an agreement acceptance",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "agreement-acceptance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_GetAgreementAcceptance.html"
       },
       {
         "name": "GetBrandProfile",
@@ -85859,6 +87083,36 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_GetNotifyCodeConfiguration.html"
+      },
+      {
+        "name": "ListAgreementAcceptances",
+        "permissionOnly": false,
+        "description": "Grants permission to list agreement acceptances",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_ListAgreementAcceptances.html"
+      },
+      {
+        "name": "ListAgreements",
+        "permissionOnly": false,
+        "description": "Grants permission to list agreements",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_ListAgreements.html"
       },
       {
         "name": "ListBrandProfileAttributes",
@@ -85946,6 +87200,14 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
+            "resourceType": "agreement-acceptance",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "brand-profile",
             "required": false,
             "conditionKeys": [
@@ -85988,6 +87250,16 @@
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
+            "resourceType": "agreement-acceptance",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "brand-profile",
             "required": false,
             "conditionKeys": [
@@ -86017,6 +87289,15 @@
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
+            "resourceType": "agreement-acceptance",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "brand-profile",
             "required": false,
             "conditionKeys": [
@@ -86036,6 +87317,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_UntagResource.html"
+      },
+      {
+        "name": "UpdateAgreementAcceptance",
+        "permissionOnly": false,
+        "description": "Grants permission to update an agreement acceptance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "agreement-acceptance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_UpdateAgreementAcceptance.html"
       },
       {
         "name": "UpdateBrandProfile",
@@ -86139,6 +87437,14 @@
       }
     ],
     "resourceTypes": [
+      {
+        "name": "agreement-acceptance",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:end-user-messaging::${Account}:agreement-acceptance/${ResourceId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
       {
         "name": "brand-profile",
         "apiReferenceUrl": "",
@@ -89007,6 +90313,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_DeleteWhatsAppMessageTemplate.html"
       },
       {
+        "name": "DeleteWhatsAppUsername",
+        "permissionOnly": false,
+        "description": "Grants permission to delete the username of a WhatsApp phone number",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "phone-number-id",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_DeleteWhatsAppUsername.html"
+      },
+      {
         "name": "DeprecateWhatsAppFlow",
         "permissionOnly": false,
         "description": "Grants permission to deprecate a published WhatsApp Flow",
@@ -89285,6 +90608,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListWhatsAppTemplateLibrary.html"
       },
       {
+        "name": "ListWhatsAppUsernameSuggestions",
+        "permissionOnly": false,
+        "description": "Grants permission to list the usernames suggested for a WhatsApp phone number",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "phone-number-id",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListWhatsAppUsernameSuggestions.html"
+      },
+      {
         "name": "PostWhatsAppMessageMedia",
         "permissionOnly": false,
         "description": "Grants permission to upload a media object to WhatsApp",
@@ -89528,6 +90868,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_UpdateWhatsAppMessageTemplate.html"
+      },
+      {
+        "name": "UpdateWhatsAppUsername",
+        "permissionOnly": false,
+        "description": "Grants permission to set or change the username of a WhatsApp phone number",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "phone-number-id",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_UpdateWhatsAppUsername.html"
       }
     ],
     "resourceTypes": [
@@ -109183,7 +110540,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "coda:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateAccessGroup.html"
@@ -109202,7 +110561,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "coda:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateCapability.html"
@@ -109221,7 +110582,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "coda:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateDelegation.html"
@@ -109257,7 +110620,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "coda:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreatePackage.html"
@@ -135015,6 +136380,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DeletePipeline.html"
       },
       {
+        "name": "DeletePipelineExecutionArtifacts",
+        "permissionOnly": false,
+        "description": "Grants permission to delete the retained artifacts of a failed pipeline execution in a workspace",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "pipeline",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DeletePipelineExecutionArtifacts.html"
+      },
+      {
         "name": "DeletePortal",
         "permissionOnly": false,
         "description": "Grants permission to delete a portal",
@@ -136754,6 +138136,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_PutStorageConfiguration.html"
+      },
+      {
+        "name": "RedrivePipelineExecution",
+        "permissionOnly": false,
+        "description": "Grants permission to re-run the failed compute nodes of a pipeline execution in a workspace",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "pipeline",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_RedrivePipelineExecution.html"
       },
       {
         "name": "StartPipelineExecution",
@@ -179046,9 +180445,53 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "test-template",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_CreateTest.html"
+      },
+      {
+        "name": "CreateTestTemplate",
+        "permissionOnly": false,
+        "description": "Grants permission to create a custom test template",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "test-template",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_CreateTestTemplate.html"
+      },
+      {
+        "name": "CreateTestTemplateVersion",
+        "permissionOnly": false,
+        "description": "Grants permission to create a new version of a test template",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "test-template",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_CreateTestTemplateVersion.html"
       },
       {
         "name": "CreateUserJourney",
@@ -179346,6 +180789,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_DeleteTestSources.html"
+      },
+      {
+        "name": "DeleteTestTemplate",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a test template",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "test-template",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_DeleteTestTemplate.html"
       },
       {
         "name": "DeleteUserJourney",
@@ -179707,9 +181167,11 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "test-template",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -180441,6 +181903,14 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "test-template",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListTagsForResource.html"
@@ -180563,6 +182033,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListTestSources.html"
+      },
+      {
+        "name": "ListTestTemplateVersions",
+        "permissionOnly": false,
+        "description": "Grants permission to list the versions of a test template",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "test-template",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListTestTemplateVersions.html"
       },
       {
         "name": "ListTestTemplates",
@@ -180941,6 +182428,16 @@
               "aws:TagKeys"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "test-template",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_TagResource.html"
@@ -181007,6 +182504,15 @@
           },
           {
             "resourceType": "system",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "test-template",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
@@ -181255,6 +182761,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_UpdateTest.html"
       },
       {
+        "name": "UpdateTestTemplate",
+        "permissionOnly": false,
+        "description": "Grants permission to update the description and sharing of a test template",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "test-template",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_UpdateTestTemplate.html"
+      },
+      {
         "name": "UpdateUserJourney",
         "permissionOnly": false,
         "description": "Grants permission to update a user journey",
@@ -181341,7 +182864,9 @@
         "name": "test-template",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:resiliencehub:${Region}:${Account}:test-template/${TestTemplateId}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       }
     ],
     "conditionKeys": [
@@ -231659,6 +233184,36 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-discovery_GetOfferTerms.html"
       },
       {
+        "name": "GetPrincipalOffer",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve information about a principal offer",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "PrincipalOffer",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-discovery_GetPrincipalOffer.html"
+      },
+      {
+        "name": "GetPrincipalOfferTerms",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve terms for a principal offer",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "PrincipalOffer",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-discovery_GetPrincipalOfferTerms.html"
+      },
+      {
         "name": "GetProduct",
         "permissionOnly": false,
         "description": "Grants permission to retrieve information about a product",
@@ -231795,6 +233350,12 @@
         "name": "OfferSet",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/offerSet/${OfferSetId}",
+        "conditionKeys": []
+      },
+      {
+        "name": "PrincipalOffer",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/principalOffer/${PrincipalOfferId}",
         "conditionKeys": []
       },
       {
@@ -487299,7 +488860,7 @@
       {
         "name": "CreatePolicyStore",
         "permissionOnly": false,
-        "description": "Grants permission to create a Cedar policy and save it in the specified policy store",
+        "description": "Grants permission to create a policy store",
         "accessLevel": "Write",
         "resourceTypes": [
           {
@@ -487541,7 +489102,7 @@
       {
         "name": "IsAuthorized",
         "permissionOnly": false,
-        "description": "Grants permission to make an authorization decision about a service request described in the parameters",
+        "description": "Grants permission to make authorization decisions about the service requests described in the parameters",
         "accessLevel": "Read",
         "resourceTypes": [
           {
@@ -487558,7 +489119,7 @@
       {
         "name": "IsAuthorizedWithToken",
         "permissionOnly": false,
-        "description": "Grants permission to make an authorization decision about a service request described in the parameters. The principal in this request comes from an external identity source",
+        "description": "Grants permission to make authorization decisions about the service requests described in the parameters. The principal in this request comes from an external identity source",
         "accessLevel": "Read",
         "resourceTypes": [
           {
@@ -487656,7 +489217,7 @@
       {
         "name": "ListTagsForResource",
         "permissionOnly": false,
-        "description": "Grants permission to view a list of resource tags for the specified policy store",
+        "description": "Grants permission to view a list of resource tags for the specified resource",
         "accessLevel": "Read",
         "resourceTypes": [
           {
@@ -487690,7 +489251,7 @@
       {
         "name": "TagResource",
         "permissionOnly": false,
-        "description": "Grants permission to add tags to the specified policy store",
+        "description": "Grants permission to add tags to the specified resource",
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
@@ -487709,7 +489270,7 @@
       {
         "name": "UntagResource",
         "permissionOnly": false,
-        "description": "Grants permission to remove tags from the specified policy store",
+        "description": "Grants permission to remove tags from the specified resource",
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {

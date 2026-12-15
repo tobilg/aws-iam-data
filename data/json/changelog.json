@@ -1,5 +1,94 @@
 [
   {
+    "dateOfChange": "2026-12-15",
+    "addedServices": [
+      "AWS App Monetization"
+    ],
+    "removedServices": [],
+    "addedActions": {
+      "AWS End User Messaging": [
+        "end-user-messaging:CreateAgreementAcceptance",
+        "end-user-messaging:DeleteAgreementAcceptance",
+        "end-user-messaging:GetAgreement",
+        "end-user-messaging:GetAgreementAcceptance",
+        "end-user-messaging:ListAgreementAcceptances",
+        "end-user-messaging:ListAgreements",
+        "end-user-messaging:UpdateAgreementAcceptance"
+      ],
+      "AWS End User Messaging Social": [
+        "social-messaging:DeleteWhatsAppUsername",
+        "social-messaging:ListWhatsAppUsernameSuggestions",
+        "social-messaging:UpdateWhatsAppUsername"
+      ],
+      "AWS IoT SiteWise": [
+        "iotsitewise:DeletePipelineExecutionArtifacts",
+        "iotsitewise:RedrivePipelineExecution"
+      ],
+      "AWS Resilience Hub": [
+        "resiliencehub:CreateTestTemplate",
+        "resiliencehub:CreateTestTemplateVersion",
+        "resiliencehub:DeleteTestTemplate",
+        "resiliencehub:ListTestTemplateVersions",
+        "resiliencehub:UpdateTestTemplate"
+      ],
+      "AWS Marketplace Discovery": [
+        "aws-marketplace:GetPrincipalOffer",
+        "aws-marketplace:GetPrincipalOfferTerms"
+      ],
+      "AWS App Monetization": [
+        "appmonetization:ArchiveMetric",
+        "appmonetization:ArchivePlan",
+        "appmonetization:CancelSubscription",
+        "appmonetization:CreateApp",
+        "appmonetization:CreateAppPaymentRegistration",
+        "appmonetization:CreateBillingPortalSession",
+        "appmonetization:CreateMetric",
+        "appmonetization:CreateOneTimeCheckoutSession",
+        "appmonetization:CreateOneTimePrice",
+        "appmonetization:CreatePlan",
+        "appmonetization:CreateSubscriptionCheckoutSession",
+        "appmonetization:DeleteApp",
+        "appmonetization:DeleteOneTimePrice",
+        "appmonetization:DeleteThirdPartyCost",
+        "appmonetization:GetApp",
+        "appmonetization:GetAppInfraCostSummary",
+        "appmonetization:GetAppPaymentRegistration",
+        "appmonetization:GetAppRevenueSummary",
+        "appmonetization:GetAppSubscriptionSummary",
+        "appmonetization:GetAppUsageSummary",
+        "appmonetization:GetEntitlementDecision",
+        "appmonetization:GetMetric",
+        "appmonetization:GetMetricUsage",
+        "appmonetization:GetOneTimePrice",
+        "appmonetization:GetPlan",
+        "appmonetization:GetPlanRecommendation",
+        "appmonetization:GetSubscription",
+        "appmonetization:GetSubscriptionHistory",
+        "appmonetization:GetThirdPartyCost",
+        "appmonetization:ListApps",
+        "appmonetization:ListMetrics",
+        "appmonetization:ListOneTimePrices",
+        "appmonetization:ListPlans",
+        "appmonetization:ListSubscriptions",
+        "appmonetization:ListTagsForResource",
+        "appmonetization:ListThirdPartyCosts",
+        "appmonetization:PublishDraft",
+        "appmonetization:PutAwsServiceEvent",
+        "appmonetization:PutCustomCharges",
+        "appmonetization:PutEvent",
+        "appmonetization:PutThirdPartyCost",
+        "appmonetization:TagResource",
+        "appmonetization:UntagResource",
+        "appmonetization:UpdateApp",
+        "appmonetization:UpdateAppPaymentRegistration",
+        "appmonetization:UpdateMetric",
+        "appmonetization:UpdateOneTimePrice",
+        "appmonetization:UpdatePlan"
+      ]
+    },
+    "removedActions": {}
+  },
+  {
     "dateOfChange": "2026-12-11",
     "addedServices": [],
     "removedServices": [],
