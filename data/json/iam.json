@@ -220072,6 +220072,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_permissions.html"
       },
       {
+        "name": "ListSeatAssignments",
+        "permissionOnly": false,
+        "description": "Grants permission to list User subscription seat assignments",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_permissions.html"
+      },
+      {
         "name": "ListUsageLimits",
         "permissionOnly": false,
         "description": "Grants permission to list all User subscription usage limits",
