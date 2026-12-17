@@ -1,7 +1,7 @@
 report_name,metric_name,value
-Actions by type,Write Actions,11504
-Actions by type,Read Actions,5927
-Actions by type,List Actions,3850
+Actions by type,Write Actions,11506
+Actions by type,Read Actions,5928
+Actions by type,List Actions,3851
 Actions by type,,1113
 Longest action names,license-manager-linux-subscriptions:ListRegisteredSubscriptionProviders,71
 Longest action names,license-manager-linux-subscriptions:GetRegisteredSubscriptionProvider,69
@@ -36,9 +36,9 @@ Longest service prefixes,network-security-director,25
 Most referenced resource ARNs,instance - arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId},147
 Most referenced resource ARNs,userpool - arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId},117
 Most referenced resource ARNs,application - arn:${Partition}:qbusiness:${Region}:${Account}:application/${ApplicationId},106
+Most referenced resource ARNs,agentspace - arn:${Partition}:aidevops:${Region}:${Account}:agentspace/${AgentSpaceId},94
 Most referenced resource ARNs,"bot - arn:${Partition}:lex:${Region}:${Account}:bot/${BotId}, arn:${Partition}:lex:${Region}:${Account}:bot:${BotName}",91
 Most referenced resource ARNs,organization - arn:${Partition}:workmail:${Region}:${Account}:organization/${ResourceId},88
-Most referenced resource ARNs,agentspace - arn:${Partition}:aidevops:${Region}:${Account}:agentspace/${AgentSpaceId},88
 Most referenced resource ARNs,directory - arn:${Partition}:ds:${Region}:${Account}:directory/${DirectoryId},84
 Most referenced resource ARNs,environment - arn:${Partition}:assurance:${Region}:${Account}:environment/${Environment},83
 Most referenced resource ARNs,AgentSpace - arn:${Partition}:securityagent:${Region}:${Account}:agent-space/${AgentId},79
@@ -94,7 +94,7 @@ Shortest service prefixes,m2,2
 Shortest service prefixes,ts,2
 Shortest service prefixes,pi,2
 Summary,Total number of distinct resource ARNS,2435
-Summary,Total number of distinct condition keys,1728
+Summary,Total number of distinct condition keys,1730
 Summary,Total number of services,497
 Summary,Average number of actions per service,50
 Summary,Median number of actions per service,31

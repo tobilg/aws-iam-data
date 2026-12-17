@@ -1,5 +1,19 @@
 [
   {
+    "dateOfChange": "2026-12-17",
+    "addedServices": [],
+    "removedServices": [],
+    "addedActions": {
+      "AWS Lambda": [
+        "lambda:CancelDurableExecutionJob",
+        "lambda:GetDurableExecutionJob",
+        "lambda:ListDurableExecutionJobs",
+        "lambda:StopDurableExecutionsByFunction"
+      ]
+    },
+    "removedActions": {}
+  },
+  {
     "dateOfChange": "2026-12-16",
     "addedServices": [],
     "removedServices": [],

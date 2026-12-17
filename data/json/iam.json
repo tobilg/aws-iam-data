@@ -65951,8 +65951,16 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "agentspace",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "associations",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -66288,8 +66296,16 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "agentspace",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "associations",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -66794,8 +66810,16 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "agentspace",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "associations",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -66841,8 +66865,16 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "agentspace",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "associations",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -67364,9 +67396,11 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "agentspace",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -67883,8 +67917,16 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
+            "resourceType": "agentspace",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "associations",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -144126,6 +144168,7 @@
               "kms:RecipientAttestation:PCR8",
               "kms:RecipientAttestation:PCR8:ServiceName",
               "kms:RecipientAttestation:PCR9",
+              "kms:RecipientAttestationDocumentAgeInSeconds",
               "kms:RequestAlias",
               "kms:ResourceAliases",
               "kms:ViaService"
@@ -144287,6 +144330,7 @@
               "kms:RecipientAttestation:PCR8",
               "kms:RecipientAttestation:PCR8:ServiceName",
               "kms:RecipientAttestation:PCR9",
+              "kms:RecipientAttestationDocumentAgeInSeconds",
               "kms:RequestAlias",
               "kms:ResourceAliases",
               "kms:ViaService"
@@ -144592,6 +144636,7 @@
               "kms:RecipientAttestation:PCR8",
               "kms:RecipientAttestation:PCR8:ServiceName",
               "kms:RecipientAttestation:PCR9",
+              "kms:RecipientAttestationDocumentAgeInSeconds",
               "kms:RequestAlias",
               "kms:ResourceAliases",
               "kms:ViaService"
@@ -144680,6 +144725,7 @@
               "kms:RecipientAttestation:PCR8",
               "kms:RecipientAttestation:PCR8:ServiceName",
               "kms:RecipientAttestation:PCR9",
+              "kms:RecipientAttestationDocumentAgeInSeconds",
               "kms:RequestAlias",
               "kms:ResourceAliases",
               "kms:ViaService"
@@ -144843,7 +144889,8 @@
               "kms:RecipientAttestation:PCR7",
               "kms:RecipientAttestation:PCR8",
               "kms:RecipientAttestation:PCR8:ServiceName",
-              "kms:RecipientAttestation:PCR9"
+              "kms:RecipientAttestation:PCR9",
+              "kms:RecipientAttestationDocumentAgeInSeconds"
             ],
             "dependentActions": []
           }
@@ -146168,6 +146215,12 @@
         "type": "String"
       },
       {
+        "name": "kms:RecipientAttestationDocumentAgeInSeconds",
+        "apiReferenceUrl": "",
+        "description": "Filters access to the API operations based on the age (in seconds) of the attestation document in the request",
+        "type": "Numeric"
+      },
+      {
         "name": "kms:ReplicaRegion",
         "apiReferenceUrl": "",
         "description": "Filters access to the ReplicateKey operation based on the value of the ReplicaRegion parameter in the request",
@@ -147374,6 +147427,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_AddPermission.html"
       },
       {
+        "name": "CancelDurableExecutionJob",
+        "permissionOnly": false,
+        "description": "Grants permission to cancel an in-progress job for an AWS Lambda durable function",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "function",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_CancelDurableExecutionJob.html"
+      },
+      {
         "name": "CheckpointDurableExecution",
         "permissionOnly": false,
         "description": "Grants permission to save the progress of an AWS Lambda durable execution",
@@ -148231,6 +148301,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_GetDurableExecutionHistory.html"
       },
       {
+        "name": "GetDurableExecutionJob",
+        "permissionOnly": false,
+        "description": "Grants permission to get details of a job for an AWS Lambda durable function",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "function",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_GetDurableExecutionJob.html"
+      },
+      {
         "name": "GetDurableExecutionState",
         "permissionOnly": false,
         "description": "Grants permission to view current state of an AWS Lambda durable execution",
@@ -148833,9 +148920,26 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_ListCodeSigningConfigs.html"
       },
       {
+        "name": "ListDurableExecutionJobs",
+        "permissionOnly": false,
+        "description": "Grants permission to list jobs for an AWS Lambda durable function",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "function",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_ListDurableExecutionJobs.html"
+      },
+      {
         "name": "ListDurableExecutionsByFunction",
         "permissionOnly": false,
-        "description": "Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda function",
+        "description": "Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda durable function",
         "accessLevel": "List",
         "resourceTypes": [
           {
@@ -149718,6 +149822,24 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_StopDurableExecution.html"
       },
       {
+        "name": "StopDurableExecutionsByFunction",
+        "permissionOnly": false,
+        "description": "Grants permission to stop all durable executions of an AWS Lambda durable function matching the specified filters",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "function",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "lambda:ExecutionStatuses"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/API_StopDurableExecutionsByFunction.html"
+      },
+      {
         "name": "SuspendMicrovm",
         "permissionOnly": false,
         "description": "Grants permission to suspend an AWS Lambda MicroVM",
@@ -150415,6 +150537,12 @@
         "apiReferenceUrl": "",
         "description": "Filters access by the ID from a non-AWS event source configured for the AWS Lambda function",
         "type": "String"
+      },
+      {
+        "name": "lambda:ExecutionStatuses",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the statuses of the AWS Lambda durable executions specified in the request. Available during StopDurableExecutionsByFunction operation",
+        "type": "ArrayOfString"
       },
       {
         "name": "lambda:FunctionArn",
