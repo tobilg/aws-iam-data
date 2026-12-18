@@ -1,5 +1,48 @@
 [
   {
+    "dateOfChange": "2026-12-18",
+    "addedServices": [],
+    "removedServices": [],
+    "addedActions": {
+      "AWS Elemental MediaTailor": [
+        "mediatailor:DeleteFunction",
+        "mediatailor:GetFunction",
+        "mediatailor:ListFunctions",
+        "mediatailor:PutFunction"
+      ],
+      "AWS Security Hub": [
+        "securityhub:CreateProviderDeployment",
+        "securityhub:CreateProviderTenant",
+        "securityhub:DeleteProviderDeployment",
+        "securityhub:DeleteProviderTenant",
+        "securityhub:GetProviderDeployment",
+        "securityhub:GetProviderTenant",
+        "securityhub:ListProviderDeployments",
+        "securityhub:ListProviderTenants",
+        "securityhub:PutProviderParameters",
+        "securityhub:StartProviderDeployment",
+        "securityhub:UpdateProviderDeployment",
+        "securityhub:UpdateProviderTenant"
+      ],
+      "AWS Billing": [
+        "billing:GetCumulativeTracking",
+        "billing:GetForecastTracking",
+        "billing:GetMonthlyTracking",
+        "billing:GetPayerTracking",
+        "billing:ListAccountContractMappings",
+        "billing:ListContractClins"
+      ],
+      "Amazon Simple Email Service v2": [
+        "ses:CreateDnsSetupUrl",
+        "ses:GetHealth",
+        "ses:GetRecommendation",
+        "ses:ListRecommendationEvents",
+        "ses:UpdateRecommendation"
+      ]
+    },
+    "removedActions": {}
+  },
+  {
     "dateOfChange": "2026-12-17",
     "addedServices": [],
     "removedServices": [],

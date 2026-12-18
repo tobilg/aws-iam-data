@@ -86044,6 +86044,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-policy.html"
       },
       {
+        "name": "DeleteFunction",
+        "permissionOnly": false,
+        "description": "Grants permission to delete the function with the specified function ID",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "function",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/mediatailor/latest/apireference/API_DeleteFunction.html"
+      },
+      {
         "name": "DeleteLiveSource",
         "permissionOnly": false,
         "description": "Grants permission to delete the live source with the specified live source name on the source location with the specified source location name",
@@ -86094,7 +86111,9 @@
           {
             "resourceType": "prefetchSchedule",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -86109,7 +86128,9 @@
           {
             "resourceType": "program",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -86192,7 +86213,9 @@
           {
             "resourceType": "program",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -86267,6 +86290,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-schedule.html"
       },
       {
+        "name": "GetFunction",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve the function with the specified function ID",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "function",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/mediatailor/latest/apireference/API_GetFunction.html"
+      },
+      {
         "name": "GetPlaybackConfiguration",
         "permissionOnly": false,
         "description": "Grants permission to retrieve the configuration for the specified name",
@@ -86300,7 +86340,9 @@
           {
             "resourceType": "prefetchSchedule",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -86335,6 +86377,21 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/mediatailor/latest/apireference/channels.html"
+      },
+      {
+        "name": "ListFunctions",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve the list of existing functions",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/mediatailor/latest/apireference/API_ListFunctions.html"
       },
       {
         "name": "ListLiveSources",
@@ -86413,6 +86470,14 @@
             "dependentActions": []
           },
           {
+            "resourceType": "function",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "liveSource",
             "required": false,
             "conditionKeys": [
@@ -86478,6 +86543,26 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-policy.html"
+      },
+      {
+        "name": "PutFunction",
+        "permissionOnly": false,
+        "description": "Grants permission to create or update a function",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "mediatailor:TagResource"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/mediatailor/latest/apireference/API_PutFunction.html"
       },
       {
         "name": "PutPlaybackConfiguration",
@@ -86550,6 +86635,16 @@
             "dependentActions": []
           },
           {
+            "resourceType": "function",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "liveSource",
             "required": false,
             "conditionKeys": [
@@ -86600,6 +86695,15 @@
         "resourceTypes": [
           {
             "resourceType": "channel",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "function",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
@@ -86689,7 +86793,9 @@
           {
             "resourceType": "program",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -86740,6 +86846,14 @@
         ]
       },
       {
+        "name": "function",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:mediatailor:${Region}:${Account}:function/${FunctionId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
         "name": "liveSource",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:mediatailor:${Region}:${Account}:liveSource/${SourceLocationName}/${LiveSourceName}",
@@ -86759,13 +86873,17 @@
         "name": "prefetchSchedule",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:mediatailor:${Region}:${Account}:prefetchSchedule/${ResourceId}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       },
       {
         "name": "program",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:mediatailor:${Region}:${Account}:program/${ChannelName}/${ProgramName}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       },
       {
         "name": "sourceLocation",
@@ -152414,7 +152532,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "license-manager-user-subscriptions:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/license-manager-user-subscriptions/latest/APIReference/API_AssociateUser.html"
@@ -192529,6 +192649,42 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateMembers.html"
       },
       {
+        "name": "CreateProviderDeployment",
+        "permissionOnly": false,
+        "description": "Grants permission to create a provider deployment",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateProviderDeployment.html"
+      },
+      {
+        "name": "CreateProviderTenant",
+        "permissionOnly": false,
+        "description": "Grants permission to create a provider tenant",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateProviderTenant.html"
+      },
+      {
         "name": "CreateTicketV2",
         "permissionOnly": false,
         "description": "Grants permission to create ticket for a selected OCSF finding",
@@ -192729,6 +192885,40 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DeleteMembers.html"
+      },
+      {
+        "name": "DeleteProviderDeployment",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a provider deployment",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "provider-deployment",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DeleteProviderDeployment.html"
+      },
+      {
+        "name": "DeleteProviderTenant",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a provider tenant",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "provider-tenant",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DeleteProviderTenant.html"
       },
       {
         "name": "DescribeActionTargets",
@@ -193416,6 +193606,40 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetMembers.html"
       },
       {
+        "name": "GetProviderDeployment",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve details for a provider deployment",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "provider-deployment",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetProviderDeployment.html"
+      },
+      {
+        "name": "GetProviderTenant",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve details for a provider tenant",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "provider-tenant",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetProviderTenant.html"
+      },
+      {
         "name": "GetRecommendedPolicyV2",
         "permissionOnly": false,
         "description": "Grants permission to retrieve policy recommendations for an OCSF finding",
@@ -193821,6 +194045,36 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListOrganizationAdminAccounts.html"
       },
       {
+        "name": "ListProviderDeployments",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve a list of provider deployments and their metadata for the calling account",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListProviderDeployments.html"
+      },
+      {
+        "name": "ListProviderTenants",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve a list of provider tenants and their metadata for the calling account",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListProviderTenants.html"
+      },
+      {
         "name": "ListSecurityControlDefinitions",
         "permissionOnly": false,
         "description": "Grants permission to retrieve a list of security control definitions, which contain details for security controls in the current region",
@@ -193881,9 +194135,40 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "provider-deployment",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "provider-tenant",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListTagsForResource.html"
+      },
+      {
+        "name": "PutProviderParameters",
+        "permissionOnly": false,
+        "description": "Grants permission to submit provider parameters for a provider provisioning signal",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_PutProviderParameters.html"
       },
       {
         "name": "StartConfigurationPolicyAssociation",
@@ -193937,6 +194222,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_StartExportJobV2.html"
+      },
+      {
+        "name": "StartProviderDeployment",
+        "permissionOnly": false,
+        "description": "Grants permission to start a provider deployment",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "provider-deployment",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_StartProviderDeployment.html"
       },
       {
         "name": "TagResource",
@@ -194002,6 +194304,22 @@
           },
           {
             "resourceType": "hubv2",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "provider-deployment",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "provider-tenant",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
@@ -194075,6 +194393,22 @@
           },
           {
             "resourceType": "hubv2",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "provider-deployment",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "provider-tenant",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
@@ -194253,6 +194587,40 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateOrganizationConfiguration.html"
       },
       {
+        "name": "UpdateProviderDeployment",
+        "permissionOnly": false,
+        "description": "Grants permission to update the configuration of a provider deployment",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "provider-deployment",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateProviderDeployment.html"
+      },
+      {
+        "name": "UpdateProviderTenant",
+        "permissionOnly": false,
+        "description": "Grants permission to update a provider tenant",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "provider-tenant",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateProviderTenant.html"
+      },
+      {
         "name": "UpdateSecurityControl",
         "permissionOnly": false,
         "description": "Grants permission to update properties of a specific security control identified by ID or ARN",
@@ -194397,6 +194765,22 @@
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:securityhub:${Region}:${Account}:product/${Company}/${ProductId}",
         "conditionKeys": []
+      },
+      {
+        "name": "provider-deployment",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:securityhub:${Region}:${Account}:provider-deployment/${DeploymentId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "provider-tenant",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:securityhub:${Region}:${Account}:provider-tenant/${TenantId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       }
     ],
     "conditionKeys": [
@@ -229267,6 +229651,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions"
       },
       {
+        "name": "GetCumulativeTracking",
+        "permissionOnly": false,
+        "description": "Grants permission to get cumulative spend tracking for a contract",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "contract",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions"
+      },
+      {
         "name": "GetEnterpriseSupportChargeSummary",
         "permissionOnly": false,
         "description": "Grants permission to view Enterprise Support charge summary data",
@@ -229297,6 +229696,51 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions"
       },
       {
+        "name": "GetForecastTracking",
+        "permissionOnly": false,
+        "description": "Grants permission to get forecasted spend tracking for a contract",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "contract",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions"
+      },
+      {
+        "name": "GetMonthlyTracking",
+        "permissionOnly": false,
+        "description": "Grants permission to get monthly spend tracking for a contract",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "contract",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions"
+      },
+      {
+        "name": "GetPayerTracking",
+        "permissionOnly": false,
+        "description": "Grants permission to get payer-level spend tracking for a contract",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "contract",
+            "required": true,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions"
+      },
+      {
         "name": "GetResourcePolicy",
         "permissionOnly": false,
         "description": "Grants permission to get the resource policy specified billing view",
@@ -229312,6 +229756,21 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_billing_GetResourcePolicy.html"
+      },
+      {
+        "name": "ListAccountContractMappings",
+        "permissionOnly": false,
+        "description": "Grants permission to list the mappings between accounts and contracts",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions"
       },
       {
         "name": "ListBillingViewSegments",
@@ -229367,6 +229826,21 @@
           {
             "resourceType": "",
             "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions"
+      },
+      {
+        "name": "ListContractClins",
+        "permissionOnly": false,
+        "description": "Grants permission to list the contract line item numbers (CLINs) of a contract",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "contract",
+            "required": true,
             "conditionKeys": [],
             "dependentActions": []
           }
@@ -480342,6 +480816,19 @@
             ]
           },
           {
+            "resourceType": "contact-list",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": [
+              "ses:TagResource"
+            ]
+          },
+          {
             "resourceType": "dedicated-ip-pool",
             "required": false,
             "conditionKeys": [
@@ -480495,6 +480982,24 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateDeliverabilityTestReport.html"
+      },
+      {
+        "name": "CreateDnsSetupUrl",
+        "permissionOnly": false,
+        "description": "Grants permission to create a URL that sets up the DNS records of an email identity at its DNS provider",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "identity",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateDnsSetupUrl.html"
       },
       {
         "name": "CreateEmailIdentity",
@@ -481301,6 +481806,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetExportJob.html"
       },
       {
+        "name": "GetHealth",
+        "permissionOnly": false,
+        "description": "Grants permission to get the health score and vitals of your account",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetHealth.html"
+      },
+      {
         "name": "GetImportJob",
         "permissionOnly": false,
         "description": "Grants permission to provide information about an import job",
@@ -481351,6 +481873,33 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetMultiRegionEndpoint.html"
+      },
+      {
+        "name": "GetRecommendation",
+        "permissionOnly": false,
+        "description": "Grants permission to get a recommendation for your account",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "identity",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "tenant",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetRecommendation.html"
       },
       {
         "name": "GetReputationEntity",
@@ -481631,6 +482180,33 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_ListMultiRegionEndpoints.html"
+      },
+      {
+        "name": "ListRecommendationEvents",
+        "permissionOnly": false,
+        "description": "Grants permission to list the history of a recommendation for your account",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "identity",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "tenant",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_ListRecommendationEvents.html"
       },
       {
         "name": "ListRecommendations",
@@ -482731,6 +483307,16 @@
               "ses:ConfigurationSetOptions"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "contact-list",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ses:ApiVersion",
+              "ses:ConfigurationSetOptions"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_UpdateConfigurationSet.html"
@@ -482844,6 +483430,33 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_UpdateEmailTemplate.html"
+      },
+      {
+        "name": "UpdateRecommendation",
+        "permissionOnly": false,
+        "description": "Grants permission to accept, reject, or revert the change that a recommendation for your account proposes",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "identity",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "tenant",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "ses:ApiVersion"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_UpdateRecommendation.html"
       },
       {
         "name": "UpdateReputationEntityCustomerManagedStatus",
@@ -495633,7 +496246,8 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": [
-              "workspaces:CreateTags"
+              "workspaces:CreateTags",
+              "iam:PassRole"
             ]
           },
           {
@@ -495643,7 +496257,8 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": [
-              "workspaces:CreateTags"
+              "workspaces:CreateTags",
+              "iam:PassRole"
             ]
           },
           {
@@ -495653,7 +496268,8 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": [
-              "workspaces:CreateTags"
+              "workspaces:CreateTags",
+              "iam:PassRole"
             ]
           },
           {
@@ -495665,7 +496281,8 @@
               "aws:TagKeys"
             ],
             "dependentActions": [
-              "workspaces:CreateTags"
+              "workspaces:CreateTags",
+              "iam:PassRole"
             ]
           }
         ],
