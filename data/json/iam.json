@@ -52055,6 +52055,7 @@
               "continuum:RepositoryName"
             ],
             "dependentActions": [
+              "continuum:TagResource",
               "iam:PassRole"
             ]
           },
@@ -52066,6 +52067,7 @@
               "continuum:RepositoryName"
             ],
             "dependentActions": [
+              "continuum:TagResource",
               "iam:PassRole"
             ]
           }
@@ -118827,6 +118829,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagWorkloadIdentityTemplate.html"
       },
       {
+        "name": "TestRequestAuthorizationPolicies",
+        "permissionOnly": false,
+        "description": "Grants permission to test how replacement policies would affect the authorization outcome of a captured access denied request",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/iam-toolbox/latest/APIReference/API_TestRequestAuthorizationPolicies.html"
+      },
+      {
         "name": "UntagInstanceProfile",
         "permissionOnly": false,
         "description": "Grants permission to remove the specified tags from the instance profile",
@@ -122075,7 +122092,9 @@
           {
             "resourceType": "",
             "required": false,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "invoicing:ContractId"
+            ],
             "dependentActions": [
               "aws-portal:ViewBilling"
             ]
@@ -122116,6 +122135,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetProcurementPortalPreference.html"
       },
       {
+        "name": "ListInvoiceLineItems",
+        "permissionOnly": false,
+        "description": "Grants permission to list the line items of an invoice for your account or linked account",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "invoicing:ContractId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_ListInvoiceLineItems.html"
+      },
+      {
         "name": "ListInvoiceSummaries",
         "permissionOnly": false,
         "description": "Grants permission to get Invoice summary information for your account or linked account",
@@ -122124,7 +122160,9 @@
           {
             "resourceType": "",
             "required": false,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "invoicing:ContractId"
+            ],
             "dependentActions": [
               "aws-portal:ViewBilling"
             ]
@@ -122395,6 +122433,12 @@
         "apiReferenceUrl": "",
         "description": "Filters access by presence of mandatory tags in the request",
         "type": "ArrayOfString"
+      },
+      {
+        "name": "invoicing:ContractId",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the contract ID associated with the request",
+        "type": "String"
       }
     ]
   },
@@ -165954,6 +165998,7 @@
               "aws:TagKeys"
             ],
             "dependentActions": [
+              "organizations:MoveAccount",
               "organizations:TagResource"
             ]
           }
@@ -463808,7 +463853,9 @@
             "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
               "aws:TagKeys",
+              "sagemaker:ResourceTag/${TagKey}",
               "sagemaker:TaggingAction"
             ],
             "dependentActions": []
@@ -465737,6 +465784,7 @@
               "sagemaker:InstanceTypes",
               "sagemaker:InterContainerTrafficEncryption",
               "sagemaker:MaxRuntimeInSeconds",
+              "sagemaker:ModelMonitorJobDefinitionName",
               "sagemaker:NetworkIsolation",
               "sagemaker:OutputKmsKeyArn",
               "sagemaker:ResourceTag/${TagKey}",
@@ -467978,7 +468026,9 @@
             "resourceType": "mlflow-tracking-server",
             "required": false,
             "conditionKeys": [
-              "aws:TagKeys"
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
+              "sagemaker:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -472363,7 +472413,10 @@
           {
             "resourceType": "mlflow-tracking-server",
             "required": false,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "sagemaker:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           },
           {
@@ -474373,6 +474426,7 @@
               "sagemaker:InstanceTypes",
               "sagemaker:InterContainerTrafficEncryption",
               "sagemaker:MaxRuntimeInSeconds",
+              "sagemaker:ModelMonitorJobDefinitionName",
               "sagemaker:NetworkIsolation",
               "sagemaker:OutputKmsKeyArn",
               "sagemaker:ResourceTag/${TagKey}",
@@ -475112,7 +475166,10 @@
         "name": "mlflow-tracking-server",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:sagemaker:${Region}:${Account}:mlflow-tracking-server/${MlflowTrackingServerName}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}",
+          "sagemaker:ResourceTag/${TagKey}"
+        ]
       },
       {
         "name": "model",
@@ -475666,6 +475723,12 @@
         "name": "sagemaker:ModelLifeCycle:StageStatus",
         "apiReferenceUrl": "",
         "description": "Filters access by stageStatus field in the model life cycle object associated with the model-package resource in the request",
+        "type": "String"
+      },
+      {
+        "name": "sagemaker:ModelMonitorJobDefinitionName",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the name of the monitoring job definition that a monitoring schedule references in the request",
         "type": "String"
       },
       {

@@ -8137,7 +8137,7 @@
       "name": "AWS Identity and Access Management (IAM)",
       "servicePrefix": "iam",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html",
-      "actionsCount": 222,
+      "actionsCount": 223,
       "actions": [
         "AcceptDelegationRequest",
         "AddClientIDToOpenIDConnectProvider",
@@ -8327,6 +8327,7 @@
         "TagUser",
         "TagWorkloadIdentityProvider",
         "TagWorkloadIdentityTemplate",
+        "TestRequestAuthorizationPolicies",
         "UntagInstanceProfile",
         "UntagMFADevice",
         "UntagOpenIDConnectProvider",
@@ -8622,7 +8623,7 @@
       "name": "AWS Invoicing Service",
       "servicePrefix": "invoicing",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html",
-      "actionsCount": 22,
+      "actionsCount": 23,
       "actions": [
         "BatchGetInvoiceProfile",
         "CreateInvoiceUnit",
@@ -8633,6 +8634,7 @@
         "GetInvoicePDF",
         "GetInvoiceUnit",
         "GetProcurementPortalPreference",
+        "ListInvoiceLineItems",
         "ListInvoiceSummaries",
         "ListInvoiceUnits",
         "ListProcurementPortalPreferences",
@@ -8652,11 +8654,12 @@
         "invoice-unit",
         "procurement-portal-preference"
       ],
-      "conditionKeysCount": 3,
+      "conditionKeysCount": 4,
       "conditionKeys": [
         "aws:RequestTag/${TagKey}",
         "aws:ResourceTag/${TagKey}",
-        "aws:TagKeys"
+        "aws:TagKeys",
+        "invoicing:ContractId"
       ]
     },
     {
@@ -32310,7 +32313,7 @@
         "workforce",
         "workteam"
       ],
-      "conditionKeysCount": 71,
+      "conditionKeysCount": 72,
       "conditionKeys": [
         "aws:RequestTag/${TagKey}",
         "aws:ResourceTag/${TagKey}",
@@ -32356,6 +32359,7 @@
         "sagemaker:ModelArn",
         "sagemaker:ModelLifeCycle:Stage",
         "sagemaker:ModelLifeCycle:StageStatus",
+        "sagemaker:ModelMonitorJobDefinitionName",
         "sagemaker:NetworkIsolation",
         "sagemaker:NotebookInstanceLifecycleConfigArns",
         "sagemaker:OutputKmsKey",
