@@ -106571,6 +106571,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/healthlake/latest/APIReference/API_DescribeFHIRImportJob.html"
       },
       {
+        "name": "DescribeFHIRProviderMemberMatchJob",
+        "permissionOnly": false,
+        "description": "Grants permission to describe a FHIR Provider Member Match Job",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "datastore",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/healthlake/latest/devguide/reference-fhir-operations-provider-member-match.html"
+      },
+      {
         "name": "ExpandValueSetWithGet",
         "permissionOnly": false,
         "description": "Grants permission to search and expand ValueSet resource",
@@ -107244,6 +107261,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/healthlake/latest/APIReference/API_StartFHIRImportJob.html"
+      },
+      {
+        "name": "StartFHIRProviderMemberMatchJob",
+        "permissionOnly": false,
+        "description": "Grants permission to begin a FHIR Provider Member Match Job",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "datastore",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/healthlake/latest/devguide/reference-fhir-operations-provider-member-match.html"
       },
       {
         "name": "SubmitPreAuthClaim",
@@ -197483,7 +197517,9 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "odb:CreateDbNode"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/odb/latest/APIReference/API_AssociateVirtualMachinesToCloudVmCluster.html"
@@ -246148,7 +246184,9 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "iam:PassRole"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/appstream2/latest/APIReference/API_UpdateAppBlockBuilder.html"
@@ -290138,12 +290176,6 @@
         "conditionKeys": [
           "aws:ResourceTag/${TagKey}"
         ]
-      },
-      {
-        "name": "webacl",
-        "apiReferenceUrl": "",
-        "arnPattern": "arn:${Partition}:wafv2:${Region}:${Account}:${Scope}/webacl/${Name}/${Id}",
-        "conditionKeys": []
       }
     ],
     "conditionKeys": [

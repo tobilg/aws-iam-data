@@ -7498,7 +7498,7 @@
       "name": "AWS HealthLake",
       "servicePrefix": "healthlake",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html",
-      "actionsCount": 68,
+      "actionsCount": 70,
       "actions": [
         "CancelFHIRExportJobWithDelete",
         "ConfirmAttributionList",
@@ -7516,6 +7516,7 @@
         "DescribeFHIRExportJob",
         "DescribeFHIRExportJobWithGet",
         "DescribeFHIRImportJob",
+        "DescribeFHIRProviderMemberMatchJob",
         "ExpandValueSetWithGet",
         "ExpandValueSetWithPost",
         "GenerateDocumentWithGet",
@@ -7555,6 +7556,7 @@
         "StartFHIRExportJobWithGet",
         "StartFHIRExportJobWithPost",
         "StartFHIRImportJob",
+        "StartFHIRProviderMemberMatchJob",
         "SubmitPreAuthClaim",
         "TagResource",
         "TransformData",
@@ -20795,10 +20797,9 @@
         "VerifySoftwareToken",
         "VerifyUserAttribute"
       ],
-      "resourceTypesCount": 2,
+      "resourceTypesCount": 1,
       "resourceTypes": [
-        "userpool",
-        "webacl"
+        "userpool"
       ],
       "conditionKeysCount": 3,
       "conditionKeys": [
