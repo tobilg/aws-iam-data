@@ -1,7 +1,7 @@
 report_name,metric_name,value
-Actions by type,Write Actions,11519
-Actions by type,Read Actions,5942
-Actions by type,List Actions,3855
+Actions by type,Write Actions,11535
+Actions by type,Read Actions,5950
+Actions by type,List Actions,3858
 Actions by type,,1113
 Longest action names,license-manager-linux-subscriptions:ListRegisteredSubscriptionProviders,71
 Longest action names,license-manager-linux-subscriptions:GetRegisteredSubscriptionProvider,69
@@ -33,7 +33,7 @@ Longest service prefixes,codedeploy-commands-secure,26
 Longest service prefixes,route53-recovery-readiness,26
 Longest service prefixes,migrationhub-orchestrator,25
 Longest service prefixes,network-security-director,25
-Most referenced resource ARNs,instance - arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId},147
+Most referenced resource ARNs,instance - arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId},151
 Most referenced resource ARNs,userpool - arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId},117
 Most referenced resource ARNs,application - arn:${Partition}:qbusiness:${Region}:${Account}:application/${ApplicationId},106
 Most referenced resource ARNs,agentspace - arn:${Partition}:aidevops:${Region}:${Account}:agentspace/${AgentSpaceId},94
@@ -55,7 +55,7 @@ Services with least actions,AWS Action Recommendations,1
 Services with least actions,AWS IAM CODA Access,1
 Services with most actions,Amazon EC2,817
 Services with most actions,Amazon SageMaker,491
-Services with most actions,Amazon Connect,389
+Services with most actions,Amazon Connect,403
 Services with most actions,AWS Glue,343
 Services with most actions,Amazon Bedrock,327
 Services with most actions,Amazon Chime,312
@@ -93,8 +93,8 @@ Shortest service prefixes,iq,2
 Shortest service prefixes,m2,2
 Shortest service prefixes,ts,2
 Shortest service prefixes,pi,2
-Summary,Total number of distinct resource ARNS,2438
-Summary,Total number of distinct condition keys,1732
+Summary,Total number of distinct resource ARNS,2441
+Summary,Total number of distinct condition keys,1733
 Summary,Total number of services,497
 Summary,Average number of actions per service,50
 Summary,Median number of actions per service,31

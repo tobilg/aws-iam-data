@@ -1,5 +1,46 @@
 [
   {
+    "dateOfChange": "2026-12-23",
+    "addedServices": [],
+    "removedServices": [],
+    "addedActions": {
+      "AWS Account Management": [
+        "account:DeleteMpaConfiguration",
+        "account:GetMpaConfiguration",
+        "account:PutMpaConfiguration"
+      ],
+      "AWS Continuum": [
+        "continuum:CreatePrivateConnection",
+        "continuum:DeletePrivateConnection",
+        "continuum:GetPentestEstimate",
+        "continuum:GetPrivateConnection",
+        "continuum:GetProviderRegistrationManifest",
+        "continuum:ListPrivateConnections",
+        "continuum:ResumePentestJob",
+        "continuum:StartPentestEstimationRun",
+        "continuum:StopPentestEstimationRun",
+        "continuum:UpdatePrivateConnectionCertificate"
+      ],
+      "Amazon Connect": [
+        "connect:CreateAnalyticsDashboard",
+        "connect:CreateAnalyticsWidget",
+        "connect:DeleteAnalyticsDashboard",
+        "connect:DeleteAnalyticsWidget",
+        "connect:DescribeAnalyticsDashboard",
+        "connect:DescribeAnalyticsWidget",
+        "connect:ListAnalyticsDashboards",
+        "connect:ListAnalyticsWidgets",
+        "connect:SearchAnalyticsDashboards",
+        "connect:SearchAnalyticsWidgets",
+        "connect:UpdateAnalyticsDashboardContent",
+        "connect:UpdateAnalyticsDashboardMetadata",
+        "connect:UpdateAnalyticsWidgetContent",
+        "connect:UpdateAnalyticsWidgetMetadata"
+      ]
+    },
+    "removedActions": {}
+  },
+  {
     "dateOfChange": "2026-12-22",
     "addedServices": [],
     "removedServices": [],

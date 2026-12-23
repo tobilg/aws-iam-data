@@ -2047,6 +2047,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/accounts/latest/reference/API_DeleteAlternateContact.html"
       },
       {
+        "name": "DeleteMpaConfiguration",
+        "permissionOnly": false,
+        "description": "Grants permission to remove MPA protection from the caller's management account",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "account",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/accounts/latest/reference/API_DeleteMpaConfiguration.html"
+      },
+      {
         "name": "DisableRegion",
         "permissionOnly": false,
         "description": "Grants permission to disable use of a Region",
@@ -2183,6 +2198,21 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/accounts/latest/reference/API_GetGovCloudAccountInformation.html"
+      },
+      {
+        "name": "GetMpaConfiguration",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve the MPA configuration for the caller's management account",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "account",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/accounts/latest/reference/API_GetMpaConfiguration.html"
       },
       {
         "name": "GetPrimaryEmail",
@@ -2332,6 +2362,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/accounts/latest/reference/API_PutContactInformation.html"
       },
       {
+        "name": "PutMpaConfiguration",
+        "permissionOnly": false,
+        "description": "Grants permission to enable or update MPA protection for the caller's management account",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "account",
+            "required": false,
+            "conditionKeys": [
+              "account:MpaApprovalTeamArn"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/accounts/latest/reference/API_PutMpaConfiguration.html"
+      },
+      {
         "name": "SendPhoneNumberVerification",
         "permissionOnly": false,
         "description": "Grants permission to send a verification code to the primary contact phone number for an account",
@@ -2431,6 +2478,12 @@
         "apiReferenceUrl": "",
         "description": "Filters access by email domain of the target email address",
         "type": "String"
+      },
+      {
+        "name": "account:MpaApprovalTeamArn",
+        "apiReferenceUrl": "",
+        "description": "Filters access by the Multi-party approval team ARN specified in the request",
+        "type": "ARN"
       },
       {
         "name": "account:TargetRegion",
@@ -51822,6 +51875,7 @@
             "resourceType": "environments",
             "required": true,
             "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
               "continuum:CollectorArn"
             ],
             "dependentActions": [
@@ -51840,7 +51894,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51855,7 +51911,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51870,7 +51928,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51885,7 +51945,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51900,7 +51962,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51915,7 +51979,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51930,7 +51996,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51945,7 +52013,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51960,7 +52030,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -51998,7 +52070,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52019,7 +52093,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52034,7 +52110,11 @@
           {
             "resourceType": "collectors",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
             "dependentActions": [
               "iam:PassRole"
             ]
@@ -52052,6 +52132,9 @@
             "resourceType": "environments",
             "required": true,
             "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
               "continuum:RepositoryName"
             ],
             "dependentActions": [
@@ -52063,7 +52146,9 @@
             "resourceType": "integrations",
             "required": false,
             "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
               "continuum:RepositoryName"
             ],
             "dependentActions": [
@@ -52083,6 +52168,20 @@
           {
             "resourceType": "integrations",
             "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
+              "continuum:S3BucketName"
+            ],
+            "dependentActions": [
+              "continuum:TagResource",
+              "iam:PassRole"
+            ]
+          },
+          {
+            "resourceType": "private-connections",
+            "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
@@ -52121,11 +52220,32 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePentest.html"
+      },
+      {
+        "name": "CreatePrivateConnection",
+        "permissionOnly": false,
+        "description": "Grants permission to create a private connection",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "private-connections",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePrivateConnection.html"
       },
       {
         "name": "CreateSupplyChainPolicy",
@@ -52199,7 +52319,9 @@
           {
             "resourceType": "collectors",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52214,7 +52336,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52236,6 +52360,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteIntegration.html"
+      },
+      {
+        "name": "DeletePrivateConnection",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a private connection",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "private-connections",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeletePrivateConnection.html"
       },
       {
         "name": "DeleteSupplyChainPolicy",
@@ -52298,6 +52439,7 @@
             "resourceType": "environments",
             "required": true,
             "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
               "continuum:CollectorArn"
             ],
             "dependentActions": []
@@ -52374,7 +52516,9 @@
           {
             "resourceType": "collectors",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52390,6 +52534,7 @@
             "resourceType": "collectors",
             "required": true,
             "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
               "continuum:EnvironmentArn"
             ],
             "dependentActions": []
@@ -52406,7 +52551,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52445,6 +52592,57 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPackageDecision.html"
       },
       {
+        "name": "GetPentestEstimate",
+        "permissionOnly": false,
+        "description": "Grants permission to get the estimate for a penetration test",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPentestEstimate.html"
+      },
+      {
+        "name": "GetPrivateConnection",
+        "permissionOnly": false,
+        "description": "Grants permission to get a private connection",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "private-connections",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPrivateConnection.html"
+      },
+      {
+        "name": "GetProviderRegistrationManifest",
+        "permissionOnly": false,
+        "description": "Grants permission to retrieve the provider registration manifest used for browser-based integration registration",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "integrations",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetProviderRegistrationManifest.html"
+      },
+      {
         "name": "GetResourcePolicy",
         "permissionOnly": false,
         "description": "Grants permission to get the resource policy attached to a resource",
@@ -52453,7 +52651,9 @@
           {
             "resourceType": "collectors",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52532,7 +52732,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52547,7 +52749,9 @@
           {
             "resourceType": "collectors",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52562,7 +52766,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52592,7 +52798,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52607,7 +52815,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52622,7 +52832,9 @@
           {
             "resourceType": "collectors",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52652,7 +52864,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52699,7 +52913,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52714,7 +52930,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52729,7 +52947,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52744,7 +52964,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52759,7 +52981,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52774,7 +52998,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52789,7 +53015,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52821,7 +53049,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52836,7 +53066,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52851,11 +53083,30 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentests.html"
+      },
+      {
+        "name": "ListPrivateConnections",
+        "permissionOnly": false,
+        "description": "Grants permission to list private connections",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "private-connections",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPrivateConnections.html"
       },
       {
         "name": "ListSupplyChainPolicies",
@@ -52898,7 +53149,31 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
+            "resourceType": "collectors",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "environments",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "integrations",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "private-connections",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
@@ -52958,11 +53233,30 @@
           {
             "resourceType": "collectors",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_PutResourcePolicy.html"
+      },
+      {
+        "name": "ResumePentestJob",
+        "permissionOnly": false,
+        "description": "Grants permission to resume a paused or stopped penetration test job",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ResumePentestJob.html"
       },
       {
         "name": "StartIntegrationAuthorization",
@@ -52971,9 +53265,11 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "",
+            "resourceType": "private-connections",
             "required": false,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -52988,11 +53284,30 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestCodeRemediation.html"
+      },
+      {
+        "name": "StartPentestEstimationRun",
+        "permissionOnly": false,
+        "description": "Grants permission to start an estimation run for a penetration test",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestEstimationRun.html"
       },
       {
         "name": "StartPentestJob",
@@ -53003,7 +53318,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -53018,7 +53335,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -53033,11 +53352,30 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestThreatModelRun.html"
+      },
+      {
+        "name": "StopPentestEstimationRun",
+        "permissionOnly": false,
+        "description": "Grants permission to stop a running estimation run for the penetration test",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "environments",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StopPentestEstimationRun.html"
       },
       {
         "name": "StopPentestJob",
@@ -53048,7 +53386,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -53063,7 +53403,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -53076,7 +53418,37 @@
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
+            "resourceType": "collectors",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "environments",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "integrations",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "private-connections",
             "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
@@ -53125,7 +53497,34 @@
         "accessLevel": "Tagging, Write",
         "resourceTypes": [
           {
+            "resourceType": "collectors",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "environments",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "integrations",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "private-connections",
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
@@ -53172,7 +53571,9 @@
           {
             "resourceType": "collectors",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": [
               "iam:PassRole"
             ]
@@ -53190,6 +53591,7 @@
             "resourceType": "environments",
             "required": true,
             "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
               "continuum:RepositoryName"
             ],
             "dependentActions": [
@@ -53238,7 +53640,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -53253,7 +53657,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -53268,7 +53674,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],
@@ -53283,7 +53691,9 @@
           {
             "resourceType": "environments",
             "required": true,
-            "conditionKeys": [],
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           },
           {
@@ -53296,6 +53706,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestIntegratedResources.html"
+      },
+      {
+        "name": "UpdatePrivateConnectionCertificate",
+        "permissionOnly": false,
+        "description": "Grants permission to update the certificate of a private connection",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "private-connections",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePrivateConnectionCertificate.html"
       },
       {
         "name": "UpdateSupplyChainPolicy",
@@ -53389,18 +53816,30 @@
         "name": "collectors",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:continuum:${Region}:${Account}:collectors/${CollectorId}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       },
       {
         "name": "environments",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId}",
-        "conditionKeys": []
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
       },
       {
         "name": "integrations",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "private-connections",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:continuum:${Region}:${Account}:private-connections/${PrivateConnectionId}",
         "conditionKeys": [
           "aws:ResourceTag/${TagKey}"
         ]
@@ -148267,8 +148706,7 @@
             "resourceType": "function",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "lambda:Principal"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -148276,8 +148714,7 @@
             "resourceType": "runtime",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "lambda:Principal"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -148285,8 +148722,7 @@
             "resourceType": "webFunction",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "lambda:Principal"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -149679,15 +150115,6 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "code signing config",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "lambda:CodeSigningConfigArn"
-            ],
-            "dependentActions": []
-          },
-          {
             "resourceType": "function",
             "required": true,
             "conditionKeys": [
@@ -149802,8 +150229,7 @@
             "resourceType": "function",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "lambda:Principal"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -149811,8 +150237,7 @@
             "resourceType": "runtime",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "lambda:Principal"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -149820,8 +150245,7 @@
             "resourceType": "webFunction",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "lambda:Principal"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -293724,6 +294148,46 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateAgentStatus.html"
       },
       {
+        "name": "CreateAnalyticsDashboard",
+        "permissionOnly": false,
+        "description": "Grants permission to create an analytics dashboard in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-dashboard",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateAnalyticsDashboard.html"
+      },
+      {
+        "name": "CreateAnalyticsWidget",
+        "permissionOnly": false,
+        "description": "Grants permission to create an analytics widget in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-widget",
+            "required": true,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateAnalyticsWidget.html"
+      },
+      {
         "name": "CreateAttachedFile",
         "permissionOnly": false,
         "description": "Grants permission to create an attached file upload in an Amazon Connect instance",
@@ -294780,6 +295244,42 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DeactivateEvaluationForm.html"
       },
       {
+        "name": "DeleteAnalyticsDashboard",
+        "permissionOnly": false,
+        "description": "Grants permission to delete an analytics dashboard in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-dashboard",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteAnalyticsDashboard.html"
+      },
+      {
+        "name": "DeleteAnalyticsWidget",
+        "permissionOnly": false,
+        "description": "Grants permission to delete an analytics widget in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-widget",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteAnalyticsWidget.html"
+      },
+      {
         "name": "DeleteAttachedFile",
         "permissionOnly": false,
         "description": "Grants permission to delete an attached file from an Amazon Connect instance",
@@ -295492,6 +295992,42 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeAgentStatus.html"
+      },
+      {
+        "name": "DescribeAnalyticsDashboard",
+        "permissionOnly": false,
+        "description": "Grants permission to describe an analytics dashboard in an Amazon Connect instance",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-dashboard",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeAnalyticsDashboard.html"
+      },
+      {
+        "name": "DescribeAnalyticsWidget",
+        "permissionOnly": false,
+        "description": "Grants permission to describe an analytics widget in an Amazon Connect instance",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-widget",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeAnalyticsWidget.html"
       },
       {
         "name": "DescribeAttachedFilesConfiguration",
@@ -297016,6 +297552,24 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_ListAgentStatuses.html"
       },
       {
+        "name": "ListAnalyticsDashboards",
+        "permissionOnly": false,
+        "description": "Grants permission to list analytics dashboards in an Amazon Connect instance",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "instance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_ListAnalyticsDashboards.html"
+      },
+      {
         "name": "ListAnalyticsDataAssociations",
         "permissionOnly": false,
         "description": "Grants permission to list the association status of a dataset for a given Amazon Connect instance",
@@ -297050,6 +297604,24 @@
           }
         ],
         "apiReferenceUrl": "API_ListAnalyticsDataLakeDataSets.html"
+      },
+      {
+        "name": "ListAnalyticsWidgets",
+        "permissionOnly": false,
+        "description": "Grants permission to list analytics widgets in an Amazon Connect instance",
+        "accessLevel": "List",
+        "resourceTypes": [
+          {
+            "resourceType": "instance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_ListAnalyticsWidgets.html"
       },
       {
         "name": "ListApprovedOrigins",
@@ -298066,6 +298638,22 @@
             "dependentActions": []
           },
           {
+            "resourceType": "analytics-dashboard",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "analytics-widget",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "contact-evaluation",
             "required": false,
             "conditionKeys": [
@@ -298735,6 +299323,44 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAgentStatuses.html"
+      },
+      {
+        "name": "SearchAnalyticsDashboards",
+        "permissionOnly": false,
+        "description": "Grants permission to search analytics dashboards in an Amazon Connect instance",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "instance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId",
+              "connect:SearchTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAnalyticsDashboards.html"
+      },
+      {
+        "name": "SearchAnalyticsWidgets",
+        "permissionOnly": false,
+        "description": "Grants permission to search analytics widgets in an Amazon Connect instance",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "instance",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId",
+              "connect:SearchTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAnalyticsWidgets.html"
       },
       {
         "name": "SearchAvailablePhoneNumbers",
@@ -299830,6 +300456,26 @@
             "dependentActions": []
           },
           {
+            "resourceType": "analytics-dashboard",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "analytics-widget",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "contact-evaluation",
             "required": false,
             "conditionKeys": [
@@ -300165,6 +300811,24 @@
             "dependentActions": []
           },
           {
+            "resourceType": "analytics-dashboard",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
+            "resourceType": "analytics-widget",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
+          },
+          {
             "resourceType": "contact-evaluation",
             "required": false,
             "conditionKeys": [
@@ -300409,6 +301073,78 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAgentStatus.html"
+      },
+      {
+        "name": "UpdateAnalyticsDashboardContent",
+        "permissionOnly": false,
+        "description": "Grants permission to update the content of an analytics dashboard in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-dashboard",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsDashboardContent.html"
+      },
+      {
+        "name": "UpdateAnalyticsDashboardMetadata",
+        "permissionOnly": false,
+        "description": "Grants permission to update the metadata of an analytics dashboard in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-dashboard",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsDashboardMetadata.html"
+      },
+      {
+        "name": "UpdateAnalyticsWidgetContent",
+        "permissionOnly": false,
+        "description": "Grants permission to update the content of an analytics widget in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-widget",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsWidgetContent.html"
+      },
+      {
+        "name": "UpdateAnalyticsWidgetMetadata",
+        "permissionOnly": false,
+        "description": "Grants permission to update the metadata of an analytics widget in an Amazon Connect instance",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "analytics-widget",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "connect:InstanceId"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsWidgetMetadata.html"
       },
       {
         "name": "UpdateAttachedFilesConfiguration",
@@ -301829,6 +302565,22 @@
         "name": "ai-agent",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:wisdom:${Region}:${Account}:ai-agent/${AssistantId}/${AIAgentId}:${Version}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "analytics-dashboard",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-dashboard/${AnalyticsDashboardId}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "analytics-widget",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-widget/${AnalyticsWidgetId}",
         "conditionKeys": [
           "aws:ResourceTag/${TagKey}"
         ]
