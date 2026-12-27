@@ -51741,6 +51741,7 @@
               "aws:TagKeys"
             ],
             "dependentActions": [
+              "continuum:TagResource",
               "iam:PassRole"
             ]
           }
