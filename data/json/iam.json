@@ -2682,7 +2682,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_AssociatePublisher.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_AssociatePublisher.html"
       },
       {
         "name": "CompleteRegistryRecordTokenAuth",
@@ -2699,7 +2699,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_CompleteRegistryRecordTokenAuth.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-iam-permissions.html#registry-iam-record-control-plane"
       },
       {
         "name": "CreatePublisher",
@@ -2718,7 +2718,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_CreatePublisher.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_CreatePublisher.html"
       },
       {
         "name": "CreateRegistry",
@@ -2772,7 +2772,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_DeletePublisher.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_DeletePublisher.html"
       },
       {
         "name": "DeleteRegistry",
@@ -2801,6 +2801,8 @@
             "resourceType": "registry-record",
             "required": true,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
+              "agent-registry:RecordSourceAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -2823,7 +2825,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_DisassociatePublisher.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_DisassociatePublisher.html"
       },
       {
         "name": "GetDiscoverableRegistryRecord",
@@ -2835,6 +2837,8 @@
             "resourceType": "registry-record",
             "required": true,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
+              "agent-registry:RecordSourceAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -2857,7 +2861,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_GetPublisher.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_GetPublisher.html"
       },
       {
         "name": "GetRegistry",
@@ -2886,6 +2890,8 @@
             "resourceType": "registry-record",
             "required": true,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
+              "agent-registry:RecordSourceAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -2942,7 +2948,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_ListPublisherAssociations.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ListPublisherAssociations.html"
       },
       {
         "name": "ListPublishers",
@@ -2957,7 +2963,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_ListPublishers.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ListPublishers.html"
       },
       {
         "name": "ListRegistries",
@@ -3001,6 +3007,7 @@
             "resourceType": "publisher",
             "required": false,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -3009,6 +3016,7 @@
             "resourceType": "registry",
             "required": false,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -3017,6 +3025,7 @@
             "resourceType": "registry-record",
             "required": false,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -3034,6 +3043,8 @@
             "resourceType": "registry-record",
             "required": true,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
+              "agent-registry:RecordSourceAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -3068,6 +3079,8 @@
             "resourceType": "registry-record",
             "required": true,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
+              "agent-registry:RecordSourceAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -3085,6 +3098,7 @@
             "resourceType": "publisher",
             "required": false,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
@@ -3095,6 +3109,7 @@
             "resourceType": "registry",
             "required": false,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
@@ -3105,6 +3120,7 @@
             "resourceType": "registry-record",
             "required": false,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
@@ -3124,6 +3140,8 @@
             "resourceType": "registry-record",
             "required": true,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
+              "agent-registry:RecordSourceAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -3141,6 +3159,7 @@
             "resourceType": "publisher",
             "required": false,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
@@ -3150,6 +3169,7 @@
             "resourceType": "registry",
             "required": false,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
@@ -3159,6 +3179,7 @@
             "resourceType": "registry-record",
             "required": false,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
@@ -3182,7 +3203,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_UpdatePublisherAssociationApprovalStatus.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UpdatePublisherAssociationApprovalStatus.html"
       },
       {
         "name": "UpdateRegistry",
@@ -3211,6 +3232,8 @@
             "resourceType": "registry-record",
             "required": true,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
+              "agent-registry:RecordSourceAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -3228,6 +3251,8 @@
             "resourceType": "registry-record",
             "required": true,
             "conditionKeys": [
+              "agent-registry:RecordCreatorAccount",
+              "agent-registry:RecordSourceAccount",
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
@@ -3250,7 +3275,7 @@
             "dependentActions": []
           }
         ],
-        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_ValidatePublisher.html"
+        "apiReferenceUrl": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ValidatePublisher.html"
       }
     ],
     "resourceTypes": [
@@ -3295,19 +3320,19 @@
       {
         "name": "aws:RequestTag/${TagKey}",
         "apiReferenceUrl": "",
-        "description": "Filters access by creating requests based on the allowed set of values for each of the mandatory tags",
+        "description": "Filters access by a tag's key and value in a request",
         "type": "String"
       },
       {
         "name": "aws:ResourceTag/${TagKey}",
         "apiReferenceUrl": "",
-        "description": "Filters access by having actions based on the tag value associated with the resource",
+        "description": "Filters access by the tag key-value pairs attached to the resource",
         "type": "String"
       },
       {
         "name": "aws:TagKeys",
         "apiReferenceUrl": "",
-        "description": "Filters access by creating requests based on the presence of mandatory tags in the request",
+        "description": "Filters access by the tag keys in a request",
         "type": "ArrayOfString"
       }
     ]
@@ -177398,9 +177423,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "proton:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateComponent.html"
@@ -177420,10 +177443,7 @@
               "aws:TagKeys",
               "proton:EnvironmentTemplate"
             ],
-            "dependentActions": [
-              "proton:TagResource",
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateEnvironment.html"
@@ -177441,10 +177461,7 @@
               "aws:RequestTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "proton:TagResource",
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateEnvironmentAccountConnection.html"
@@ -177463,9 +177480,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "proton:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateEnvironmentTemplate.html"
@@ -177522,9 +177537,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "proton:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateEnvironmentTemplateVersion.html"
@@ -177543,9 +177556,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "codestar-connections:PassConnection"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateRepository.html"
@@ -177565,10 +177576,7 @@
               "aws:TagKeys",
               "proton:ServiceTemplate"
             ],
-            "dependentActions": [
-              "proton:TagResource",
-              "codestar-connections:PassConnection"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateService.html"
@@ -177588,9 +177596,7 @@
               "aws:TagKeys",
               "proton:ServiceTemplate"
             ],
-            "dependentActions": [
-              "proton:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateServiceInstance.html"
@@ -177624,9 +177630,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "proton:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateServiceTemplate.html"
@@ -177683,9 +177687,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "proton:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_CreateServiceTemplateVersion.html"
@@ -178049,12 +178051,7 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": [
-              "proton:GetComponent",
-              "proton:GetEnvironment",
-              "proton:GetService",
-              "proton:GetServiceInstance"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_GetDeployment.html"
@@ -179326,9 +179323,7 @@
             "resourceType": "",
             "required": false,
             "conditionKeys": [],
-            "dependentActions": [
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_UpdateAccountSettings.html"
@@ -179363,9 +179358,7 @@
               "aws:ResourceTag/${TagKey}",
               "proton:EnvironmentTemplate"
             ],
-            "dependentActions": [
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_UpdateEnvironment.html"
@@ -179382,9 +179375,7 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": [
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/proton/latest/APIReference/API_UpdateEnvironmentAccountConnection.html"
@@ -233134,7 +233125,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "aws-marketplace:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-deployment_StartDeploymentConfigurationJob.html"
@@ -243693,6 +243686,7 @@
               "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": [
+              "ec2:CreateTags",
               "iam:PassRole"
             ]
           }
@@ -346270,8 +346264,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346279,8 +346272,7 @@
             "resourceType": "repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346297,8 +346289,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346306,8 +346297,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346324,8 +346314,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346333,8 +346322,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346351,8 +346339,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346360,8 +346347,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346380,8 +346366,7 @@
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:TagKeys"
             ],
             "dependentActions": [
               "ecr-public:TagResource"
@@ -346402,8 +346387,7 @@
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:TagKeys"
             ],
             "dependentActions": [
               "ecr-public:TagResource"
@@ -346422,8 +346406,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346440,8 +346423,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346458,8 +346440,7 @@
             "resourceType": "repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346476,8 +346457,7 @@
             "resourceType": "repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346539,8 +346519,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346557,8 +346536,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346566,8 +346544,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346584,8 +346561,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346593,8 +346569,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346611,8 +346586,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346644,8 +346618,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346662,8 +346635,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346671,8 +346643,7 @@
             "resourceType": "repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346721,8 +346692,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346739,8 +346709,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346772,8 +346741,7 @@
             "resourceType": "repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346790,8 +346758,7 @@
             "resourceType": "repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346808,8 +346775,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346817,8 +346783,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346850,8 +346815,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346859,8 +346823,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346877,8 +346840,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346886,8 +346848,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346904,8 +346865,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346922,8 +346882,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346955,8 +346914,7 @@
             "resourceType": "repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -346973,8 +346931,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -346982,8 +346939,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -347000,8 +346956,7 @@
             "resourceType": "premium-repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -347018,8 +346973,7 @@
             "resourceType": "repository",
             "required": true,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -347036,8 +346990,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -347045,8 +346998,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -347065,8 +347017,7 @@
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:TagKeys"
             ],
             "dependentActions": []
           },
@@ -347076,8 +347027,7 @@
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:TagKeys"
             ],
             "dependentActions": []
           }
@@ -347095,8 +347045,7 @@
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:TagKeys"
             ],
             "dependentActions": []
           },
@@ -347105,8 +347054,7 @@
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
-              "aws:TagKeys",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:TagKeys"
             ],
             "dependentActions": []
           }
@@ -347123,8 +347071,7 @@
             "resourceType": "premium-repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           },
@@ -347132,8 +347079,7 @@
             "resourceType": "repository",
             "required": false,
             "conditionKeys": [
-              "aws:ResourceTag/${TagKey}",
-              "ecr-public:ResourceTag/${TagKey}"
+              "aws:ResourceTag/${TagKey}"
             ],
             "dependentActions": []
           }
@@ -347153,8 +347099,7 @@
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
         "conditionKeys": [
-          "aws:ResourceTag/${TagKey}",
-          "ecr-public:ResourceTag/${TagKey}"
+          "aws:ResourceTag/${TagKey}"
         ]
       },
       {
@@ -347168,8 +347113,7 @@
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
         "conditionKeys": [
-          "aws:ResourceTag/${TagKey}",
-          "ecr-public:ResourceTag/${TagKey}"
+          "aws:ResourceTag/${TagKey}"
         ]
       }
     ],
@@ -347191,12 +347135,6 @@
         "apiReferenceUrl": "",
         "description": "Filters access by the tag keys that are passed in the request",
         "type": "ArrayOfString"
-      },
-      {
-        "name": "ecr-public:ResourceTag/${TagKey}",
-        "apiReferenceUrl": "",
-        "description": "Filters access by the tag value associated with the resource",
-        "type": "String"
       }
     ]
   },
@@ -388550,9 +388488,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/API_CreateDataset.html"
@@ -388571,10 +388507,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource",
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "model",
@@ -388584,10 +388517,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource",
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/API_CreateInferenceScheduler.html"
@@ -388623,9 +388553,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/API_CreateLabelGroup.html"
@@ -388644,10 +388572,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource",
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "label-group",
@@ -388657,10 +388582,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource",
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "model",
@@ -388670,10 +388592,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource",
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/API_CreateModel.html"
@@ -389011,9 +388930,7 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/API_ImportDataset.html"
@@ -389033,9 +388950,7 @@
               "aws:TagKeys",
               "lookoutequipment:IsImportingData"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "label-group",
@@ -389046,9 +388961,7 @@
               "aws:TagKeys",
               "lookoutequipment:IsImportingData"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource"
-            ]
+            "dependentActions": []
           },
           {
             "resourceType": "model",
@@ -389059,9 +388972,7 @@
               "aws:TagKeys",
               "lookoutequipment:IsImportingData"
             ],
-            "dependentActions": [
-              "lookoutequipment:TagResource"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/API_ImportModelVersion.html"
@@ -389339,9 +389250,7 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": [
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/API_StartDataIngestionJob.html"
@@ -389564,9 +389473,7 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": [
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/API_UpdateInferenceScheduler.html"
@@ -389600,9 +389507,7 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": [
-              "iam:PassRole"
-            ]
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/API_UpdateModel.html"
@@ -411366,7 +411271,7 @@
   },
   {
     "name": "Amazon Q",
-    "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_q.html",
+    "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_kiro-admin.html",
     "servicePrefix": "q",
     "actions": [],
     "resourceTypes": [
@@ -432043,9 +431948,11 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "",
-            "required": false,
-            "conditionKeys": [],
+            "resourceType": "datashare",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
             "dependentActions": []
           }
         ],

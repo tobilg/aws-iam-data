@@ -23850,12 +23850,11 @@
         "registry",
         "repository"
       ],
-      "conditionKeysCount": 4,
+      "conditionKeysCount": 3,
       "conditionKeys": [
         "aws:RequestTag/${TagKey}",
         "aws:ResourceTag/${TagKey}",
-        "aws:TagKeys",
-        "ecr-public:ResourceTag/${TagKey}"
+        "aws:TagKeys"
       ]
     },
     {
@@ -28573,7 +28572,7 @@
     {
       "name": "Amazon Q",
       "servicePrefix": "q",
-      "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_q.html",
+      "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_kiro-admin.html",
       "actionsCount": 0,
       "actions": [],
       "resourceTypesCount": 2,

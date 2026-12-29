@@ -78,23 +78,23 @@ action_id,service_id,name,reference_url,permission_only_flag,access_level
 77,6,activate:GetMemberInfo,https://docs.aws.amazon.com/,false,Read
 78,6,activate:GetProgram,https://docs.aws.amazon.com/,false,Read
 79,6,activate:PutMemberInfo,https://docs.aws.amazon.com/,false,Write
-80,7,agent-registry:AssociatePublisher,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_AssociatePublisher.html,false,Write
-81,7,agent-registry:CompleteRegistryRecordTokenAuth,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_CompleteRegistryRecordTokenAuth.html,false,Write
-82,7,agent-registry:CreatePublisher,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_CreatePublisher.html,false,Write
+80,7,agent-registry:AssociatePublisher,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_AssociatePublisher.html,false,Write
+81,7,agent-registry:CompleteRegistryRecordTokenAuth,"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-iam-permissions.html#registry-iam-record-control-plane",false,Write
+82,7,agent-registry:CreatePublisher,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_CreatePublisher.html,false,Write
 83,7,agent-registry:CreateRegistry,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_CreateRegistry.html,false,Write
 84,7,agent-registry:CreateRegistryRecord,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_CreateRegistryRecord.html,false,Write
-85,7,agent-registry:DeletePublisher,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_DeletePublisher.html,false,Write
+85,7,agent-registry:DeletePublisher,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_DeletePublisher.html,false,Write
 86,7,agent-registry:DeleteRegistry,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_DeleteRegistry.html,false,Write
 87,7,agent-registry:DeleteRegistryRecord,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_DeleteRegistryRecord.html,false,Write
-88,7,agent-registry:DisassociatePublisher,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_DisassociatePublisher.html,false,Write
+88,7,agent-registry:DisassociatePublisher,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_DisassociatePublisher.html,false,Write
 89,7,agent-registry:GetDiscoverableRegistryRecord,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_BatchGetDiscoverableRegistryRecord.html,false,Read
-90,7,agent-registry:GetPublisher,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_GetPublisher.html,false,Read
+90,7,agent-registry:GetPublisher,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_GetPublisher.html,false,Read
 91,7,agent-registry:GetRegistry,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_GetRegistry.html,false,Read
 92,7,agent-registry:GetRegistryRecord,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_GetRegistryRecord.html,false,Read
 93,7,agent-registry:InvokeRegistryMcp,https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-mcp-endpoint.html,false,Read
 94,7,agent-registry:ListDiscoverableRegistryRecords,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_ListDiscoverableRegistryRecords.html,false,List
-95,7,agent-registry:ListPublisherAssociations,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_ListPublisherAssociations.html,false,List
-96,7,agent-registry:ListPublishers,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_ListPublishers.html,false,List
+95,7,agent-registry:ListPublisherAssociations,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ListPublisherAssociations.html,false,List
+96,7,agent-registry:ListPublishers,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ListPublishers.html,false,List
 97,7,agent-registry:ListRegistries,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ListRegistries.html,false,List
 98,7,agent-registry:ListRegistryRecords,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ListRegistryRecords.html,false,List
 99,7,agent-registry:ListTagsForResource,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ListTagsForResource.html,false,List
@@ -104,11 +104,11 @@ action_id,service_id,name,reference_url,permission_only_flag,access_level
 103,7,agent-registry:TagResource,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_TagResource.html,false,"Tagging, Write"
 104,7,agent-registry:UnquarantineRegisteredWorkload,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UnquarantineRegisteredWorkload.html,false,Write
 105,7,agent-registry:UntagResource,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UntagResource.html,false,"Tagging, Write"
-106,7,agent-registry:UpdatePublisherAssociationApprovalStatus,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_UpdatePublisherAssociationApprovalStatus.html,false,Write
+106,7,agent-registry:UpdatePublisherAssociationApprovalStatus,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UpdatePublisherAssociationApprovalStatus.html,false,Write
 107,7,agent-registry:UpdateRegistry,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UpdateRegistry.html,false,Write
 108,7,agent-registry:UpdateRegistryRecord,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UpdateRegistryRecord.html,false,Write
 109,7,agent-registry:UpdateRegistryRecordStatus,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UpdateRegistryRecordStatus.html,false,Write
-110,7,agent-registry:ValidatePublisher,https://docs.aws.amazon.com/agent-registry/latest/APIReference/API_ValidatePublisher.html,false,Write
+110,7,agent-registry:ValidatePublisher,https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ValidatePublisher.html,false,Write
 111,8,agent-discovery:SearchPublicRecords,https://docs.aws.amazon.com/agent-discovery/latest/APIReference/API_SearchPublicRecords.html,false,Read
 112,9,amplify:AssociateWebACL,https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html,false,Write
 113,9,amplify:CreateApp,https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html,false,Write
