@@ -23805,7 +23805,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "backup:TagResource"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/aws-backup/latest/devguide/API_CreateLocalBackupVault.html"
@@ -198035,7 +198037,9 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "odb:DeleteDbNode"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/odb/latest/APIReference/API_DisassociateVirtualMachinesFromCloudVmCluster.html"
@@ -247831,7 +247835,8 @@
               "dsql:PutMultiRegionProperties",
               "dsql:PutWitnessRegion",
               "dsql:RemovePeerCluster",
-              "dsql:UpdateClusterRecoveryConfiguration"
+              "dsql:UpdateClusterRecoveryConfiguration",
+              "dsql:UpdateClusterVersions"
             ]
           }
         ],
@@ -362224,7 +362229,9 @@
               "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "iam:PassRole"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/frauddetector/latest/api/API_UpdateModelVersion.html"
@@ -427686,6 +427693,7 @@
               "rds:ManageMasterUserPassword",
               "rds:MultiAz",
               "rds:Piops",
+              "rds:PubliclyAccessible",
               "rds:StorageEncrypted",
               "rds:StorageSize",
               "rds:Vpc"
@@ -427697,7 +427705,8 @@
             "required": false,
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
-              "rds:ManageMasterUserPassword"
+              "rds:ManageMasterUserPassword",
+              "rds:PubliclyAccessible"
             ],
             "dependentActions": []
           },
@@ -427707,7 +427716,8 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "rds:ManageMasterUserPassword",
-              "rds:og-tag/${TagKey}"
+              "rds:og-tag/${TagKey}",
+              "rds:PubliclyAccessible"
             ],
             "dependentActions": []
           },
@@ -427717,7 +427727,8 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "rds:ManageMasterUserPassword",
-              "rds:pg-tag/${TagKey}"
+              "rds:pg-tag/${TagKey}",
+              "rds:PubliclyAccessible"
             ],
             "dependentActions": []
           },
@@ -427727,6 +427738,7 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "rds:ManageMasterUserPassword",
+              "rds:PubliclyAccessible",
               "rds:secgrp-tag/${TagKey}"
             ],
             "dependentActions": []
@@ -427737,6 +427749,7 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}",
               "rds:ManageMasterUserPassword",
+              "rds:PubliclyAccessible",
               "rds:subgrp-tag/${TagKey}"
             ],
             "dependentActions": []
@@ -488691,6 +488704,35 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/workspaces/latest/api/API_ModifyWorkspaceCreationProperties.html"
+      },
+      {
+        "name": "ModifyWorkspaceIamProperties",
+        "permissionOnly": false,
+        "description": "Grants permission to modify the IAM properties of a WorkSpace or a directory",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "directoryid",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": [
+              "iam:PassRole"
+            ]
+          },
+          {
+            "resourceType": "workspaceid",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": [
+              "iam:PassRole"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/workspaces/latest/api/API_ModifyWorkspaceIamProperties.html"
       },
       {
         "name": "ModifyWorkspaceProperties",
