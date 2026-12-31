@@ -228153,6 +228153,23 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/workspaces-instances/latest/api/API_ModifyVolume.html"
       },
       {
+        "name": "ModifyWorkspaceInstance",
+        "permissionOnly": false,
+        "description": "Grants permission to modify a workspace managed instance in your account",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "WorkspaceInstanceId",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/workspaces-instances/latest/api/API_ModifyWorkspaceInstance.html"
+      },
+      {
         "name": "TagResource",
         "permissionOnly": false,
         "description": "Grants permission to add user tags to resources in your account",
@@ -377389,7 +377406,9 @@
             "conditionKeys": [
               "aws:ResourceTag/${TagKey}"
             ],
-            "dependentActions": []
+            "dependentActions": [
+              "iam:PassRole"
+            ]
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/managed-flink/latest/apiv2/API_AddApplicationInputProcessingConfiguration.html"
@@ -383704,6 +383723,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_AttachStaticIp.html"
       },
       {
+        "name": "CheckSubdomainAvailability",
+        "permissionOnly": false,
+        "description": "Grants permission to check whether a subdomain name is available and optionally reserve it",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_CheckSubdomainAvailability.html"
+      },
+      {
         "name": "CloseInstancePublicPorts",
         "permissionOnly": false,
         "description": "Grants permission to close a public port of an instance",
@@ -383968,7 +384002,9 @@
             ],
             "dependentActions": [
               "lightsail:AttachCertificateToDistribution",
-              "lightsail:TagResource"
+              "lightsail:CreateSubdomain",
+              "lightsail:TagResource",
+              "lightsail:UpdateSubdomainAssociation"
             ]
           }
         ],
@@ -384207,6 +384243,26 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_CreateRelationalDatabaseSnapshot.html"
+      },
+      {
+        "name": "CreateSubdomain",
+        "permissionOnly": false,
+        "description": "Grants permission to create a subdomain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": [
+              "lightsail:TagResource"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_CreateSubdomain.html"
       },
       {
         "name": "DeleteAlarm",
@@ -384560,6 +384616,23 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_DeleteRelationalDatabaseSnapshot.html"
+      },
+      {
+        "name": "DeleteSubdomain",
+        "permissionOnly": false,
+        "description": "Grants permission to delete a subdomain",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "Subdomain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_DeleteSubdomain.html"
       },
       {
         "name": "DetachCertificateFromDistribution",
@@ -385691,6 +385764,21 @@
         "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_GetStaticIps.html"
       },
       {
+        "name": "GetSubdomains",
+        "permissionOnly": false,
+        "description": "Grants permission to get information about one or more subdomains",
+        "accessLevel": "Read",
+        "resourceTypes": [
+          {
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
+            "dependentActions": []
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_GetSubdomains.html"
+      },
+      {
         "name": "ImportKeyPair",
         "permissionOnly": false,
         "description": "Grants permission to import a public key from a key pair",
@@ -386232,6 +386320,16 @@
               "aws:TagKeys"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "Subdomain",
+            "required": false,
+            "conditionKeys": [
+              "aws:RequestTag/${TagKey}",
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_TagResource.html"
@@ -386417,6 +386515,15 @@
               "aws:TagKeys"
             ],
             "dependentActions": []
+          },
+          {
+            "resourceType": "Subdomain",
+            "required": false,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}",
+              "aws:TagKeys"
+            ],
+            "dependentActions": []
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_UntagResource.html"
@@ -386590,6 +386697,26 @@
           }
         ],
         "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_UpdateRelationalDatabaseParameters.html"
+      },
+      {
+        "name": "UpdateSubdomainAssociation",
+        "permissionOnly": false,
+        "description": "Grants permission to associate a subdomain with a Lightsail resource, disassociate it, or transfer it to another resource",
+        "accessLevel": "Write",
+        "resourceTypes": [
+          {
+            "resourceType": "Subdomain",
+            "required": true,
+            "conditionKeys": [
+              "aws:ResourceTag/${TagKey}"
+            ],
+            "dependentActions": [
+              "lightsail:AttachCertificateToDistribution",
+              "lightsail:DetachCertificateFromDistribution"
+            ]
+          }
+        ],
+        "apiReferenceUrl": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_UpdateSubdomainAssociation.html"
       }
     ],
     "resourceTypes": [
@@ -386729,6 +386856,14 @@
         "name": "StaticIp",
         "apiReferenceUrl": "",
         "arnPattern": "arn:${Partition}:lightsail:${Region}:${Account}:StaticIp/${Id}",
+        "conditionKeys": [
+          "aws:ResourceTag/${TagKey}"
+        ]
+      },
+      {
+        "name": "Subdomain",
+        "apiReferenceUrl": "",
+        "arnPattern": "arn:${Partition}:lightsail:${Region}:${Account}:Subdomain/${Id}",
         "conditionKeys": [
           "aws:ResourceTag/${TagKey}"
         ]

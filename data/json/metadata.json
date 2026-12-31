@@ -16279,7 +16279,7 @@
       "name": "AWS WorkSpaces Managed Instances",
       "servicePrefix": "workspaces-instances",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-instances.html",
-      "actionsCount": 14,
+      "actionsCount": 15,
       "actions": [
         "AssociateVolume",
         "CreateVolume",
@@ -16293,6 +16293,7 @@
         "ListTagsForResource",
         "ListWorkspaceInstances",
         "ModifyVolume",
+        "ModifyWorkspaceInstance",
         "TagResource",
         "UntagResource"
       ],
@@ -26421,7 +26422,7 @@
       "name": "Amazon Lightsail",
       "servicePrefix": "lightsail",
       "authReferenceUrl": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_lightsail.html",
-      "actionsCount": 161,
+      "actionsCount": 166,
       "actions": [
         "AllocateStaticIp",
         "AttachCertificateToDistribution",
@@ -26429,6 +26430,7 @@
         "AttachInstancesToLoadBalancer",
         "AttachLoadBalancerTlsCertificate",
         "AttachStaticIp",
+        "CheckSubdomainAvailability",
         "CloseInstancePublicPorts",
         "CopySnapshot",
         "CreateBucket",
@@ -26455,6 +26457,7 @@
         "CreateRelationalDatabase",
         "CreateRelationalDatabaseFromSnapshot",
         "CreateRelationalDatabaseSnapshot",
+        "CreateSubdomain",
         "DeleteAlarm",
         "DeleteAutoSnapshot",
         "DeleteBucket",
@@ -26476,6 +26479,7 @@
         "DeleteLoadBalancerTlsCertificate",
         "DeleteRelationalDatabase",
         "DeleteRelationalDatabaseSnapshot",
+        "DeleteSubdomain",
         "DetachCertificateFromDistribution",
         "DetachDisk",
         "DetachInstancesFromLoadBalancer",
@@ -26549,6 +26553,7 @@
         "GetSetupHistory",
         "GetStaticIp",
         "GetStaticIps",
+        "GetSubdomains",
         "ImportKeyPair",
         "IsVpcPeered",
         "OpenInstancePublicPorts",
@@ -26583,9 +26588,10 @@
         "UpdateInstanceMetadataOptions",
         "UpdateLoadBalancerAttribute",
         "UpdateRelationalDatabase",
-        "UpdateRelationalDatabaseParameters"
+        "UpdateRelationalDatabaseParameters",
+        "UpdateSubdomainAssociation"
       ],
-      "resourceTypesCount": 18,
+      "resourceTypesCount": 19,
       "resourceTypes": [
         "Alarm",
         "Bucket",
@@ -26604,7 +26610,8 @@
         "LoadBalancer",
         "RelationalDatabase",
         "RelationalDatabaseSnapshot",
-        "StaticIp"
+        "StaticIp",
+        "Subdomain"
       ],
       "conditionKeysCount": 3,
       "conditionKeys": [

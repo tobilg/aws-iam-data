@@ -1,5 +1,23 @@
 [
   {
+    "dateOfChange": "2026-12-31",
+    "addedServices": [],
+    "removedServices": [],
+    "addedActions": {
+      "AWS WorkSpaces Managed Instances": [
+        "workspaces-instances:ModifyWorkspaceInstance"
+      ],
+      "Amazon Lightsail": [
+        "lightsail:CheckSubdomainAvailability",
+        "lightsail:CreateSubdomain",
+        "lightsail:DeleteSubdomain",
+        "lightsail:GetSubdomains",
+        "lightsail:UpdateSubdomainAssociation"
+      ]
+    },
+    "removedActions": {}
+  },
+  {
     "dateOfChange": "2026-12-30",
     "addedServices": [],
     "removedServices": [],
