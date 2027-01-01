@@ -414913,11 +414913,10 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "KnowledgeBase",
-            "required": true,
+            "resourceType": "",
+            "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
-              "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
             "dependentActions": []
@@ -414932,11 +414931,10 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "Content",
-            "required": true,
+            "resourceType": "",
+            "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
-              "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
             "dependentActions": []
@@ -414969,11 +414967,10 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "KnowledgeBase",
-            "required": true,
+            "resourceType": "",
+            "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
-              "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
             "dependentActions": []
@@ -415231,14 +415228,6 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "Content",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
-            ],
-            "dependentActions": []
-          },
-          {
             "resourceType": "ContentAssociation",
             "required": true,
             "conditionKeys": [
@@ -415444,14 +415433,6 @@
         "description": "Grants permission to retrieve information about a content association",
         "accessLevel": "Read",
         "resourceTypes": [
-          {
-            "resourceType": "Content",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
-            ],
-            "dependentActions": []
-          },
           {
             "resourceType": "ContentAssociation",
             "required": true,
@@ -415733,11 +415714,9 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "Content",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
-            ],
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
             "dependentActions": []
           }
         ],
@@ -415750,11 +415729,9 @@
         "accessLevel": "List",
         "resourceTypes": [
           {
-            "resourceType": "KnowledgeBase",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
-            ],
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
             "dependentActions": []
           }
         ],
@@ -416071,11 +416048,9 @@
         "accessLevel": "Read",
         "resourceTypes": [
           {
-            "resourceType": "KnowledgeBase",
-            "required": true,
-            "conditionKeys": [
-              "aws:ResourceTag/${TagKey}"
-            ],
+            "resourceType": "",
+            "required": false,
+            "conditionKeys": [],
             "dependentActions": []
           }
         ],
@@ -416174,11 +416149,10 @@
         "accessLevel": "Write",
         "resourceTypes": [
           {
-            "resourceType": "KnowledgeBase",
-            "required": true,
+            "resourceType": "",
+            "required": false,
             "conditionKeys": [
               "aws:RequestTag/${TagKey}",
-              "aws:ResourceTag/${TagKey}",
               "aws:TagKeys"
             ],
             "dependentActions": []
